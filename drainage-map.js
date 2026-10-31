@@ -455,9 +455,11 @@ async function loadLocalityRiskZones(features) {
     const rainfallScore =
       annualRainfall[year] / maximumRainfall * 100;
 
-    const zonesLayer = L.layerGroup();
-    const markerLayer = L.layerGroup();
+  const zonesLayer = L.layerGroup();
+const markerLayer = L.layerGroup();
 
+localityZonesLayer = zonesLayer;
+localityMarkersLayer = markerLayer;
     let successfulLocalities = 0;
 
     for (const [name, coordinates] of Object.entries(localities)) {
@@ -557,11 +559,11 @@ async function loadLocalityRiskZones(features) {
       "Locality risk markers": markerLayer
     };
 
-    L.control.layers(
-      null,
-      overlays,
-      { collapsed: false }
-    ).addTo(map);
+  localityLayerControl = L.control.layers(
+  null,
+  overlays,
+  { collapsed: false }
+).addTo(map);
 
     // Create the risk index legend.
     const legend = L.control({
@@ -607,8 +609,8 @@ async function loadLocalityRiskZones(features) {
       return div;
     };
 
-    legend.addTo(map);
-
+localityLegend = legend;
+legend.addTo(map);
     statusElement.textContent =
       "Loaded " + features.length.toLocaleString() +
       " drainage lines and " + successfulLocalities +
@@ -705,9 +707,29 @@ async function loadLocalityRiskZones(features) {
     // Prepare locality risk zones after the drainage network loads.
     await loadLocalityRiskZones(validFeatures);
 
-    console.log(
-      "FloodWatch drainage map and locality risk zones loaded."
-    );
+// Recalculate locality risk zones whenever the year changes.
+const yearSelect = document.getElementById("yearSelect");
+
+if (yearSelect) {
+  yearSelect.addEventListener("change", async function () {
+    yearSelect.disabled = true;
+
+    try {
+      await loadLocalityRiskZones(validFeatures);
+    } catch (error) {
+      console.error("Risk recalculation error:", error);
+
+      statusElement.textContent =
+        "Could not recalculate risk zones: " + error.message;
+    } finally {
+      yearSelect.disabled = false;
+    }
+  });
+}
+
+console.log(
+  "FloodWatch drainage map and locality risk zones loaded."
+);
 
   } catch (error) {
     console.error("FloodWatch map error:", error);
