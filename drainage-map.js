@@ -423,20 +423,25 @@ document.addEventListener("DOMContentLoaded", async function () {
     statusElement.textContent =
       "Drainage map loaded. Preparing locality risk heatmap...";
 
-    // Load Leaflet.heat only when needed.
+    // Load Leaflet.heat extension.
     if (typeof L.heatLayer !== "function") {
       await new Promise(function (resolve, reject) {
         const script = document.createElement("script");
+
         script.src =
           "https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js";
+
         script.onload = resolve;
+
         script.onerror = () =>
           reject(new Error("Heatmap extension could not load."));
+
         document.head.appendChild(script);
       });
     }
 
     const yearSelect = document.getElementById("yearSelect");
+
     const selectedYear = yearSelect
       ? Number(yearSelect.value)
       : 2021;
@@ -527,12 +532,24 @@ document.addEventListener("DOMContentLoaded", async function () {
       throw new Error("No locality heatmap points could be calculated.");
     }
 
+    // Green-yellow-orange-red heatmap gradient.
     heatLayer = L.heatLayer(heatPoints, {
-      radius: 32,
-      blur: 24,
-      maxZoom: 15,
-      max: 1
+      radius: 48,
+      blur: 40,
+      maxZoom: 14,
+      minOpacity: 0.35,
+      max: 1,
+      gradient: {
+        0.20: "#2ecc71",
+        0.40: "#a3d977",
+        0.60: "#f1c40f",
+        0.80: "#ff8c00",
+        1.00: "#e53935"
+      }
     });
+
+    // Show the heatmap automatically.
+    heatLayer.addTo(map);
 
     const overlays = {
       "Locality risk heatmap": heatLayer,
@@ -545,22 +562,45 @@ document.addEventListener("DOMContentLoaded", async function () {
       { collapsed: false }
     ).addTo(map);
 
+    // Heatmap legend.
     const legend = L.control({ position: "bottomright" });
 
     legend.onAdd = function () {
       const div = L.DomUtil.create("div", "info legend");
 
       div.style.background = "white";
-      div.style.padding = "10px";
-      div.style.borderRadius = "6px";
+      div.style.padding = "12px";
+      div.style.borderRadius = "8px";
       div.style.boxShadow = "0 1px 5px rgba(0,0,0,0.3)";
-      div.style.lineHeight = "1.8";
+      div.style.lineHeight = "1.6";
+      div.style.minWidth = "170px";
 
       div.innerHTML = `
-        <strong>Prototype Index</strong><br>
-        <span style="color:#17aaa3">●</span> Lower: 0–34<br>
-        <span style="color:#e5a323">●</span> Moderate: 35–64<br>
-        <span style="color:#d94b4b">●</span> Higher: 65–100
+        <strong>Preliminary Risk Index</strong>
+
+        <div style="
+          width: 160px;
+          height: 13px;
+          margin: 9px 0 5px;
+          border-radius: 7px;
+          background: linear-gradient(
+            to right,
+            #2ecc71,
+            #a3d977,
+            #f1c40f,
+            #ff8c00,
+            #e53935
+          );
+        "></div>
+
+        <div style="
+          display: flex;
+          justify-content: space-between;
+          font-size: 11px;
+        ">
+          <span>Lower</span>
+          <span>Higher</span>
+        </div>
       `;
 
       return div;
@@ -571,7 +611,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     statusElement.textContent =
       "Loaded " + features.length.toLocaleString() +
       " drainage lines and " + heatPoints.length +
-      " locality heatmap points. Use the map layer control to show the heatmap.";
+      " locality heatmap points. The heatmap is displayed by default.";
   }
 
   try {
@@ -661,7 +701,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     requestAnimationFrame(() => map.invalidateSize());
 
-    // Prepare the optional heatmap after the drainage network loads.
+    // Prepare the heatmap after the drainage network loads.
     await loadHeatmap(validFeatures);
 
     console.log(
