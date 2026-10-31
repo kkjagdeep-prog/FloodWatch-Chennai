@@ -533,20 +533,20 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
     // Green-yellow-orange-red heatmap gradient.
-    heatLayer = L.heatLayer(heatPoints, {
-      radius: 48,
-      blur: 40,
-      maxZoom: 14,
-      minOpacity: 0.35,
-      max: 1,
-      gradient: {
-        0.20: "#2ecc71",
-        0.40: "#a3d977",
-        0.60: "#f1c40f",
-        0.80: "#ff8c00",
-        1.00: "#e53935"
-      }
-    });
+   heatLayer = L.heatLayer(heatPoints, {
+  radius: 22,
+  blur: 18,
+  maxZoom: 16,
+  minOpacity: 0.35,
+  max: 1,
+  gradient: {
+    0.20: "#2ecc71",
+    0.40: "#a3d977",
+    0.60: "#f1c40f",
+    0.80: "#ff8c00",
+    1.00: "#e53935"
+  }
+});
 
     // Show the heatmap automatically.
     heatLayer.addTo(map);
