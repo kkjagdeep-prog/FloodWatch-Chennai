@@ -9,23 +9,17 @@ document.addEventListener("DOMContentLoaded", async function () {
   const resetButton = document.getElementById("resetDrainageMap");
   const searchResult = document.getElementById("drainageSearchResult");
 
-  if (!mapElement || !statusElement) {
-    console.error("Drainage map HTML elements were not found.");
-    return;
-  }
+  if (!mapElement || !statusElement) return;
 
   if (typeof L === "undefined") {
-    statusElement.textContent =
-      "Map library failed to load. Check your internet connection and refresh.";
+    statusElement.textContent = "Leaflet failed to load. Refresh the page.";
     return;
   }
 
-  // Create the map.
   const map = L.map("drainageMap", {
     preferCanvas: true
   }).setView([13.0827, 80.2707], 11);
 
-  // Add OpenStreetMap background.
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
     attribution: "&copy; OpenStreetMap contributors"
@@ -33,9 +27,38 @@ document.addEventListener("DOMContentLoaded", async function () {
 
   let drainageLayer = null;
   let originalBounds = null;
-  let originalFeatureCount = 0;
+  let heatLayer = null;
+  let heatControl = null;
 
-  // Safely display dataset text.
+  const localities = {
+    "Velachery": [12.9815, 80.2180],
+    "Chennai Central": [13.0827, 80.2756],
+    "Adyar": [13.0067, 80.2570],
+    "Pallikaranai": [12.9381, 80.2150],
+    "Sholinganallur": [12.9010, 80.2279],
+    "Tambaram": [12.9249, 80.1000],
+    "Perungudi": [12.9600, 80.2420],
+    "Guindy": [13.0067, 80.2206],
+    "Anna Nagar": [13.0850, 80.2101],
+    "T. Nagar": [13.0418, 80.2341],
+    "Mylapore": [13.0339, 80.2619],
+    "Ambattur": [13.1143, 80.1548],
+    "Porur": [13.0358, 80.1561],
+    "Thiruvanmiyur": [12.9830, 80.2594]
+  };
+
+  const annualRainfall = {
+    2017: 1571.592,
+    2018: 607.0303,
+    2019: 1183.238,
+    2020: 1310.849,
+    2021: 2157.371
+  };
+
+  const maximumRainfall = Math.max(
+    ...Object.values(annualRainfall)
+  );
+
   function safeText(value) {
     return String(value ?? "Not available").replace(
       /[&<>"']/g,
@@ -51,12 +74,9 @@ document.addEventListener("DOMContentLoaded", async function () {
     );
   }
 
-  // Find a property without depending on capitalization.
   function getProperty(properties, name) {
     const key = Object.keys(properties || {}).find(
-      function (item) {
-        return item.toLowerCase() === name.toLowerCase();
-      }
+      key => key.toLowerCase() === name.toLowerCase()
     );
 
     return key ? properties[key] : null;
@@ -70,12 +90,9 @@ document.addEventListener("DOMContentLoaded", async function () {
     return safeText(value) + suffix;
   }
 
-  // Get the normal colour of a drainage line.
   function lineStyle(feature) {
-    const properties = feature.properties || {};
-
     const status = String(
-      getProperty(properties, "status") || ""
+      getProperty(feature.properties, "status") || ""
     ).trim().toLowerCase();
 
     let color = "#8796a8";
@@ -97,7 +114,6 @@ document.addEventListener("DOMContentLoaded", async function () {
     };
   }
 
-  // Create drainage information popup.
   function createPopup(properties) {
     const zone = getProperty(properties, "zone");
     const ward = getProperty(properties, "ward");
@@ -111,13 +127,10 @@ document.addEventListener("DOMContentLoaded", async function () {
     const condition = getProperty(properties, "status");
     const obstacles = getProperty(properties, "obstacles");
 
-    let lengthText = "Not available";
-
-    if (lengthKm !== null && lengthKm !== undefined && lengthKm !== "") {
-      lengthText = displayValue(lengthKm, " km");
-    } else if (length !== null && length !== undefined && length !== "") {
-      lengthText = displayValue(length, " m");
-    }
+    const lengthText =
+      lengthKm !== null && lengthKm !== undefined && lengthKm !== ""
+        ? displayValue(lengthKm, " km")
+        : displayValue(length, " m");
 
     return `
       <div class="drainage-popup">
@@ -135,7 +148,6 @@ document.addEventListener("DOMContentLoaded", async function () {
     `;
   }
 
-  // Restore every drainage line to its original colour and style.
   function restoreAllLines() {
     if (!drainageLayer) return;
 
@@ -144,14 +156,12 @@ document.addEventListener("DOMContentLoaded", async function () {
     });
   }
 
-  // Clear search and return to the full drainage network.
   function clearDrainageSearch() {
-    if (searchInput) {
-      searchInput.value = "";
-    }
+    if (searchInput) searchInput.value = "";
 
     if (searchResult) {
-      searchResult.textContent = "Search cleared. Showing all drainage lines.";
+      searchResult.textContent =
+        "Search cleared. Showing all drainage lines.";
     }
 
     restoreAllLines();
@@ -164,7 +174,6 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
   }
 
-  // Search by zone or ward.
   function searchDrainage() {
     if (!searchInput || !drainageLayer) return;
 
@@ -172,12 +181,12 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     if (!query) {
       if (searchResult) {
-        searchResult.textContent = "Please enter a zone or ward number.";
+        searchResult.textContent =
+          "Please enter a zone or ward number.";
       }
       return;
     }
 
-    // Accept inputs such as "zone 5", "ward 12", or simply "5".
     const zoneMatch = query.match(/^zone\s*[:#-]?\s*(.+)$/i);
     const wardMatch = query.match(/^ward\s*[:#-]?\s*(.+)$/i);
 
@@ -204,17 +213,15 @@ document.addEventListener("DOMContentLoaded", async function () {
       ).trim().toLowerCase();
 
       const matchesZone =
-        zone === searchValue ||
-        zone === "zone " + searchValue;
+        zone === searchValue || zone === "zone " + searchValue;
 
       const matchesWard =
-        ward === searchValue ||
-        ward === "ward " + searchValue;
+        ward === searchValue || ward === "ward " + searchValue;
 
       const matches =
         searchType === "zone" ? matchesZone :
         searchType === "ward" ? matchesWard :
-        (matchesZone || matchesWard);
+        matchesZone || matchesWard;
 
       if (matches) {
         matchingLayers.push(layer);
@@ -225,19 +232,16 @@ document.addEventListener("DOMContentLoaded", async function () {
       }
     });
 
-    // No matching records.
     if (matchingLayers.length === 0) {
       restoreAllLines();
 
       if (searchResult) {
         searchResult.textContent =
-          "No drainage records found for " + query +
-          ". Check the zone or ward number.";
+          "No drainage records found for " + query + ".";
       }
       return;
     }
 
-    // Dim all lines before highlighting the matches.
     drainageLayer.eachLayer(function (layer) {
       layer.setStyle({
         color: "#cbd2dc",
@@ -246,7 +250,6 @@ document.addEventListener("DOMContentLoaded", async function () {
       });
     });
 
-    // Highlight matching drainage lines.
     matchingLayers.forEach(function (layer) {
       layer.setStyle({
         color: "#ff8c00",
@@ -254,12 +257,9 @@ document.addEventListener("DOMContentLoaded", async function () {
         opacity: 1
       });
 
-      if (layer.bringToFront) {
-        layer.bringToFront();
-      }
+      layer.bringToFront();
     });
 
-    // Zoom to the matching lines.
     if (matchingBounds.isValid()) {
       map.fitBounds(matchingBounds, {
         padding: [35, 35],
@@ -275,6 +275,305 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
   }
 
+  function toLocalXY(latitude, longitude, referenceLatitude) {
+    const radius = 6371000;
+
+    return {
+      x: radius * longitude * Math.PI / 180 *
+        Math.cos(referenceLatitude * Math.PI / 180),
+      y: radius * latitude * Math.PI / 180
+    };
+  }
+
+  function pointToSegmentDistance(point, start, end) {
+    const dx = end.x - start.x;
+    const dy = end.y - start.y;
+    const lengthSquared = dx * dx + dy * dy;
+
+    if (lengthSquared === 0) {
+      return Math.hypot(point.x - start.x, point.y - start.y);
+    }
+
+    let t = (
+      (point.x - start.x) * dx +
+      (point.y - start.y) * dy
+    ) / lengthSquared;
+
+    t = Math.max(0, Math.min(1, t));
+
+    return Math.hypot(
+      point.x - start.x - t * dx,
+      point.y - start.y - t * dy
+    );
+  }
+
+  function distanceToFeature(latitude, longitude, feature) {
+    if (!feature.geometry) return Infinity;
+
+    const point = toLocalXY(latitude, longitude, latitude);
+    const geometry = feature.geometry;
+
+    const lines = geometry.type === "LineString"
+      ? [geometry.coordinates]
+      : geometry.type === "MultiLineString"
+        ? geometry.coordinates
+        : [];
+
+    let minimumDistance = Infinity;
+
+    lines.forEach(function (line) {
+      for (let i = 0; i < line.length - 1; i++) {
+        const start = toLocalXY(
+          line[i][1], line[i][0], latitude
+        );
+
+        const end = toLocalXY(
+          line[i + 1][1], line[i + 1][0], latitude
+        );
+
+        minimumDistance = Math.min(
+          minimumDistance,
+          pointToSegmentDistance(point, start, end)
+        );
+      }
+    });
+
+    return minimumDistance;
+  }
+
+  function drainageConditionScore(properties) {
+    const keys = Object.keys(properties || {});
+
+    const statusKey = keys.find(key =>
+      /status|condition|drainage.*state/i.test(key)
+    );
+
+    if (!statusKey) return 50;
+
+    const status = String(properties[statusKey] || "")
+      .toLowerCase()
+      .trim();
+
+    if (/good|satisfactory|clear|functional/.test(status)) {
+      return 0;
+    }
+
+    if (/poor|bad|damaged|blocked|clogged|unsatisfactory/.test(status)) {
+      return 100;
+    }
+
+    return 50;
+  }
+
+  function analyseDrainage(latitude, longitude, features) {
+    const nearby = [];
+
+    features.forEach(function (feature) {
+      if (
+        distanceToFeature(latitude, longitude, feature) <= 500
+      ) {
+        nearby.push(
+          drainageConditionScore(feature.properties || {})
+        );
+      }
+    });
+
+    if (nearby.length === 0) {
+      return { score: 50, count: 0 };
+    }
+
+    return {
+      score: nearby.reduce((sum, value) => sum + value, 0) /
+        nearby.length,
+      count: nearby.length
+    };
+  }
+
+  async function getElevation(latitude, longitude) {
+    const url =
+      "https://api.open-meteo.com/v1/elevation" +
+      "?latitude=" + encodeURIComponent(latitude) +
+      "&longitude=" + encodeURIComponent(longitude);
+
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      throw new Error("Elevation service unavailable.");
+    }
+
+    const data = await response.json();
+    const elevation = Number(data.elevation?.[0]);
+
+    if (!Number.isFinite(elevation)) {
+      throw new Error("Invalid elevation data.");
+    }
+
+    return elevation;
+  }
+
+  function elevationScore(elevation) {
+    if (elevation <= 5) return 100;
+    if (elevation <= 10) return 75;
+    if (elevation <= 20) return 50;
+    if (elevation <= 40) return 25;
+    return 10;
+  }
+
+  async function loadHeatmap(features) {
+    statusElement.textContent =
+      "Drainage map loaded. Preparing locality risk heatmap...";
+
+    // Load Leaflet.heat only when needed.
+    if (typeof L.heatLayer !== "function") {
+      await new Promise(function (resolve, reject) {
+        const script = document.createElement("script");
+        script.src =
+          "https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js";
+        script.onload = resolve;
+        script.onerror = () =>
+          reject(new Error("Heatmap extension could not load."));
+        document.head.appendChild(script);
+      });
+    }
+
+    const yearSelect = document.getElementById("yearSelect");
+    const selectedYear = yearSelect
+      ? Number(yearSelect.value)
+      : 2021;
+
+    const year = annualRainfall[selectedYear]
+      ? selectedYear
+      : 2021;
+
+    const rainfallScore =
+      annualRainfall[year] / maximumRainfall * 100;
+
+    const heatPoints = [];
+    const markerLayer = L.layerGroup();
+
+    for (const [name, coordinates] of Object.entries(localities)) {
+      const latitude = coordinates[0];
+      const longitude = coordinates[1];
+
+      try {
+        const elevation = await getElevation(latitude, longitude);
+
+        const elevationIndicator = elevationScore(elevation);
+
+        const drainage = analyseDrainage(
+          latitude,
+          longitude,
+          features
+        );
+
+        const index = Math.round(
+          0.45 * rainfallScore +
+          0.25 * elevationIndicator +
+          0.30 * drainage.score
+        );
+
+        const intensity = index / 100;
+
+        heatPoints.push([
+          latitude,
+          longitude,
+          intensity
+        ]);
+
+        let color = "#17aaa3";
+        let category = "Lower prototype index";
+
+        if (index >= 65) {
+          color = "#d94b4b";
+          category = "Higher prototype index";
+        } else if (index >= 35) {
+          color = "#e5a323";
+          category = "Moderate prototype index";
+        }
+
+        const marker = L.circleMarker(
+          [latitude, longitude],
+          {
+            radius: 7,
+            color: "#ffffff",
+            weight: 2,
+            fillColor: color,
+            fillOpacity: 0.95
+          }
+        );
+
+        marker.bindPopup(`
+          <div>
+            <h3>${safeText(name)}</h3>
+            <p><strong>Preliminary index:</strong> ${index}/100</p>
+            <p><strong>Category:</strong> ${category}</p>
+            <p><strong>Estimated elevation:</strong> ${elevation.toFixed(1)} m</p>
+            <p><strong>Rainfall indicator (${year}):</strong> ${rainfallScore.toFixed(1)}/100</p>
+            <p><strong>Elevation indicator:</strong> ${elevationIndicator}/100</p>
+            <p><strong>Drainage records within 500 m:</strong> ${drainage.count}</p>
+            <p><strong>Drainage indicator:</strong> ${drainage.score.toFixed(1)}/100</p>
+            <p><em>Educational prototype indicator, not a flood forecast.</em></p>
+          </div>
+        `);
+
+        markerLayer.addLayer(marker);
+
+      } catch (error) {
+        console.warn("Could not analyse " + name, error);
+      }
+    }
+
+    if (heatPoints.length === 0) {
+      throw new Error("No locality heatmap points could be calculated.");
+    }
+
+    heatLayer = L.heatLayer(heatPoints, {
+      radius: 32,
+      blur: 24,
+      maxZoom: 15,
+      max: 1
+    });
+
+    const overlays = {
+      "Locality risk heatmap": heatLayer,
+      "Locality risk markers": markerLayer
+    };
+
+    heatControl = L.control.layers(
+      null,
+      overlays,
+      { collapsed: false }
+    ).addTo(map);
+
+    const legend = L.control({ position: "bottomright" });
+
+    legend.onAdd = function () {
+      const div = L.DomUtil.create("div", "info legend");
+
+      div.style.background = "white";
+      div.style.padding = "10px";
+      div.style.borderRadius = "6px";
+      div.style.boxShadow = "0 1px 5px rgba(0,0,0,0.3)";
+      div.style.lineHeight = "1.8";
+
+      div.innerHTML = `
+        <strong>Prototype Index</strong><br>
+        <span style="color:#17aaa3">●</span> Lower: 0–34<br>
+        <span style="color:#e5a323">●</span> Moderate: 35–64<br>
+        <span style="color:#d94b4b">●</span> Higher: 65–100
+      `;
+
+      return div;
+    };
+
+    legend.addTo(map);
+
+    statusElement.textContent =
+      "Loaded " + features.length.toLocaleString() +
+      " drainage lines and " + heatPoints.length +
+      " locality heatmap points. Use the map layer control to show the heatmap.";
+  }
+
   try {
     statusElement.textContent = "Loading Chennai drainage records...";
 
@@ -283,9 +582,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     );
 
     if (!response.ok) {
-      throw new Error(
-        "Could not load GeoJSON. HTTP status: " + response.status
-      );
+      throw new Error("GeoJSON HTTP error: " + response.status);
     }
 
     const data = await response.json();
@@ -294,31 +591,23 @@ document.addEventListener("DOMContentLoaded", async function () {
       data.type !== "FeatureCollection" ||
       !Array.isArray(data.features)
     ) {
-      throw new Error("The file is not a valid GeoJSON FeatureCollection.");
+      throw new Error("Invalid GeoJSON FeatureCollection.");
     }
 
     const validFeatures = data.features.filter(function (feature) {
-      const geometry = feature && feature.geometry;
-
-      return (
-        geometry &&
+      return feature.geometry &&
         (
-          geometry.type === "LineString" ||
-          geometry.type === "MultiLineString"
-        )
-      );
+          feature.geometry.type === "LineString" ||
+          feature.geometry.type === "MultiLineString"
+        );
     });
 
     if (validFeatures.length === 0) {
-      throw new Error("No valid drainage lines were found.");
+      throw new Error("No valid drainage lines found.");
     }
 
-    // Share drainage data with the other project features.
     window.FloodWatchDrainageFeatures = validFeatures;
 
-    originalFeatureCount = validFeatures.length;
-
-    // Draw the drainage network.
     drainageLayer = L.geoJSON(
       {
         type: "FeatureCollection",
@@ -326,7 +615,6 @@ document.addEventListener("DOMContentLoaded", async function () {
       },
       {
         style: lineStyle,
-
         onEachFeature: function (feature, layer) {
           layer.bindPopup(
             createPopup(feature.properties || {}),
@@ -334,10 +622,7 @@ document.addEventListener("DOMContentLoaded", async function () {
           );
 
           layer.on("mouseover", function () {
-            layer.setStyle({
-              weight: 4,
-              opacity: 1
-            });
+            layer.setStyle({ weight: 4, opacity: 1 });
           });
 
           layer.on("mouseout", function () {
@@ -345,9 +630,7 @@ document.addEventListener("DOMContentLoaded", async function () {
           });
         }
       }
-    );
-
-    drainageLayer.addTo(map);
+    ).addTo(map);
 
     originalBounds = drainageLayer.getBounds();
 
@@ -358,51 +641,38 @@ document.addEventListener("DOMContentLoaded", async function () {
       });
     }
 
-    statusElement.textContent =
-      "Successfully loaded " +
-      originalFeatureCount.toLocaleString() +
-      " drainage lines. Click any line to inspect its available details.";
-
-    // Attach search button.
     if (searchButton) {
       searchButton.addEventListener("click", searchDrainage);
     }
 
-    // Attach clear search button.
     if (clearButton) {
       clearButton.addEventListener("click", clearDrainageSearch);
     }
 
-    // Reset Map also clears the search.
     if (resetButton) {
       resetButton.addEventListener("click", clearDrainageSearch);
     }
 
-    // Press Enter to search.
     if (searchInput) {
       searchInput.addEventListener("keydown", function (event) {
-        if (event.key === "Enter") {
-          searchDrainage();
-        }
+        if (event.key === "Enter") searchDrainage();
       });
     }
 
-    requestAnimationFrame(function () {
-      map.invalidateSize();
-    });
+    requestAnimationFrame(() => map.invalidateSize());
+
+    // Prepare the optional heatmap after the drainage network loads.
+    await loadHeatmap(validFeatures);
 
     console.log(
-      "FloodWatch drainage map loaded:",
-      originalFeatureCount,
-      "features."
+      "FloodWatch drainage map and locality heatmap loaded."
     );
 
   } catch (error) {
-    console.error("FloodWatch drainage map error:", error);
+    console.error("FloodWatch map error:", error);
 
     statusElement.textContent =
-      "The drainage map could not load: " +
-      error.message +
-      " Check the data folder and run the website through a local server.";
+      "Map or heatmap error: " + error.message +
+      ". Check your internet connection and data folder.";
   }
 });
