@@ -27,7 +27,10 @@ document.addEventListener("DOMContentLoaded", async function () {
 
   let drainageLayer = null;
   let originalBounds = null;
-
+let localityZonesLayer = null;
+let localityMarkersLayer = null;
+let localityLegend = null;
+let localityLayerControl = null;
   const localities = {
     "Velachery": [12.9815, 80.2180],
     "Chennai Central": [13.0827, 80.2756],
@@ -417,10 +420,28 @@ document.addEventListener("DOMContentLoaded", async function () {
     return 10;
   }
 
-  async function loadLocalityRiskZones(features) {
-    statusElement.textContent =
-      "Drainage map loaded. Preparing locality risk zones...";
+async function loadLocalityRiskZones(features) {
 
+    // Remove previously displayed locality layers.
+    if (localityZonesLayer) {
+      map.removeLayer(localityZonesLayer);
+    }
+
+    if (localityMarkersLayer) {
+      map.removeLayer(localityMarkersLayer);
+    }
+
+    // Remove the previous layer selector and legend.
+    if (localityLayerControl) {
+      map.removeControl(localityLayerControl);
+    }
+
+    if (localityLegend) {
+      map.removeControl(localityLegend);
+    }
+
+    statusElement.textContent =
+      "Preparing locality risk zones...";
     const yearSelect = document.getElementById("yearSelect");
 
     const selectedYear = yearSelect
