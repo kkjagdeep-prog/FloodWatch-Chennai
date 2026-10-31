@@ -605,3 +605,528 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 });
+
+/* ==========================================
+   FloodWatch Chennai - Compare Locations
+   ========================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+  const locationA = document.getElementById("compareLocationA");
+  const locationB = document.getElementById("compareLocationB");
+  const compareButton = document.getElementById("compareLocationsButton");
+  const resultsBox = document.getElementById("comparisonResults");
+  const messageBox = document.getElementById("compareMessage");
+
+  if (!locationA || !locationB || !compareButton || !resultsBox) {
+    console.warn("Compare Locations section or its controls were not found.");
+    return;
+  }
+
+  const locations = {
+    "Velachery": [12.9815, 80.2180],
+    "Chennai Central": [13.0827, 80.2756],
+    "Adyar": [13.0067, 80.2570],
+    "Pallikaranai": [12.9381, 80.2150],
+    "Sholinganallur": [12.9010, 80.2279],
+    "Tambaram": [12.9249, 80.1000],
+    "Perungudi": [12.9600, 80.2420],
+    "Guindy": [13.0067, 80.2206],
+    "Anna Nagar": [13.0850, 80.2101],
+    "T. Nagar": [13.0418, 80.2341],
+    "Mylapore": [13.0339, 80.2619],
+    "Ambattur": [13.1143, 80.1548],
+    "Porur": [13.0358, 80.1561],
+    "Thiruvanmiyur": [12.9830, 80.2594]
+  };
+
+  // Populate both dropdowns.
+  Object.keys(locations).forEach(function (name) {
+    [locationA, locationB].forEach(function (select) {
+      const option = document.createElement("option");
+      option.value = name;
+      option.textContent = name;
+      select.appendChild(option);
+    });
+  });
+
+  // Select two different starting locations.
+  locationA.value = "Velachery";
+  locationB.value = "Adyar";
+
+  const annualRainfall = {
+    2017: 1571.592,
+    2018: 607.0303,
+    2019: 1183.238,
+    2020: 1310.849,
+    2021: 2157.371
+  };
+
+  const maximumRainfall = Math.max(
+    ...Object.values(annualRainfall)
+  );
+
+  let comparisonChart = null;
+
+  // Convert coordinates to approximate local metre coordinates.
+  function toLocalXY(latitude, longitude, referenceLatitude) {
+    const earthRadius = 6371000;
+
+    return {
+      x: earthRadius *
+        longitude * Math.PI / 180 *
+        Math.cos(referenceLatitude * Math.PI / 180),
+      y: earthRadius * latitude * Math.PI / 180
+    };
+  }
+
+  // Calculate the shortest distance from a point to a line segment.
+  function pointToSegmentDistance(point, start, end) {
+    const dx = end.x - start.x;
+    const dy = end.y - start.y;
+
+    const lengthSquared = dx * dx + dy * dy;
+
+    if (lengthSquared === 0) {
+      return Math.hypot(point.x - start.x, point.y - start.y);
+    }
+
+    let t = (
+      (point.x - start.x) * dx +
+      (point.y - start.y) * dy
+    ) / lengthSquared;
+
+    t = Math.max(0, Math.min(1, t));
+
+    const closestX = start.x + t * dx;
+    const closestY = start.y + t * dy;
+
+    return Math.hypot(
+      point.x - closestX,
+      point.y - closestY
+    );
+  }
+
+  // Find the closest distance to a drainage feature.
+  function distanceToFeature(latitude, longitude, feature) {
+    if (!feature.geometry) return Infinity;
+
+    const referenceLatitude = latitude;
+
+    const point = toLocalXY(
+      latitude,
+      longitude,
+      referenceLatitude
+    );
+
+    const geometry = feature.geometry;
+    let lines = [];
+
+    if (geometry.type === "LineString") {
+      lines = [geometry.coordinates];
+    } else if (geometry.type === "MultiLineString") {
+      lines = geometry.coordinates;
+    } else {
+      return Infinity;
+    }
+
+    let minimumDistance = Infinity;
+
+    lines.forEach(function (line) {
+      if (!Array.isArray(line) || line.length < 2) return;
+
+      for (let i = 0; i < line.length - 1; i++) {
+        const first = line[i];
+        const second = line[i + 1];
+
+        const start = toLocalXY(
+          first[1], first[0], referenceLatitude
+        );
+
+        const end = toLocalXY(
+          second[1], second[0], referenceLatitude
+        );
+
+        const distance = pointToSegmentDistance(
+          point, start, end
+        );
+
+        if (distance < minimumDistance) {
+          minimumDistance = distance;
+        }
+
+        if (minimumDistance === 0) return;
+      }
+    });
+
+    return minimumDistance;
+  }
+
+  function drainageConditionScore(properties) {
+    const keys = Object.keys(properties || {});
+
+    const statusKey = keys.find(function (key) {
+      return /status|condition|drainage.*state/i.test(key);
+    });
+
+    if (!statusKey) return 50;
+
+    const status = String(properties[statusKey] || "")
+      .toLowerCase()
+      .trim();
+
+    if (/good|satisfactory|clear|functional/.test(status)) {
+      return 0;
+    }
+
+    if (/poor|bad|damaged|blocked|clogged|unsatisfactory/.test(status)) {
+      return 100;
+    }
+
+    return 50;
+  }
+
+  // Calculate drainage information using the loaded map dataset.
+  function analyseDrainage(latitude, longitude) {
+    const features = window.FloodWatchDrainageFeatures;
+
+    if (!Array.isArray(features)) {
+      return {
+        score: 50,
+        count: 0,
+        available: false
+      };
+    }
+
+    const nearby = [];
+
+    features.forEach(function (feature) {
+      const distance = distanceToFeature(
+        latitude,
+        longitude,
+        feature
+      );
+
+      if (distance <= 500) {
+        nearby.push({
+          score: drainageConditionScore(
+            feature.properties || {}
+          )
+        });
+      }
+    });
+
+    if (nearby.length === 0) {
+      return {
+        score: 50,
+        count: 0,
+        available: true
+      };
+    }
+
+    const averageScore = nearby.reduce(
+      function (total, item) {
+        return total + item.score;
+      },
+      0
+    ) / nearby.length;
+
+    return {
+      score: averageScore,
+      count: nearby.length,
+      available: true
+    };
+  }
+
+  async function getElevation(latitude, longitude) {
+    const url =
+      "https://api.open-meteo.com/v1/elevation" +
+      "?latitude=" + encodeURIComponent(latitude) +
+      "&longitude=" + encodeURIComponent(longitude);
+
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      throw new Error("Elevation service unavailable.");
+    }
+
+    const data = await response.json();
+    const elevation = Number(data.elevation?.[0]);
+
+    if (!Number.isFinite(elevation)) {
+      throw new Error("Invalid elevation data.");
+    }
+
+    return elevation;
+  }
+
+  function calculateElevationScore(elevation) {
+    if (elevation <= 5) return 100;
+    if (elevation <= 10) return 75;
+    if (elevation <= 20) return 50;
+    if (elevation <= 40) return 25;
+    return 10;
+  }
+
+  async function analyseLocation(name, year) {
+    const coordinates = locations[name];
+
+    if (!coordinates) {
+      throw new Error("Location coordinates are unavailable.");
+    }
+
+    const latitude = coordinates[0];
+    const longitude = coordinates[1];
+
+    const elevation = await getElevation(
+      latitude,
+      longitude
+    );
+
+    const rainfallScore =
+      (annualRainfall[year] / maximumRainfall) * 100;
+
+    const elevationScore =
+      calculateElevationScore(elevation);
+
+    const drainage = analyseDrainage(
+      latitude,
+      longitude
+    );
+
+    const index = Math.round(
+      0.45 * rainfallScore +
+      0.25 * elevationScore +
+      0.30 * drainage.score
+    );
+
+    let category;
+
+    if (index < 35) {
+      category = "Lower prototype index";
+    } else if (index < 65) {
+      category = "Moderate prototype index";
+    } else {
+      category = "Higher prototype index";
+    }
+
+    return {
+      name: name,
+      elevation: elevation,
+      rainfallScore: rainfallScore,
+      elevationScore: elevationScore,
+      drainageScore: drainage.score,
+      drainageCount: drainage.count,
+      drainageAvailable: drainage.available,
+      index: index,
+      category: category
+    };
+  }
+
+  function displayResults(first, second, year) {
+    resultsBox.replaceChildren();
+
+    const heading = document.createElement("h3");
+    heading.textContent = "Location Comparison";
+    resultsBox.appendChild(heading);
+
+    const description = document.createElement("p");
+    description.textContent =
+      "Comparison using the historical rainfall data for " +
+      year + " and estimated elevation.";
+    resultsBox.appendChild(description);
+
+    const grid = document.createElement("div");
+    grid.className = "comparison-cards";
+
+    [first, second].forEach(function (item) {
+      const card = document.createElement("div");
+      card.className = "comparison-card";
+
+      const name = document.createElement("h3");
+      name.textContent = item.name;
+
+      const score = document.createElement("h2");
+      score.textContent = item.index + " / 100";
+
+      const category = document.createElement("p");
+      category.textContent = item.category;
+
+      const elevation = document.createElement("p");
+      elevation.textContent =
+        "Estimated elevation: " +
+        item.elevation.toFixed(1) + " metres";
+
+      const rainfall = document.createElement("p");
+      rainfall.textContent =
+        "Rainfall indicator: " +
+        item.rainfallScore.toFixed(1) + " / 100";
+
+      const elevationIndicator = document.createElement("p");
+      elevationIndicator.textContent =
+        "Elevation indicator: " +
+        item.elevationScore + " / 100";
+
+      const drainage = document.createElement("p");
+      drainage.textContent = item.drainageAvailable
+        ? "Drainage features within 500 m: " +
+          item.drainageCount +
+          " (condition indicator: " +
+          item.drainageScore.toFixed(1) + " / 100)"
+        : "Drainage dataset is not available.";
+
+      card.append(
+        name,
+        score,
+        category,
+        elevation,
+        rainfall,
+        elevationIndicator,
+        drainage
+      );
+
+      grid.appendChild(card);
+    });
+
+    resultsBox.appendChild(grid);
+
+    const comparison = document.createElement("p");
+
+    if (first.index < second.index) {
+      comparison.textContent =
+        first.name + " has the lower preliminary index.";
+    } else if (second.index < first.index) {
+      comparison.textContent =
+        second.name + " has the lower preliminary index.";
+    } else {
+      comparison.textContent =
+        "Both locations have the same preliminary index.";
+    }
+
+    resultsBox.appendChild(comparison);
+
+    const note = document.createElement("p");
+    note.textContent =
+      "Limitations: This is an educational prototype index, not a " +
+      "flood probability or prediction. Rainfall is Chennai-wide, " +
+      "elevation bands are provisional, and mapped drainage presence " +
+      "does not establish drainage capacity. Areas with no nearby " +
+      "drainage records receive a neutral drainage indicator.";
+
+    resultsBox.appendChild(note);
+
+    // Create a chart area.
+    const chartHeading = document.createElement("h3");
+    chartHeading.textContent = "Risk Indicator Comparison";
+
+    const canvas = document.createElement("canvas");
+    canvas.style.width = "100%";
+    canvas.style.maxHeight = "320px";
+
+    resultsBox.append(chartHeading, canvas);
+
+    if (typeof Chart !== "undefined") {
+      if (comparisonChart) {
+        comparisonChart.destroy();
+      }
+
+      comparisonChart = new Chart(canvas, {
+        type: "bar",
+        data: {
+          labels: [first.name, second.name],
+          datasets: [{
+            label: "Preliminary Index",
+            data: [first.index, second.index],
+            backgroundColor: ["#1769aa", "#17aaa3"],
+            borderRadius: 5
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 100,
+              title: {
+                display: true,
+                text: "Index (0–100)"
+              }
+            }
+          },
+          plugins: {
+            legend: {
+              display: false
+            }
+          }
+        }
+      });
+    }
+  }
+
+  compareButton.addEventListener("click", async function () {
+    const nameA = locationA.value;
+    const nameB = locationB.value;
+
+    if (!nameA || !nameB) {
+      if (messageBox) {
+        messageBox.textContent =
+          "Please select both locations.";
+      }
+      return;
+    }
+
+    if (nameA === nameB) {
+      if (messageBox) {
+        messageBox.textContent =
+          "Please select two different locations.";
+      }
+      return;
+    }
+
+    const yearSelect = document.getElementById("yearSelect");
+    const selectedYear = yearSelect
+      ? Number(yearSelect.value)
+      : 2021;
+
+    const year = annualRainfall[selectedYear]
+      ? selectedYear
+      : 2021;
+
+    compareButton.disabled = true;
+
+    if (messageBox) {
+      messageBox.textContent =
+        "Comparing locations. Fetching elevation and drainage data...";
+    }
+
+    resultsBox.replaceChildren();
+
+    try {
+      const results = await Promise.all([
+        analyseLocation(nameA, year),
+        analyseLocation(nameB, year)
+      ]);
+
+      displayResults(results[0], results[1], year);
+
+      if (messageBox) {
+        messageBox.textContent =
+          "Comparison completed successfully.";
+      }
+
+    } catch (error) {
+      if (messageBox) {
+        messageBox.textContent =
+          "Comparison could not be completed: " +
+          error.message;
+      }
+
+      console.error("FloodWatch comparison error:", error);
+
+    } finally {
+      compareButton.disabled = false;
+    }
+  });
+
+  console.log("FloodWatch location comparison loaded.");
+});
