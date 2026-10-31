@@ -3,30 +3,39 @@ document.addEventListener("DOMContentLoaded", async function () {
   const mapElement = document.getElementById("drainageMap");
   const statusElement = document.getElementById("drainage-map-status");
 
+  const searchInput = document.getElementById("drainageSearchInput");
+  const searchButton = document.getElementById("drainageSearchButton");
+  const clearButton = document.getElementById("drainageSearchClear");
+  const resetButton = document.getElementById("resetDrainageMap");
+  const searchResult = document.getElementById("drainageSearchResult");
+
   if (!mapElement || !statusElement) {
     console.error("Drainage map HTML elements were not found.");
     return;
   }
 
-  // Check whether the Leaflet map library loaded.
   if (typeof L === "undefined") {
     statusElement.textContent =
       "Map library failed to load. Check your internet connection and refresh.";
     return;
   }
 
-  // Create the map centered on Chennai.
+  // Create the map.
   const map = L.map("drainageMap", {
     preferCanvas: true
   }).setView([13.0827, 80.2707], 11);
 
-  // Add the OpenStreetMap background.
+  // Add OpenStreetMap background.
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
     attribution: "&copy; OpenStreetMap contributors"
   }).addTo(map);
 
-  // Safely display text from the dataset.
+  let drainageLayer = null;
+  let originalBounds = null;
+  let originalFeatureCount = 0;
+
+  // Safely display dataset text.
   function safeText(value) {
     return String(value ?? "Not available").replace(
       /[&<>"']/g,
@@ -61,9 +70,10 @@ document.addEventListener("DOMContentLoaded", async function () {
     return safeText(value) + suffix;
   }
 
-  // Colour routes according to their reported condition.
+  // Get the normal colour of a drainage line.
   function lineStyle(feature) {
     const properties = feature.properties || {};
+
     const status = String(
       getProperty(properties, "status") || ""
     ).trim().toLowerCase();
@@ -87,7 +97,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     };
   }
 
-  // Build the information popup for each drainage line.
+  // Create drainage information popup.
   function createPopup(properties) {
     const zone = getProperty(properties, "zone");
     const ward = getProperty(properties, "ward");
@@ -125,10 +135,149 @@ document.addEventListener("DOMContentLoaded", async function () {
     `;
   }
 
+  // Restore every drainage line to its original colour and style.
+  function restoreAllLines() {
+    if (!drainageLayer) return;
+
+    drainageLayer.eachLayer(function (layer) {
+      drainageLayer.resetStyle(layer);
+    });
+  }
+
+  // Clear search and return to the full drainage network.
+  function clearDrainageSearch() {
+    if (searchInput) {
+      searchInput.value = "";
+    }
+
+    if (searchResult) {
+      searchResult.textContent = "Search cleared. Showing all drainage lines.";
+    }
+
+    restoreAllLines();
+
+    if (originalBounds && originalBounds.isValid()) {
+      map.fitBounds(originalBounds, {
+        padding: [20, 20],
+        maxZoom: 14
+      });
+    }
+  }
+
+  // Search by zone or ward.
+  function searchDrainage() {
+    if (!searchInput || !drainageLayer) return;
+
+    const query = searchInput.value.trim().toLowerCase();
+
+    if (!query) {
+      if (searchResult) {
+        searchResult.textContent = "Please enter a zone or ward number.";
+      }
+      return;
+    }
+
+    // Accept inputs such as "zone 5", "ward 12", or simply "5".
+    const zoneMatch = query.match(/^zone\s*[:#-]?\s*(.+)$/i);
+    const wardMatch = query.match(/^ward\s*[:#-]?\s*(.+)$/i);
+
+    const searchType = zoneMatch ? "zone" : wardMatch ? "ward" : "both";
+
+    const searchValue = (
+      zoneMatch ? zoneMatch[1] :
+      wardMatch ? wardMatch[1] :
+      query
+    ).trim();
+
+    const matchingLayers = [];
+    const matchingBounds = L.latLngBounds([]);
+
+    drainageLayer.eachLayer(function (layer) {
+      const properties = layer.feature.properties || {};
+
+      const zone = String(
+        getProperty(properties, "zone") ?? ""
+      ).trim().toLowerCase();
+
+      const ward = String(
+        getProperty(properties, "ward") ?? ""
+      ).trim().toLowerCase();
+
+      const matchesZone =
+        zone === searchValue ||
+        zone === "zone " + searchValue;
+
+      const matchesWard =
+        ward === searchValue ||
+        ward === "ward " + searchValue;
+
+      const matches =
+        searchType === "zone" ? matchesZone :
+        searchType === "ward" ? matchesWard :
+        (matchesZone || matchesWard);
+
+      if (matches) {
+        matchingLayers.push(layer);
+
+        if (layer.getBounds && layer.getBounds().isValid()) {
+          matchingBounds.extend(layer.getBounds());
+        }
+      }
+    });
+
+    // No matching records.
+    if (matchingLayers.length === 0) {
+      restoreAllLines();
+
+      if (searchResult) {
+        searchResult.textContent =
+          "No drainage records found for " + query +
+          ". Check the zone or ward number.";
+      }
+      return;
+    }
+
+    // Dim all lines before highlighting the matches.
+    drainageLayer.eachLayer(function (layer) {
+      layer.setStyle({
+        color: "#cbd2dc",
+        weight: 1,
+        opacity: 0.2
+      });
+    });
+
+    // Highlight matching drainage lines.
+    matchingLayers.forEach(function (layer) {
+      layer.setStyle({
+        color: "#ff8c00",
+        weight: 5,
+        opacity: 1
+      });
+
+      if (layer.bringToFront) {
+        layer.bringToFront();
+      }
+    });
+
+    // Zoom to the matching lines.
+    if (matchingBounds.isValid()) {
+      map.fitBounds(matchingBounds, {
+        padding: [35, 35],
+        maxZoom: 16
+      });
+    }
+
+    if (searchResult) {
+      searchResult.textContent =
+        "Found " + matchingLayers.length.toLocaleString() +
+        " drainage records matching " + query +
+        ". Matching lines are highlighted in orange.";
+    }
+  }
+
   try {
     statusElement.textContent = "Loading Chennai drainage records...";
 
-    // Load the downloaded GeoJSON file.
     const response = await fetch(
       "data/chennai_drains_complete.geojson"
     );
@@ -145,12 +294,9 @@ document.addEventListener("DOMContentLoaded", async function () {
       data.type !== "FeatureCollection" ||
       !Array.isArray(data.features)
     ) {
-      throw new Error(
-        "The downloaded file is not a valid GeoJSON FeatureCollection."
-      );
+      throw new Error("The file is not a valid GeoJSON FeatureCollection.");
     }
 
-    // Keep only drainage features with supported line geometry.
     const validFeatures = data.features.filter(function (feature) {
       const geometry = feature && feature.geometry;
 
@@ -164,13 +310,16 @@ document.addEventListener("DOMContentLoaded", async function () {
     });
 
     if (validFeatures.length === 0) {
-      throw new Error(
-        "No valid drainage lines were found in the GeoJSON file."
-      );
+      throw new Error("No valid drainage lines were found.");
     }
 
+    // Share drainage data with the other project features.
+    window.FloodWatchDrainageFeatures = validFeatures;
+
+    originalFeatureCount = validFeatures.length;
+
     // Draw the drainage network.
-    const drainageLayer = L.geoJSON(
+    drainageLayer = L.geoJSON(
       {
         type: "FeatureCollection",
         features: validFeatures
@@ -200,11 +349,10 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     drainageLayer.addTo(map);
 
-    // Zoom to the drainage network.
-    const bounds = drainageLayer.getBounds();
+    originalBounds = drainageLayer.getBounds();
 
-    if (bounds.isValid()) {
-      map.fitBounds(bounds, {
+    if (originalBounds.isValid()) {
+      map.fitBounds(originalBounds, {
         padding: [20, 20],
         maxZoom: 14
       });
@@ -212,13 +360,42 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     statusElement.textContent =
       "Successfully loaded " +
-      validFeatures.length.toLocaleString() +
+      originalFeatureCount.toLocaleString() +
       " drainage lines. Click any line to inspect its available details.";
 
-    // Ensure the map renders at the correct size.
+    // Attach search button.
+    if (searchButton) {
+      searchButton.addEventListener("click", searchDrainage);
+    }
+
+    // Attach clear search button.
+    if (clearButton) {
+      clearButton.addEventListener("click", clearDrainageSearch);
+    }
+
+    // Reset Map also clears the search.
+    if (resetButton) {
+      resetButton.addEventListener("click", clearDrainageSearch);
+    }
+
+    // Press Enter to search.
+    if (searchInput) {
+      searchInput.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+          searchDrainage();
+        }
+      });
+    }
+
     requestAnimationFrame(function () {
       map.invalidateSize();
     });
+
+    console.log(
+      "FloodWatch drainage map loaded:",
+      originalFeatureCount,
+      "features."
+    );
 
   } catch (error) {
     console.error("FloodWatch drainage map error:", error);
