@@ -27,8 +27,6 @@ document.addEventListener("DOMContentLoaded", async function () {
 
   let drainageLayer = null;
   let originalBounds = null;
-  let heatLayer = null;
-  let heatControl = null;
 
   const localities = {
     "Velachery": [12.9815, 80.2180],
@@ -419,26 +417,9 @@ document.addEventListener("DOMContentLoaded", async function () {
     return 10;
   }
 
-  async function loadHeatmap(features) {
+  async function loadLocalityRiskZones(features) {
     statusElement.textContent =
-      "Drainage map loaded. Preparing locality risk heatmap...";
-
-    // Load Leaflet.heat extension.
-    if (typeof L.heatLayer !== "function") {
-      await new Promise(function (resolve, reject) {
-        const script = document.createElement("script");
-
-        script.src =
-          "https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js";
-
-        script.onload = resolve;
-
-        script.onerror = () =>
-          reject(new Error("Heatmap extension could not load."));
-
-        document.head.appendChild(script);
-      });
-    }
+      "Drainage map loaded. Preparing locality risk zones...";
 
     const yearSelect = document.getElementById("yearSelect");
 
@@ -453,8 +434,10 @@ document.addEventListener("DOMContentLoaded", async function () {
     const rainfallScore =
       annualRainfall[year] / maximumRainfall * 100;
 
-    const heatPoints = [];
+    const zonesLayer = L.layerGroup();
     const markerLayer = L.layerGroup();
+
+    let successfulLocalities = 0;
 
     for (const [name, coordinates] of Object.entries(localities)) {
       const latitude = coordinates[0];
@@ -477,37 +460,18 @@ document.addEventListener("DOMContentLoaded", async function () {
           0.30 * drainage.score
         );
 
-        const intensity = index / 100;
-
-        heatPoints.push([
-          latitude,
-          longitude,
-          intensity
-        ]);
-
         let color = "#17aaa3";
-        let category = "Lower prototype index";
+        let category = "Lower preliminary index";
 
         if (index >= 65) {
           color = "#d94b4b";
-          category = "Higher prototype index";
+          category = "Higher preliminary index";
         } else if (index >= 35) {
           color = "#e5a323";
-          category = "Moderate prototype index";
+          category = "Moderate preliminary index";
         }
 
-        const marker = L.circleMarker(
-          [latitude, longitude],
-          {
-            radius: 7,
-            color: "#ffffff",
-            weight: 2,
-            fillColor: color,
-            fillOpacity: 0.95
-          }
-        );
-
-        marker.bindPopup(`
+        const popupContent = `
           <div>
             <h3>${safeText(name)}</h3>
             <p><strong>Preliminary index:</strong> ${index}/100</p>
@@ -519,51 +483,69 @@ document.addEventListener("DOMContentLoaded", async function () {
             <p><strong>Drainage indicator:</strong> ${drainage.score.toFixed(1)}/100</p>
             <p><em>Educational prototype indicator, not a flood forecast.</em></p>
           </div>
-        `);
+        `;
 
+        // Draw a separate 350-metre circle around this locality.
+        const riskZone = L.circle(
+          [latitude, longitude],
+          {
+            radius: 350,
+            color: color,
+            weight: 2,
+            opacity: 0.9,
+            fillColor: color,
+            fillOpacity: 0.20
+          }
+        );
+
+        riskZone.bindPopup(popupContent);
+        zonesLayer.addLayer(riskZone);
+
+        // Add a marker at the centre of the locality.
+        const marker = L.circleMarker(
+          [latitude, longitude],
+          {
+            radius: 7,
+            color: "#ffffff",
+            weight: 2,
+            fillColor: color,
+            fillOpacity: 1
+          }
+        );
+
+        marker.bindPopup(popupContent);
         markerLayer.addLayer(marker);
+
+        successfulLocalities++;
 
       } catch (error) {
         console.warn("Could not analyse " + name, error);
       }
     }
 
-    if (heatPoints.length === 0) {
-      throw new Error("No locality heatmap points could be calculated.");
+    if (successfulLocalities === 0) {
+      throw new Error("No locality risk zones could be calculated.");
     }
 
-    // Green-yellow-orange-red heatmap gradient.
-   heatLayer = L.heatLayer(heatPoints, {
-  radius: 22,
-  blur: 18,
-  maxZoom: 16,
-  minOpacity: 0.35,
-  max: 1,
-  gradient: {
-    0.20: "#2ecc71",
-    0.40: "#a3d977",
-    0.60: "#f1c40f",
-    0.80: "#ff8c00",
-    1.00: "#e53935"
-  }
-});
-
-    // Show the heatmap automatically.
-    heatLayer.addTo(map);
+    // Display both layers on the map by default.
+    zonesLayer.addTo(map);
+    markerLayer.addTo(map);
 
     const overlays = {
-      "Locality risk heatmap": heatLayer,
+      "Locality risk zones": zonesLayer,
       "Locality risk markers": markerLayer
     };
 
-    heatControl = L.control.layers(
+    L.control.layers(
       null,
       overlays,
       { collapsed: false }
     ).addTo(map);
 
-    // Heatmap legend.
-    const legend = L.control({ position: "bottomright" });
+    // Create the risk index legend.
+    const legend = L.control({
+      position: "bottomright"
+    });
 
     legend.onAdd = function () {
       const div = L.DomUtil.create("div", "info legend");
@@ -572,35 +554,33 @@ document.addEventListener("DOMContentLoaded", async function () {
       div.style.padding = "12px";
       div.style.borderRadius = "8px";
       div.style.boxShadow = "0 1px 5px rgba(0,0,0,0.3)";
-      div.style.lineHeight = "1.6";
+      div.style.lineHeight = "1.8";
       div.style.minWidth = "170px";
 
       div.innerHTML = `
         <strong>Preliminary Risk Index</strong>
 
-        <div style="
-          width: 160px;
-          height: 13px;
-          margin: 9px 0 5px;
-          border-radius: 7px;
-          background: linear-gradient(
-            to right,
-            #2ecc71,
-            #a3d977,
-            #f1c40f,
-            #ff8c00,
-            #e53935
-          );
-        "></div>
-
-        <div style="
-          display: flex;
-          justify-content: space-between;
-          font-size: 11px;
-        ">
-          <span>Lower</span>
-          <span>Higher</span>
+        <div style="margin-top:8px;">
+          <span style="color:#17aaa3;">●</span>
+          Lower (0–34)
         </div>
+
+        <div>
+          <span style="color:#e5a323;">●</span>
+          Moderate (35–64)
+        </div>
+
+        <div>
+          <span style="color:#d94b4b;">●</span>
+          Higher (65–100)
+        </div>
+
+        <hr style="margin:8px 0;">
+
+        <small>
+          Each circle represents a 350 m visual area
+          around a selected locality.
+        </small>
       `;
 
       return div;
@@ -610,8 +590,8 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     statusElement.textContent =
       "Loaded " + features.length.toLocaleString() +
-      " drainage lines and " + heatPoints.length +
-      " locality heatmap points. The heatmap is displayed by default.";
+      " drainage lines and " + successfulLocalities +
+      " locality risk zones. Click a circle or marker for details.";
   }
 
   try {
@@ -701,18 +681,18 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     requestAnimationFrame(() => map.invalidateSize());
 
-    // Prepare the heatmap after the drainage network loads.
-    await loadHeatmap(validFeatures);
+    // Prepare locality risk zones after the drainage network loads.
+    await loadLocalityRiskZones(validFeatures);
 
     console.log(
-      "FloodWatch drainage map and locality heatmap loaded."
+      "FloodWatch drainage map and locality risk zones loaded."
     );
 
   } catch (error) {
     console.error("FloodWatch map error:", error);
 
     statusElement.textContent =
-      "Map or heatmap error: " + error.message +
+      "Map or risk zone error: " + error.message +
       ". Check your internet connection and data folder.";
   }
 });
