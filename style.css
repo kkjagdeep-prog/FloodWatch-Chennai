@@ -1,0 +1,359 @@
+/* ===================================
+   FloodWatch Chennai — Main Styles
+   =================================== */
+
+:root {
+  --navy: #102d50;
+  --blue: #1769aa;
+  --teal: #17aaa3;
+  --pale-blue: #eaf4fc;
+  --page-bg: #f4f8fc;
+  --white: #ffffff;
+  --text: #23384e;
+  --muted: #63758a;
+  --border: #e0e9f2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  margin: 0;
+  background: var(--page-bg);
+  color: var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.65;
+}
+
+a {
+  text-decoration: none;
+}
+
+h1, h2, h3, p {
+  margin-top: 0;
+}
+
+h1, h2, h3 {
+  color: var(--navy);
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: clamp(26px, 3vw, 36px);
+  margin-bottom: 12px;
+}
+
+p {
+  color: var(--muted);
+}
+
+/* Navigation */
+
+.navbar {
+  min-height: 76px;
+  padding: 16px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 3px 15px rgba(16, 45, 80, 0.05);
+}
+
+.logo {
+  color: var(--navy);
+  font-size: 21px;
+  font-weight: 750;
+  letter-spacing: -0.4px;
+}
+
+.navbar nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.navbar nav a {
+  color: #435970;
+  font-size: 15px;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.navbar nav a:hover {
+  color: var(--teal);
+}
+
+/* Hero */
+
+.hero {
+  min-height: 430px;
+  padding: 76px 9%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 85% 20%, #2e7bb8 0, transparent 33%),
+    linear-gradient(120deg, #102d50, #185f96);
+}
+
+.hero-content {
+  max-width: 680px;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: var(--teal);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.hero .eyebrow {
+  color: #8de9e1;
+}
+
+.hero h1 {
+  margin-bottom: 20px;
+  color: var(--white);
+  font-size: clamp(38px, 5vw, 58px);
+  letter-spacing: -1.6px;
+  line-height: 1.12;
+}
+
+.hero h1 span {
+  color: #76e1d9;
+}
+
+.hero-content > p {
+  max-width: 570px;
+  margin-bottom: 28px;
+  color: #e0edf8;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.primary-button {
+  display: inline-block;
+  padding: 13px 22px;
+  border-radius: 9px;
+  background: var(--white);
+  color: var(--navy);
+  font-weight: 750;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.12);
+  transition: transform 0.2s, background 0.2s;
+}
+
+.primary-button:hover {
+  background: #dff8f5;
+  transform: translateY(-2px);
+}
+
+.rain-art {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 190px;
+  height: 190px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 42px;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 90px;
+  transform: rotate(4deg);
+}
+
+/* Main sections */
+
+.section {
+  padding: 66px 8%;
+}
+
+.dashboard,
+.rainfall-section,
+.annual-comparison {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.rainfall-section {
+  max-width: none;
+  background: var(--pale-blue);
+}
+
+.section-intro {
+  max-width: 680px;
+  margin-bottom: 30px;
+  font-size: 16px;
+}
+
+/* Dashboard cards */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 30px;
+}
+
+.info-card {
+  padding: 27px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--white);
+  box-shadow: 0 5px 20px rgba(16, 45, 80, 0.045);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.info-card:hover {
+  transform
+
+/* FloodWatch Chennai - Elevation Explorer */
+
+.elevation-card {
+  margin-top: 24px;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #d6e8ef;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(16, 45, 80, 0.06);
+}
+
+.elevation-card label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 600;
+  color: #102d50;
+}
+
+#elevationLocation {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  padding: 12px;
+  margin-bottom: 16px;
+  border: 1px solid #cbd9e6;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #23384e;
+  font: inherit;
+}
+
+.elevation-result {
+  margin-top: 20px;
+  padding: 18px;
+  border-radius: 10px;
+  background: #eaf4fc;
+  color: #102d50;
+  line-height: 1.7;
+}
+
+.elevation-note {
+  margin-top: 14px;
+  color: #5d7084;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+#elevationLookupButton {
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .elevation-card {
+    padding: 16px;
+  }
+
+  #elevationLocation {
+    max-width: 100%;
+  }
+}
+
+/* FloodWatch Chennai - Preliminary Risk Analysis */
+
+.risk-analysis-card {
+  margin-top: 24px;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #d6e8ef;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(16, 45, 80, 0.06);
+}
+
+.risk-analysis-card h3 {
+  color: #102d50;
+  margin-top: 0;
+}
+
+.risk-result {
+  margin-top: 18px;
+  padding: 18px;
+  border-radius: 10px;
+  background: #eaf4fc;
+  color: #102d50;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+#calculateRiskButton {
+  margin-top: 8px;
+  cursor: pointer;
+}
+
+.risk-result h4 {
+  margin-top: 0;
+}
+
+@media (max-width: 600px) {
+  .risk-analysis-card {
+    padding: 16px;
+  }
+}
+
+/* FloodWatch Chennai drainage map visibility fix */
+
+#drainageMap {
+  display: block !important;
+  width: 100% !important;
+  height: 520px !important;
+  min-height: 520px !important;
+  position: relative !important;
+  background-color: #eaf4fc;
+  border: 1px solid #d6e4ef;
+  border-radius: 12px;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.drainage-map-section {
+  display: block;
+  min-height: 600px;
+  margin: 40px auto;
+  padding: 30px;
+  position: relative;
+  overflow: visible;
+}
+
+@media (max-width: 600px) {
+  #drainageMap {
+    height: 400px !important;
+    min-height: 400px !important;
+  }
+
+  .drainage-map-section {
+    padding: 18px;
+    margin: 24px 12px;
+  }
+}

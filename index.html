@@ -1,0 +1,512 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>FloodWatch Chennai</title>
+
+  <!-- Website styling -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Leaflet map styling -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  >
+
+  <!-- Chart.js for rainfall graphs -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"
+    defer>
+  </script>
+
+  <!-- Leaflet interactive map library -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    defer>
+  </script>
+
+  <!-- Existing rainfall and website functions -->
+  <script src="script.js" defer></script>
+
+  <!-- Interactive drainage map -->
+  <script src="drainage-map.js" defer></script>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <header class="navbar">
+    <a class="logo" href="#home">🌧️ FloodWatch Chennai</a>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#statistics">Statistics</a>
+      <a href="#rainfall">Rainfall</a>
+      <a href="#annualComparison">Annual Comparison</a>
+      <a href="#drainage-map-section">Drainage Map</a>
+      <a href="#elevation">Elevation</a>
+      <a href="#riskAnalysis">Flood Risk</a>
+      <a href="#insights">Insights</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="eyebrow">
+          RAINFALL MONITORING &amp; FLOOD AWARENESS
+        </span>
+
+        <h1>FloodWatch <span>Chennai</span></h1>
+
+        <p>
+          Explore Chennai's rainfall patterns and understand how
+          rainfall monitoring can support flood awareness and
+          preparedness.
+        </p>
+
+        <a class="primary-button" href="#dashboard">
+          Explore Dashboard
+        </a>
+      </div>
+
+      <div class="rain-art" aria-hidden="true">🌧️</div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section class="section dashboard" id="dashboard">
+      <h2>Rainfall Dashboard</h2>
+
+      <p>
+        Explore rainfall information and flood-awareness resources.
+      </p>
+
+      <div class="cards">
+
+        <article class="info-card">
+          <div class="card-icon">🌊</div>
+          <h3>Flood Map</h3>
+          <p>
+            Learn about flood-prone areas and the importance
+            of preparedness.
+          </p>
+          <button
+            type="button"
+            class="card-button"
+            data-message="This educational website does not currently provide a live flood map.">
+            Explore
+          </button>
+        </article>
+
+        <article class="info-card">
+          <div class="card-icon">📊</div>
+          <h3>Rainfall Statistics</h3>
+          <p>
+            Explore monthly rainfall, annual totals and
+            year-to-year variations.
+          </p>
+          <button
+            type="button"
+            class="card-button"
+            data-message="Use the statistics and graphs below to explore the supplied Chennai rainfall dataset.">
+            View Statistics
+          </button>
+        </article>
+
+        <article class="info-card">
+          <div class="card-icon">⚠️</div>
+          <h3>Flood Awareness</h3>
+          <p>
+            Learn about rainfall-related risks and
+            flood preparedness.
+          </p>
+          <button
+            type="button"
+            class="card-button"
+            data-message="Follow official weather alerts. Never walk or drive through floodwater.">
+            Learn More
+          </button>
+        </article>
+
+      </div>
+
+      <div
+        class="notice"
+        id="notice"
+        role="status"
+        aria-live="polite">
+      </div>
+    </section>
+
+    <!-- INTERACTIVE DRAINAGE MAP -->
+    <section
+      class="section drainage-map-section"
+      id="drainage-map-section">
+
+      <div class="drainage-map-heading">
+        <p class="section-eyebrow">
+          CHENNAI DRAINAGE NETWORK
+        </p>
+
+        <h2>Interactive Drainage Map</h2>
+
+        <p>
+          Explore mapped drainage routes across Chennai.
+          Select a drainage line to inspect the available
+          information about its location, dimensions, water flow
+          and reported condition.
+        </p>
+      </div>
+
+      <div class="drainage-map-legend">
+        <span>
+          <i class="legend-line good"></i>
+          Reported good condition
+        </span>
+
+        <span>
+          <i class="legend-line bad"></i>
+          Reported bad condition
+        </span>
+
+        <span>
+          <i class="legend-line unknown"></i>
+          Other / unreported condition
+        </span>
+      </div>
+
+      <div
+        id="drainage-map-status"
+        role="status"
+        aria-live="polite">
+        Preparing the drainage map...
+      </div>
+
+      <!-- Leaflet renders the map inside this element -->
+      <div
+        id="drainageMap"
+        style="display:block;width:100%;height:520px;min-height:520px;position:relative;"
+        aria-label="Interactive map of Chennai drainage lines">
+      </div>
+
+      <p class="drainage-map-note">
+        Drainage information is based on the downloaded dataset
+        and may not represent current conditions. This educational
+        map is not a live flood-warning service.
+      </p>
+
+    </section>
+
+    <!-- RAINFALL STATISTICS -->
+    <section class="section statistics-section" id="statistics">
+      <h2>Chennai Rainfall Statistics</h2>
+
+      <p>
+        Summary of the rainfall values for the selected year.
+      </p>
+
+      <div class="stats-grid">
+
+        <article class="stat-card">
+          <h3>Selected Year</h3>
+          <p class="stat-number" id="selectedYearStat">2021</p>
+          <p>Choose a year using the monthly graph selector.</p>
+        </article>
+
+        <article class="stat-card">
+          <h3>Total Annual Rainfall</h3>
+          <p class="stat-number" id="annualTotalStat">2157.37 mm</p>
+          <p>Annual total from the supplied dataset.</p>
+        </article>
+
+        <article class="stat-card">
+          <h3>Highest Rainfall Month</h3>
+          <p class="stat-number" id="wettestMonthStat">November</p>
+          <p id="wettestMonthValue">1061.64 mm</p>
+        </article>
+
+        <article class="stat-card">
+          <h3>Average Monthly Rainfall</h3>
+          <p class="stat-number" id="averageRainfallStat">179.78 mm</p>
+          <p>Annual total divided by 12.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- MONTHLY RAINFALL GRAPH -->
+    <section class="section rainfall-section" id="rainfall">
+      <h2>Monthly Rainfall</h2>
+
+      <p>
+        Select a year to explore monthly rainfall values.
+      </p>
+
+      <div class="chart-card">
+        <div class="chart-heading">
+          <div>
+            <h3>Monthly Rainfall Comparison</h3>
+            <p>Rainfall distribution throughout the year</p>
+          </div>
+
+          <div class="year-selector">
+            <label for="yearSelect">Select year:</label>
+
+            <select id="yearSelect">
+              <option value="2017">2017</option>
+              <option value="2018">2018</option>
+              <option value="2019">2019</option>
+              <option value="2020">2020</option>
+              <option value="2021" selected>2021</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="chart-unit">Rainfall (mm)</div>
+
+        <canvas id="rainfallChart">
+          Your browser does not support canvas charts.
+        </canvas>
+
+        <p class="chart-note">
+          Source: supplied monthly rainfall table. Values are
+          presented in millimetres.
+        </p>
+      </div>
+
+      <!-- MONTHLY RAINFALL LOOKUP -->
+      <div class="month-lookup">
+        <h3>Rainfall Lookup</h3>
+
+        <p>
+          Find the rainfall value for a particular month and year.
+        </p>
+
+        <label for="monthSelect">Select month:</label>
+
+        <select id="monthSelect">
+          <option value="0">January</option>
+          <option value="1">February</option>
+          <option value="2">March</option>
+          <option value="3">April</option>
+          <option value="4">May</option>
+          <option value="5">June</option>
+          <option value="6">July</option>
+          <option value="7">August</option>
+          <option value="8">September</option>
+          <option value="9">October</option>
+          <option value="10">November</option>
+          <option value="11">December</option>
+        </select>
+
+        <button type="button" id="lookupButton">
+          Find Rainfall
+        </button>
+
+        <p id="lookupResult" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- ANNUAL RAINFALL GRAPH -->
+    <section
+      class="section annual-comparison"
+      id="annualComparison">
+
+      <h2>Annual Rainfall Comparison</h2>
+
+      <p>
+        Compare the supplied annual rainfall totals from 2017 to 2021.
+      </p>
+
+      <div class="chart-card">
+        <div class="chart-heading">
+          <div>
+            <h3>Year-by-Year Comparison</h3>
+            <p>Annual rainfall totals</p>
+          </div>
+        </div>
+
+        <div class="chart-unit">Annual Rainfall (mm)</div>
+
+        <canvas id="annualRainfallChart">
+          Your browser does not support canvas charts.
+        </canvas>
+
+        <p class="chart-note">
+          Annual totals use the values provided in the rainfall table.
+        </p>
+      </div>
+    </section>
+
+    <!-- RAINFALL INSIGHTS -->
+    <section class="section" id="insights">
+      <div class="rainfall-insights">
+        <h2>Rainfall Insights</h2>
+
+        <p>
+          Explore rainfall trends and understand their importance
+          for flood awareness.
+        </p>
+
+        <div class="insight-grid">
+
+          <article class="insight-card">
+            <p class="insight-label">Monthly Pattern</p>
+            <h3>Seasonal Variation</h3>
+            <p>
+              Rainfall varies between months. Use the monthly graph
+              to explore the distribution of rainfall throughout
+              each year.
+            </p>
+          </article>
+
+          <article class="insight-card">
+            <p class="insight-label">Annual Pattern</p>
+            <h3>Year-to-Year Changes</h3>
+            <p>
+              Compare annual totals to understand differences
+              between the five years in the dataset.
+            </p>
+          </article>
+
+          <article class="insight-card">
+            <p class="insight-label">Flood Awareness</p>
+            <h3>Rainfall and Flood Risk</h3>
+            <p>
+              Flood risk also depends on drainage capacity,
+              ground conditions, water levels and infrastructure.
+            </p>
+          </article>
+
+          <article class="insight-card">
+            <p class="insight-label">Future Development</p>
+            <h3>Historical Data Analysis</h3>
+            <p>
+              Verified historical records can support more detailed
+              rainfall analysis and future project improvements.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ELEVATION EXPLORER -->
+    <section id="elevation" class="section">
+      <h2>Chennai Elevation Explorer</h2>
+
+      <p>
+        Explore estimated elevation above sea level for selected
+        locations across Chennai.
+      </p>
+
+      <div class="elevation-card">
+        <label for="elevationLocation">Select a Chennai location</label>
+
+        <select id="elevationLocation">
+          <option value="13.0827,80.2707">Chennai Central</option>
+          <option value="12.9750,80.2207">Velachery</option>
+          <option value="13.0067,80.2570">Adyar</option>
+          <option value="13.0418,80.2341">T. Nagar</option>
+          <option value="12.9650,80.2460">Perungudi</option>
+          <option value="12.9380,80.2120">Pallikaranai</option>
+          <option value="12.9249,80.1000">Tambaram</option>
+          <option value="13.1360,80.2490">Kodungaiyur</option>
+          <option value="13.0850,80.2101">Anna Nagar</option>
+          <option value="12.9010,80.2279">Sholinganallur</option>
+          <option value="13.0368,80.2676">Mylapore</option>
+          <option value="13.0358,80.1582">Porur</option>
+          <option value="13.1600,80.3000">Thiruvottiyur</option>
+          <option value="13.1143,80.1548">Ambattur</option>
+          <option value="13.1147,80.1010">Avadi</option>
+        </select>
+
+        <button
+          type="button"
+          id="elevationLookupButton"
+          class="primary-button">
+          Check Elevation
+        </button>
+
+        <div
+          id="elevationResult"
+          class="elevation-result"
+          aria-live="polite">
+          Select a location and click Check Elevation.
+        </div>
+
+        <p class="elevation-note">
+          Preliminary location coordinates and approximate 90 m
+          elevation data. Values are estimates, not street-level
+          survey measurements.
+        </p>
+      </div>
+
+      <!-- PRELIMINARY FLOOD RISK ANALYSIS -->
+      <div class="risk-analysis-card" id="riskAnalysis">
+        <h3>Preliminary Flood Risk Analysis</h3>
+
+        <p>
+          Explore a prototype risk index using historical annual
+          rainfall and estimated elevation.
+        </p>
+
+        <button
+          type="button"
+          id="calculateRiskButton"
+          class="primary-button">
+          Calculate Preliminary Risk Index
+        </button>
+
+        <div
+          id="riskResult"
+          class="risk-result"
+          aria-live="polite">
+          Check an elevation first, then calculate the preliminary index.
+        </div>
+
+        <p class="elevation-note">
+          Prototype only. This is not a measured flood probability.
+          Flood history, drainage and local rainfall validation are
+          not yet included.
+        </p>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section about" id="about">
+      <h2>About FloodWatch Chennai</h2>
+
+      <p>
+        FloodWatch Chennai is an educational capstone project
+        exploring rainfall information and flood awareness.
+        It presents monthly rainfall values, annual comparisons,
+        summary statistics, estimated elevation and a preliminary
+        risk index to help users explore the available information.
+      </p>
+
+      <div class="disclaimer">
+        <strong>Important:</strong>
+        This website is an educational project, not a live
+        flood-warning service. The preliminary risk index is not
+        a verified probability of flooding. Follow official weather
+        alerts and emergency guidance from local authorities.
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>FloodWatch Chennai | Educational Capstone Project</p>
+  </footer>
+
+</body>
+</html>
