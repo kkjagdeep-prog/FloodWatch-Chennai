@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", async function () {
   const mapElement = document.getElementById("drainageMap");
   const statusElement = document.getElementById("drainage-map-status");
@@ -27,10 +26,11 @@ document.addEventListener("DOMContentLoaded", async function () {
 
   let drainageLayer = null;
   let originalBounds = null;
-let localityZonesLayer = null;
-let localityMarkersLayer = null;
-let localityLegend = null;
-let localityLayerControl = null;
+  let localityZonesLayer = null;
+  let localityMarkersLayer = null;
+  let localityLegend = null;
+  let localityLayerControl = null;
+
   const localities = {
     "Velachery": [12.9815, 80.2180],
     "Chennai Central": [13.0827, 80.2756],
@@ -253,7 +253,7 @@ let localityLayerControl = null;
 
     matchingLayers.forEach(function (layer) {
       layer.setStyle({
-        color: "#ff8c00",
+        color: "#c88937",
         weight: 5,
         opacity: 1
       });
@@ -272,11 +272,10 @@ let localityLayerControl = null;
       searchResult.textContent =
         "Found " + matchingLayers.length.toLocaleString() +
         " drainage records matching " + query +
-        ". Matching lines are highlighted in orange.";
+        ". Matching lines are highlighted in amber.";
     }
   }
-
-  function toLocalXY(latitude, longitude, referenceLatitude) {
+    function toLocalXY(latitude, longitude, referenceLatitude) {
     const radius = 6371000;
 
     return {
@@ -420,7 +419,7 @@ let localityLayerControl = null;
     return 10;
   }
 
-async function loadLocalityRiskZones(features) {
+  async function loadLocalityRiskZones(features) {
 
     // Remove previously displayed locality layers.
     if (localityZonesLayer) {
@@ -442,6 +441,7 @@ async function loadLocalityRiskZones(features) {
 
     statusElement.textContent =
       "Preparing locality risk zones...";
+
     const yearSelect = document.getElementById("yearSelect");
 
     const selectedYear = yearSelect
@@ -455,11 +455,12 @@ async function loadLocalityRiskZones(features) {
     const rainfallScore =
       annualRainfall[year] / maximumRainfall * 100;
 
-  const zonesLayer = L.layerGroup();
-const markerLayer = L.layerGroup();
+    const zonesLayer = L.layerGroup();
+    const markerLayer = L.layerGroup();
 
-localityZonesLayer = zonesLayer;
-localityMarkersLayer = markerLayer;
+    localityZonesLayer = zonesLayer;
+    localityMarkersLayer = markerLayer;
+
     let successfulLocalities = 0;
 
     for (const [name, coordinates] of Object.entries(localities)) {
@@ -559,13 +560,12 @@ localityMarkersLayer = markerLayer;
       "Locality risk markers": markerLayer
     };
 
-  localityLayerControl = L.control.layers(
-  null,
-  overlays,
-  { collapsed: false }
-).addTo(map);
-
-    // Create the risk index legend.
+    localityLayerControl = L.control.layers(
+      null,
+      overlays,
+      { collapsed: false }
+    ).addTo(map);
+        // Create the risk index legend.
     const legend = L.control({
       position: "bottomright"
     });
@@ -609,8 +609,9 @@ localityMarkersLayer = markerLayer;
       return div;
     };
 
-localityLegend = legend;
-legend.addTo(map);
+    localityLegend = legend;
+    legend.addTo(map);
+
     statusElement.textContent =
       "Loaded " + features.length.toLocaleString() +
       " drainage lines and " + successfulLocalities +
@@ -649,6 +650,7 @@ legend.addTo(map);
       throw new Error("No valid drainage lines found.");
     }
 
+    // Make drainage features available to other project scripts.
     window.FloodWatchDrainageFeatures = validFeatures;
 
     drainageLayer = L.geoJSON(
@@ -684,6 +686,7 @@ legend.addTo(map);
       });
     }
 
+    // Zone and ward search controls.
     if (searchButton) {
       searchButton.addEventListener("click", searchDrainage);
     }
@@ -707,29 +710,29 @@ legend.addTo(map);
     // Prepare locality risk zones after the drainage network loads.
     await loadLocalityRiskZones(validFeatures);
 
-// Recalculate locality risk zones whenever the year changes.
-const yearSelect = document.getElementById("yearSelect");
+    // Recalculate locality risk zones whenever the year changes.
+    const yearSelect = document.getElementById("yearSelect");
 
-if (yearSelect) {
-  yearSelect.addEventListener("change", async function () {
-    yearSelect.disabled = true;
+    if (yearSelect) {
+      yearSelect.addEventListener("change", async function () {
+        yearSelect.disabled = true;
 
-    try {
-      await loadLocalityRiskZones(validFeatures);
-    } catch (error) {
-      console.error("Risk recalculation error:", error);
+        try {
+          await loadLocalityRiskZones(validFeatures);
+        } catch (error) {
+          console.error("Risk recalculation error:", error);
 
-      statusElement.textContent =
-        "Could not recalculate risk zones: " + error.message;
-    } finally {
-      yearSelect.disabled = false;
+          statusElement.textContent =
+            "Could not recalculate risk zones: " + error.message;
+        } finally {
+          yearSelect.disabled = false;
+        }
+      });
     }
-  });
-}
 
-console.log(
-  "FloodWatch drainage map and locality risk zones loaded."
-);
+    console.log(
+      "FloodWatch drainage map and locality risk zones loaded."
+    );
 
   } catch (error) {
     console.error("FloodWatch map error:", error);
