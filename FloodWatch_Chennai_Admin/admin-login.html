@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#153b3a"><title>Admin sign in | FloodWatch Chennai</title>
+<link rel="stylesheet" href="admin.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script><script src="admin-login.js" defer></script>
+</head>
+<body class="auth-page">
+<main class="auth-card">
+<a class="back-link" href="index.html">← Back to FloodWatch</a>
+<div class="brand-mark">FW</div><p class="eyebrow">PRIVATE ADMINISTRATION</p>
+<h1>Administrator sign in</h1><p class="muted">Sign in with the single administrator account configured for this project.</p>
+<form id="adminLoginForm">
+<label>Email address<input type="email" name="email" autocomplete="username" required></label>
+<label>Password<input type="password" name="password" autocomplete="current-password" required minlength="8"></label>
+<button class="button primary" type="submit">Sign in securely</button>
+<p id="loginStatus" class="form-status" role="status" aria-live="polite"></p>
+</form>
+<p class="security-note">Access is checked by Supabase authentication and database permissions. This page alone does not grant administrator access.</p>
+</main>
+</body></html>
