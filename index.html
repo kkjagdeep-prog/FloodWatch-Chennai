@@ -1,12 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FloodWatch Chennai</title>
+  <meta name="theme-color" content="#153b3a">
+  <meta name="description" content="FloodWatch Chennai — rainfall, drainage and urban flood-awareness intelligence.">
+  <title>FloodWatch Chennai | Urban Water Intelligence</title>
 
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
 
   <link
     rel="stylesheet"
@@ -29,48 +30,86 @@
 
 <body>
 
-  <!-- NAVIGATION -->
+  <!-- PRIMARY NAVIGATION -->
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="navbar">
-    <a class="logo" href="#home">🌧️ FloodWatch Chennai</a>
+    <a class="logo" href="#home" aria-label="FloodWatch Chennai home">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" role="img">
+          <path d="M16 3.5C12.4 9 7.5 14.2 7.5 19.2a8.5 8.5 0 0 0 17 0C24.5 14.2 19.6 9 16 3.5Z" />
+          <path d="M11.8 20.2c.4 2.2 1.8 3.5 4 3.9" />
+        </svg>
+      </span>
+      <span class="logo-copy">FLOODWATCH <small>CHENNAI / INDIA</small></span>
+    </a>
 
-    <nav>
-      <a href="#home">Home</a>
+    <nav aria-label="Main navigation">
+      <a href="#home">Overview</a>
       <a href="#dashboard">Dashboard</a>
+      <a href="#drainage-map-section">Drainage</a>
       <a href="#statistics">Statistics</a>
       <a href="#rainfall">Rainfall</a>
-      <a href="#annualComparison">Annual Comparison</a>
-      <a href="#drainage-map-section">Drainage Map</a>
-      <a href="#riskComparison">Compare Locations</a>
+      <a href="#annualComparison">Annual</a>
       <a href="#elevation">Elevation</a>
-      <a href="#riskAnalysis">Flood Risk</a>
+      <a href="#riskAnalysis">Risk index</a>
       <a href="#insights">Insights</a>
       <a href="#about">About</a>
     </nav>
+
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+      <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.3 8.3 0 0 1 8.9 3.8 8.6 8.6 0 1 0 20.2 15.1Z"/></svg>
+      <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+      <span class="theme-toggle-label">Dark mode</span>
+    </button>
   </header>
 
-  <main>
+  <main id="main-content">
 
     <!-- HERO -->
     <section class="hero" id="home">
       <div class="hero-content">
-        <span class="eyebrow">
-          RAINFALL MONITORING &amp; FLOOD AWARENESS
-        </span>
-
-        <h1>FloodWatch <span>Chennai</span></h1>
-
+        <span class="eyebrow"><span class="eyebrow-rule"></span> URBAN WATER INTELLIGENCE / CHENNAI</span>
+        <h1>Reading the city.<br><em>Understanding the water.</em></h1>
         <p>
-          Explore Chennai's rainfall patterns and understand how
-          rainfall monitoring can support flood awareness and
-          preparedness.
+          Explore Chennai's rainfall history, mapped drainage infrastructure
+          and location-based indicators to build a clearer picture of urban
+          flood susceptibility.
         </p>
-
-        <a class="primary-button" href="#dashboard">
-          Explore Dashboard
-        </a>
+        <div class="hero-actions">
+          <a class="primary-button" href="#dashboard">Explore the data <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#drainage-map-section">Open drainage network <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero-meta">
+          <span><b>01</b> HISTORICAL RAINFALL</span>
+          <span><b>02</b> DRAINAGE NETWORK</span>
+          <span><b>03</b> LOCATION INDICATORS</span>
+        </div>
       </div>
 
-      <div class="rain-art" aria-hidden="true">🌧️</div>
+      <div class="hero-visual" aria-label="FloodWatch project data overview">
+        <div class="hero-visual-head">
+          <span>CHENNAI / DATA OVERVIEW</span>
+          <span class="status-mark"><i></i> PROJECT DATA</span>
+        </div>
+        <div class="hero-map-art" aria-hidden="true">
+          <svg viewBox="0 0 520 330" preserveAspectRatio="xMidYMid meet">
+            <path class="map-coast" d="M392 -8 C362 48 414 76 382 122 S411 197 376 238 S398 300 369 346"/>
+            <path class="map-road" d="M26 274 158 220 240 230 345 164 480 130M68 35 134 105 202 122 280 80 356 101 470 46M32 160 120 154 188 180 282 174 350 216 470 202M170 4 188 80 180 150 220 230 210 330M312 0 290 66 316 132 294 204 318 330"/>
+            <path class="map-drain" d="M52 292 142 240 224 247 308 188 374 176M105 18 160 112 214 142 275 103 341 118M40 185 118 176 184 198 262 190 334 230M225 24 228 92 250 155 236 225 258 310"/>
+            <path class="map-drain map-drain-secondary" d="M70 70 128 130 178 136 235 115 304 132 364 95M98 304 180 262 250 270 334 224"/>
+            <circle cx="224" cy="247" r="6"/><circle cx="308" cy="188" r="5"/><circle cx="160" cy="112" r="5"/>
+          </svg>
+          <span class="map-label map-label-north">NORTH CHENNAI</span>
+          <span class="map-label map-label-central">CENTRAL</span>
+          <span class="map-label map-label-south">SOUTH CHENNAI</span>
+          <span class="map-scale">0 — 5 — 10 KM</span>
+        </div>
+        <div class="hero-visual-foot">
+          <div><strong>11,531</strong><span>Mapped drainage lines</span></div>
+          <div><strong>2017–2021</strong><span>Rainfall reference period</span></div>
+          <div><strong>15</strong><span>Elevation locations</span></div>
+        </div>
+      </div>
     </section>
 
     <!-- DASHBOARD -->
@@ -84,7 +123,7 @@
       <div class="cards">
 
         <article class="info-card">
-          <div class="card-icon">🌊</div>
+          <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17c2.2 0 2.2-2 4.5-2S9.8 17 12 17s2.2-2 4.5-2S18.8 17 21 17M3 21c2.2 0 2.2-2 4.5-2S9.8 21 12 21s2.2-2 4.5-2S18.8 21 21 21M12 3l-5 8h10l-5-8Z"/></svg></div>
           <h3>Flood Map</h3>
           <p>
             Learn about flood-prone areas and the importance
@@ -99,7 +138,7 @@
         </article>
 
         <article class="info-card">
-          <div class="card-icon">📊</div>
+          <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V11m8 9V4m8 16v-7M2 20h20"/></svg></div>
           <h3>Rainfall Statistics</h3>
           <p>
             Explore monthly rainfall, annual totals and
@@ -114,7 +153,7 @@
         </article>
 
         <article class="info-card">
-          <div class="card-icon">⚠️</div>
+          <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v5m0 3h.01"/></svg></div>
           <h3>Flood Awareness</h3>
           <p>
             Learn about rainfall-related risks and
@@ -591,8 +630,10 @@
   </main>
 
   <!-- FOOTER -->
-  <footer>
-    <p>FloodWatch Chennai | Educational Capstone Project</p>
+  <footer class="site-footer">
+    <div class="footer-brand">FLOODWATCH <span>CHENNAI</span></div>
+    <p>Urban water intelligence · Educational capstone project</p>
+    <a href="#home">Back to top ↑</a>
   </footer>
 
 </body>
