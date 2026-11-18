@@ -1,4 +1,27 @@
 document.addEventListener("DOMContentLoaded", function () {
+
+  // Accessible light/dark theme switch. Defaults to the designed light theme.
+  const themeToggle = document.getElementById("themeToggle");
+  const savedTheme = localStorage.getItem("floodwatch-theme");
+  if (savedTheme === "dark") document.documentElement.dataset.theme = "dark";
+  if (themeToggle) {
+    const syncThemeButton = () => {
+      const dark = document.documentElement.dataset.theme === "dark";
+      themeToggle.setAttribute("aria-pressed", String(dark));
+      themeToggle.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+      const label = themeToggle.querySelector(".theme-toggle-label");
+      if (label) label.textContent = dark ? "Light mode" : "Dark mode";
+    };
+    syncThemeButton();
+    themeToggle.addEventListener("click", () => {
+      const dark = document.documentElement.dataset.theme !== "dark";
+      if (dark) document.documentElement.dataset.theme = "dark";
+      else delete document.documentElement.dataset.theme;
+      localStorage.setItem("floodwatch-theme", dark ? "dark" : "light");
+      syncThemeButton();
+    });
+  }
+
   // ==========================================
   // FloodWatch Chennai — Complete script.js
   // ==========================================
@@ -129,8 +152,8 @@ document.addEventListener("DOMContentLoaded", function () {
         datasets: [{
           label: "Monthly Rainfall (mm)",
           data: data,
-          backgroundColor: "rgba(23, 105, 170, 0.8)",
-          borderColor: "#1769aa",
+          backgroundColor: "#2f7771",
+          borderColor: "#2f7771",
           borderWidth: 1,
           borderRadius: 4,
           maxBarThickness: 28
@@ -141,6 +164,7 @@ document.addEventListener("DOMContentLoaded", function () {
         maintainAspectRatio: true,
         aspectRatio: 2.2,
         animation: { duration: 300 },
+        color: "#53645f",
         plugins: {
           legend: { display: false },
           tooltip: {
@@ -206,9 +230,7 @@ document.addEventListener("DOMContentLoaded", function () {
           data: years.map(function (year) {
             return annualTotals[year];
           }),
-          backgroundColor: [
-            "#1769aa", "#17aaa3", "#5798d0", "#4aafba", "#102d50"
-          ],
+          backgroundColor: ["#9bb7ae", "#7e9e94", "#648b80", "#47786f", "#244f49"],
           borderRadius: 4,
           maxBarThickness: 48
         }]
@@ -218,6 +240,7 @@ document.addEventListener("DOMContentLoaded", function () {
         maintainAspectRatio: true,
         aspectRatio: 2.6,
         animation: { duration: 300 },
+        color: "#53645f",
         plugins: {
           legend: { display: false },
           tooltip: {
@@ -380,7 +403,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
   console.log("FloodWatch Chennai loaded successfully.");
 });
-
 /* FloodWatch Chennai - Elevation Lookup */
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -459,6 +481,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 });
+
 
 /* FloodWatch Chennai - Preliminary Risk Index */
 
@@ -605,10 +628,9 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 });
-
 /* ==========================================
    FloodWatch Chennai - Compare Locations
-   ========================================== */
+========================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
   const locationA = document.getElementById("compareLocationA");
