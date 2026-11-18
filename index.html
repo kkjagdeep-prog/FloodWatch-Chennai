@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -24,6 +25,10 @@
     defer>
   </script>
 
+  <!-- Supabase client + public data/report integration -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="public-data.js" defer></script>
   <script src="script.js" defer></script>
   <script src="drainage-map.js" defer></script>
 </head>
@@ -53,6 +58,7 @@
       <a href="#elevation">Elevation</a>
       <a href="#riskAnalysis">Risk index</a>
       <a href="#insights">Insights</a>
+      <a href="#reportFlood">Report</a>
       <a href="#about">About</a>
     </nav>
 
@@ -61,6 +67,7 @@
       <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
       <span class="theme-toggle-label">Dark mode</span>
     </button>
+    <a class="admin-entry-link" href="admin-login.html">Admin</a>
   </header>
 
   <main id="main-content">
@@ -264,10 +271,10 @@
       </div>
 
       <div
-  id="drainageMap"
-  role="application"
-  aria-label="Interactive map of Chennai drainage lines">
-</div>
+        id="drainageMap"
+        style="display:block;width:100%;height:520px;min-height:520px;position:relative;"
+        aria-label="Interactive map of Chennai drainage lines">
+      </div>
 
       <p class="drainage-map-note">
         Drainage information is based on the downloaded dataset
@@ -604,6 +611,25 @@
         does not mean that a location is safe from flooding.
         This is an educational prototype, not a verified flood forecast.
       </p>
+    </section>
+
+    <!-- COMMUNITY FLOOD REPORTING -->
+    <section class="section report-section" id="reportFlood">
+      <p class="section-eyebrow">COMMUNITY OBSERVATIONS</p>
+      <h2>Submit a Flood or Waterlogging Report</h2>
+      <p>Share a local observation for review by the FloodWatch administrator. Reports are not emergency alerts and are not automatically verified.</p>
+      <form id="publicFloodReportForm" class="public-report-form">
+        <div class="form-grid">
+          <label>Location / landmark<input name="location" required maxlength="160" placeholder="Example: Velachery, near bus stop"></label>
+          <label>Zone (optional)<input name="zone" maxlength="30" placeholder="Example: Zone 14"></label>
+          <label>Observation type<select name="report_type" required><option value="waterlogging">Waterlogging</option><option value="drainage_blockage">Drainage blockage</option><option value="overflow">Drain overflow</option><option value="other">Other</option></select></label>
+          <label>Date and time observed<input name="observed_at" type="datetime-local" required></label>
+        </div>
+        <label>Description<textarea name="description" required minlength="10" maxlength="1200" rows="4" placeholder="Describe what you observed. Do not include sensitive personal information."></textarea></label>
+        <label class="consent-line"><input type="checkbox" required> I understand this is a community observation and not an official emergency reporting service.</label>
+        <button class="primary-button" type="submit">Submit report</button>
+        <p id="publicReportStatus" role="status" aria-live="polite"></p>
+      </form>
     </section>
 
     <!-- ABOUT -->

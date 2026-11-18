@@ -1,0 +1,18 @@
+/* FloodWatch Chennai Supabase public configuration.
+   Paste your Project URL and anon/public key from Supabase here.
+   NEVER put a service_role key in this file or in frontend code. */
+window.FLOODWATCH_SUPABASE_URL = "PASTE_YOUR_SUPABASE_PROJECT_URL_HERE";
+window.FLOODWATCH_SUPABASE_ANON_KEY = "PASTE_YOUR_SUPABASE_ANON_PUBLIC_KEY_HERE";
+
+window.getFloodWatchSupabase = function () {
+  if (!window.supabase || !window.supabase.createClient) return null;
+  const url = window.FLOODWATCH_SUPABASE_URL;
+  const key = window.FLOODWATCH_SUPABASE_ANON_KEY;
+  if (!url || !key || url.includes("PASTE_YOUR") || key.includes("PASTE_YOUR")) return null;
+  if (!window.__floodwatchSupabase) {
+    window.__floodwatchSupabase = window.supabase.createClient(url, key, {
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+    });
+  }
+  return window.__floodwatchSupabase;
+};

@@ -401,8 +401,42 @@ document.addEventListener("DOMContentLoaded", function () {
   drawMonthlyChart(initialYear);
   drawAnnualChart();
 
+  // Replace the bundled reference values when published database records load.
+  window.addEventListener("floodwatch:rainfall-updated", function (event) {
+    const records = Array.isArray(event.detail) ? event.detail : [];
+    records.forEach(function (record) {
+      const year = Number(record.year);
+      const monthIndex = Number(record.month) - 1;
+      const value = Number(record.rainfall_mm);
+      if (!Number.isInteger(year) || monthIndex < 0 || monthIndex > 11 || !Number.isFinite(value)) return;
+      if (!rainfallData[year]) rainfallData[year] = Array(12).fill(0);
+      rainfallData[year][monthIndex] = value;
+      if (!years.includes(year)) years.push(year);
+    });
+    years.sort((a, b) => a - b);
+    Object.keys(rainfallData).forEach(function (yearKey) {
+      annualTotals[yearKey] = rainfallData[yearKey].reduce((sum, value) => sum + Number(value || 0), 0);
+    });
+    if (yearSelect) {
+      const existing = new Set(Array.from(yearSelect.options).map(option => Number(option.value)));
+      years.forEach(function (year) {
+        if (!existing.has(year)) {
+          const option = document.createElement("option");
+          option.value = String(year);
+          option.textContent = String(year);
+          yearSelect.appendChild(option);
+        }
+      });
+    }
+    const currentYear = yearSelect ? Number(yearSelect.value) : initialYear;
+    if (rainfallData[currentYear]) drawMonthlyChart(currentYear);
+    drawAnnualChart();
+    if (lookupResult) lookupResult.textContent = "Published rainfall records loaded from FloodWatch database.";
+  });
+
   console.log("FloodWatch Chennai loaded successfully.");
 });
+
 /* FloodWatch Chennai - Elevation Lookup */
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -481,7 +515,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 });
-
 
 /* FloodWatch Chennai - Preliminary Risk Index */
 
@@ -628,9 +661,10 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 });
+
 /* ==========================================
    FloodWatch Chennai - Compare Locations
-========================================== */
+   ========================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
   const locationA = document.getElementById("compareLocationA");
