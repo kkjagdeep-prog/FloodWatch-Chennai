@@ -618,6 +618,7 @@
       <p class="section-eyebrow">COMMUNITY OBSERVATIONS</p>
       <h2>Submit a Flood or Waterlogging Report</h2>
       <p>Share a local observation for review by the FloodWatch administrator. Reports are not emergency alerts and are not automatically verified.</p>
+
       <form id="publicFloodReportForm" class="public-report-form">
         <div class="form-grid">
           <label>Location / landmark<input name="location" required maxlength="160" placeholder="Example: Velachery, near bus stop"></label>
@@ -625,8 +626,11 @@
           <label>Observation type<select name="report_type" required><option value="waterlogging">Waterlogging</option><option value="drainage_blockage">Drainage blockage</option><option value="overflow">Drain overflow</option><option value="other">Other</option></select></label>
           <label>Date and time observed<input name="observed_at" type="datetime-local" required></label>
         </div>
+
         <label>Description<textarea name="description" required minlength="10" maxlength="1200" rows="4" placeholder="Describe what you observed. Do not include sensitive personal information."></textarea></label>
+
         <label class="consent-line"><input type="checkbox" required> I understand this is a community observation and not an official emergency reporting service.</label>
+
         <button class="primary-button" type="submit">Submit report</button>
         <p id="publicReportStatus" role="status" aria-live="polite"></p>
       </form>
@@ -658,7 +662,16 @@
   <!-- FOOTER -->
   <footer class="site-footer">
     <div class="footer-brand">FLOODWATCH <span>CHENNAI</span></div>
+
     <p>Urban water intelligence · Educational capstone project</p>
+
+    <div class="footer-creator">
+      Created &amp; developed by
+      <a href="creator.html" target="_blank" rel="noopener noreferrer">
+        Jagdeep KK. ↗
+      </a>
+    </div>
+
     <a href="#home">Back to top ↑</a>
   </footer>
 
