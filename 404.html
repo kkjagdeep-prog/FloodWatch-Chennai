@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102d50">
+
+    <title>404 | Page Not Found — FloodWatch Chennai</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #091b32, #102d50, #123e59);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .rain {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.16;
+            background-image:
+                repeating-linear-gradient(
+                    110deg,
+                    transparent 0px,
+                    transparent 48px,
+                    #8bd9ed 49px,
+                    transparent 50px
+                );
+            animation: rainfall 1.5s linear infinite;
+        }
+
+        @keyframes rainfall {
+            from { transform: translateY(-40px); }
+            to { transform: translateY(40px); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 650px;
+            text-align: center;
+            padding: 55px 30px;
+            border: 1px solid rgba(255,255,255,0.13);
+            border-radius: 24px;
+            background: rgba(255,255,255,0.07);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 25px 80px rgba(0,0,0,0.25);
+        }
+
+        .logo {
+            font-size: 19px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 45px;
+        }
+
+        .logo span {
+            color: #35c4c5;
+        }
+
+        .error {
+            font-size: clamp(100px, 22vw, 175px);
+            line-height: 1;
+            font-weight: 900;
+            letter-spacing: -10px;
+            color: #35c4c5;
+            text-shadow: 0 0 45px rgba(53,196,197,0.25);
+        }
+
+        .error-icon {
+            font-size: 48px;
+            margin: 18px 0;
+        }
+
+        h1 {
+            font-size: clamp(25px, 5vw, 36px);
+            margin-bottom: 16px;
+        }
+
+        .description {
+            color: #c2d5e6;
+            font-size: 16px;
+            line-height: 1.8;
+            max-width: 460px;
+            margin: 0 auto 30px;
+        }
+
+        .home-button {
+            display: inline-block;
+            padding: 15px 30px;
+            background: #26b6b9;
+            color: #09233b;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: 0.25s;
+        }
+
+        .home-button:hover {
+            background: #66e0df;
+            transform: translateY(-3px);
+        }
+
+        .footer {
+            margin-top: 40px;
+            font-size: 12px;
+            color: #91aabd;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 40px 20px;
+            }
+
+            .logo {
+                margin-bottom: 35px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="rain"></div>
+
+    <main class="container">
+
+        <div class="logo">🌧️ FLOODWATCH <span>CHENNAI</span></div>
+
+        <div class="error">404</div>
+
+        <div class="error-icon">🌊</div>
+
+        <h1>Oops! You're in a dry zone.</h1>
+
+        <p class="description">
+            Looks like this page has gone missing.
+            The page you're searching for may have been moved,
+            deleted, or never existed.
+        </p>
+
+        <a href="/" class="home-button">
+            ← Return to FloodWatch
+        </a>
+
+        <div class="footer">
+            FloodWatch Chennai · Rainfall Monitoring & Flood Awareness
+        </div>
+
+    </main>
+
+</body>
+</html>
