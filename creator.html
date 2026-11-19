@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f3f0e8">
+  <meta name="theme-color" content="#11110f">
   <meta name="description" content="Jagdeep KK. — Developer, designer and digital creator. Building beyond the ordinary.">
   <title>Jagdeep KK. — Digital Creator</title>
 
@@ -17,13 +17,12 @@
       --ivory: #f3f0e8;
       --paper: #eae6dc;
       --obsidian: #11110f;
-      --dark-card: #1b1b18;
       --champagne: #b49a70;
       --text: #171713;
       --muted: #777368;
       --light-muted: #aaa69b;
       --line: rgba(23,23,19,.15);
-      --dark-line: rgba(243,240,232,.16);
+      --dark-line: rgba(243,240,232,.14);
       --serif: "Playfair Display", Georgia, serif;
       --sans: "DM Sans", sans-serif;
       --display: "Space Grotesk", sans-serif;
@@ -35,7 +34,9 @@
       box-sizing: border-box;
     }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       background: var(--ivory);
@@ -58,11 +59,13 @@
     /* NAVIGATION */
 
     .topbar {
-      height: 86px;
+      height: 82px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid var(--line);
+      justify-content: space-between;
+      background: var(--ivory);
+      position: relative;
+      z-index: 10;
     }
 
     .brand {
@@ -72,7 +75,9 @@
       letter-spacing: -1px;
     }
 
-    .brand span { color: var(--champagne); }
+    .brand span {
+      color: var(--champagne);
+    }
 
     .nav {
       display: flex;
@@ -86,7 +91,9 @@
       transition: color .25s;
     }
 
-    .nav a:hover { color: var(--champagne); }
+    .nav a:hover {
+      color: var(--champagne);
+    }
 
     .nav-contact {
       border: 1px solid var(--text);
@@ -103,38 +110,98 @@
     /* HERO */
 
     .hero {
-      min-height: 690px;
+      width: 100%;
+      max-width: none;
+      min-height: 740px;
+      padding: 110px max(calc((100% - 1160px) / 2), 6%);
+      background: var(--obsidian);
+      color: var(--ivory);
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      position: relative;
-      padding: 100px 0;
     }
 
-    .eyebrow,
-    .section-label {
-      color: #92774e;
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 55px 55px;
+      mask-image: linear-gradient(to right, transparent, black 45%, black);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      z-index: -2;
+      width: 650px;
+      height: 650px;
+      border-radius: 50%;
+      right: 0;
+      top: 0;
+      background: radial-gradient(
+        circle,
+        rgba(102,112,139,.12),
+        transparent 70%
+      );
+      pointer-events: none;
+    }
+
+    .hero-figure {
+      position: absolute;
+      z-index: -1;
+      width: min(55vw, 700px);
+      right: 2%;
+      bottom: -100px;
+      opacity: .85;
+      pointer-events: none;
+      animation: figureAppear 1.8s ease both;
+      filter: drop-shadow(0 0 45px rgba(130,139,160,.08));
+    }
+
+    .hero-figure svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .hero-figure .hair-wave {
+      animation: hairGlow 6s ease-in-out infinite alternate;
+    }
+
+    .eyebrow {
+      color: var(--champagne);
       font-size: 10px;
       letter-spacing: 3px;
       text-transform: uppercase;
       font-weight: 700;
+      margin-bottom: 32px;
     }
 
-    .eyebrow { margin-bottom: 34px; }
-
     .hero h1 {
+      position: relative;
+      z-index: 2;
       font-family: var(--display);
-      font-size: clamp(68px, 11vw, 140px);
-      line-height: .93;
-      letter-spacing: -9px;
+      font-size: clamp(68px, 10vw, 132px);
+      line-height: .96;
+      letter-spacing: -8px;
       font-weight: 500;
+      max-width: 850px;
+      animation: textAppear 1s ease both;
     }
 
     .hero h1 span {
-      color: #a68d67;
       font-family: var(--serif);
       font-style: italic;
       font-weight: 500;
+      color: var(--champagne);
     }
 
     .hero-bottom {
@@ -143,32 +210,47 @@
       align-items: end;
       margin-top: 65px;
       gap: 30px;
+      position: relative;
+      z-index: 2;
     }
 
     .hero-description {
       max-width: 440px;
-      color: var(--muted);
-      font-size: 15px;
+      color: var(--light-muted);
+      font-size: 14px;
       line-height: 2;
     }
 
     .hero-index {
+      color: var(--champagne);
       font-family: var(--display);
-      font-size: 11px;
+      font-size: 10px;
       letter-spacing: 2px;
-      color: var(--muted);
     }
 
     .scroll-line {
       width: 1px;
       height: 65px;
       background: var(--champagne);
-      margin-top: 42px;
+      margin-top: 40px;
+      position: relative;
+      z-index: 2;
     }
 
     /* GENERAL SECTIONS */
 
-    section { padding: 120px 0; }
+    section:not(.hero) {
+      padding: 115px 0;
+    }
+
+    .section-label {
+      color: #92774e;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
 
     .section-heading {
       font-family: var(--display);
@@ -176,12 +258,11 @@
       font-weight: 500;
       letter-spacing: -3px;
       line-height: 1.12;
-      margin-top: 25px;
     }
 
     .section-heading em {
       font-family: var(--serif);
-      color: #a68d67;
+      color: var(--champagne);
       font-weight: 500;
     }
 
@@ -190,11 +271,12 @@
     #about {
       background: var(--obsidian);
       color: var(--ivory);
+      border-top: 1px solid var(--dark-line);
     }
 
-    #about .section-label { color: var(--champagne); }
-
-    #about .section-heading em { color: var(--champagne); }
+    #about .section-label {
+      color: var(--champagne);
+    }
 
     .about-grid {
       display: grid;
@@ -210,9 +292,13 @@
       max-width: 520px;
     }
 
-    .about-copy p + p { margin-top: 22px; }
+    .about-copy p + p {
+      margin-top: 22px;
+    }
 
-    .roles { border-top: 1px solid var(--dark-line); }
+    .roles {
+      border-top: 1px solid var(--dark-line);
+    }
 
     .role {
       display: flex;
@@ -222,11 +308,15 @@
       font-size: 13px;
     }
 
-    .role span:last-child { color: var(--champagne); }
+    .role span:last-child {
+      color: var(--champagne);
+    }
 
     /* PROJECTS */
 
-    #work { background: var(--ivory); }
+    #work {
+      background: var(--ivory);
+    }
 
     .projects {
       display: grid;
@@ -244,11 +334,29 @@
       flex-direction: column;
       justify-content: space-between;
       transition: transform .35s, background .35s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project::after {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border: 1px solid rgba(180,154,112,.15);
+      border-radius: 50%;
+      right: -90px;
+      bottom: -90px;
+      transition: transform .4s;
     }
 
     .project:hover {
       transform: translateY(-6px);
       background: #e4dfd3;
+    }
+
+    .project:hover::after {
+      transform: scale(1.5);
     }
 
     .project-top {
@@ -296,8 +404,9 @@
       color: var(--ivory);
     }
 
-    #experience .section-label { color: var(--champagne); }
-    #experience .section-heading em { color: var(--champagne); }
+    #experience .section-label {
+      color: var(--champagne);
+    }
 
     .experience-grid {
       display: grid;
@@ -335,7 +444,7 @@
 
     .closing {
       text-align: center;
-      padding: 145px 0;
+      padding: 145px 0 !important;
       background: var(--paper);
     }
 
@@ -366,13 +475,19 @@
       background: var(--obsidian);
       color: var(--light-muted);
       padding: 30px 0;
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
       font-size: 11px;
     }
 
-    footer span { color: var(--champagne); }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    footer span {
+      color: var(--champagne);
+    }
 
     /* ANIMATIONS */
 
@@ -387,12 +502,47 @@
       transform: translateY(0);
     }
 
+    @keyframes figureAppear {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: .85;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes textAppear {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes hairGlow {
+      from {
+        opacity: .6;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
     /* MOBILE */
 
     @media (max-width: 700px) {
-      .container { width: 88%; }
+      .container {
+        width: 88%;
+      }
 
-      .topbar { height: 72px; }
+      .topbar {
+        height: 72px;
+      }
 
       .nav {
         gap: 13px;
@@ -400,29 +550,48 @@
       }
 
       .nav a:nth-child(2),
-      .nav a:nth-child(3) { display: none; }
+      .nav a:nth-child(3) {
+        display: none;
+      }
 
-      .nav-contact { padding: 8px 12px; }
+      .nav-contact {
+        padding: 8px 12px;
+      }
 
       .hero {
-        min-height: 610px;
-        padding: 85px 0;
+        min-height: 680px;
+        padding: 90px 6%;
       }
 
       .hero h1 {
+        font-size: clamp(58px, 13vw, 88px);
         letter-spacing: -5px;
-        font-size: clamp(58px, 14vw, 90px);
+      }
+
+      .hero-figure {
+        width: 100vw;
+        right: -28%;
+        bottom: -25px;
+        opacity: .48;
       }
 
       .hero-bottom {
         flex-direction: column;
-        align-items: start;
+        align-items: flex-start;
         margin-top: 40px;
       }
 
-      section { padding: 85px 0; }
+      .hero-index {
+        margin-top: 12px;
+      }
 
-      .section-heading { letter-spacing: -2px; }
+      section:not(.hero) {
+        padding: 85px 0;
+      }
+
+      .section-heading {
+        letter-spacing: -2px;
+      }
 
       .about-grid,
       .projects,
@@ -431,19 +600,31 @@
         gap: 38px;
       }
 
-      .project { min-height: 290px; }
+      .project {
+        min-height: 290px;
+      }
 
-      .closing { padding: 100px 0; }
+      .closing {
+        padding: 100px 0 !important;
+      }
 
-      .closing h2 { letter-spacing: -3px; }
+      .closing h2 {
+        letter-spacing: -3px;
+      }
 
-      footer { flex-direction: column; }
+      .footer-inner {
+        flex-direction: column;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
+      html {
+        scroll-behavior: auto;
+      }
 
-      *, *::before, *::after {
+      *,
+      *::before,
+      *::after {
         animation-duration: .01ms !important;
         transition-duration: .01ms !important;
       }
@@ -458,6 +639,8 @@
 
 <body>
 
+  <!-- NAVIGATION -->
+
   <header class="container topbar">
     <a class="brand" href="#">JAGDEEP KK<span>.</span></a>
 
@@ -471,8 +654,109 @@
 
   <main>
 
-    <section class="container hero">
-      <div class="eyebrow">Developer · Designer · Digital Creator</div>
+    <!-- HERO WITH ANONYMOUS AVATAR -->
+
+    <section class="hero">
+
+      <div class="hero-figure" aria-hidden="true">
+        <svg viewBox="0 0 500 650" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="avatarShade" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#292C32"/>
+              <stop offset="45%" stop-color="#101115"/>
+              <stop offset="100%" stop-color="#08090B"/>
+            </linearGradient>
+
+            <linearGradient id="avatarEdge" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#B49A70" stop-opacity=".3"/>
+              <stop offset="100%" stop-color="#8796B3" stop-opacity=".04"/>
+            </linearGradient>
+
+            <radialGradient id="headGlow">
+              <stop offset="0%" stop-color="#70798B" stop-opacity=".18"/>
+              <stop offset="100%" stop-color="#11110F" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <!-- Soft background glow -->
+
+          <ellipse cx="250" cy="270" rx="225" ry="270" fill="url(#headGlow)"/>
+
+          <!-- Neck and shoulders -->
+
+          <path
+            d="M175 92
+            C194 52 254 45 294 73
+            C332 98 347 140 339 183
+            C336 220 316 250 287 269
+            L287 324
+            C320 341 375 355 410 393
+            C456 443 470 530 480 650
+            L20 650
+            C28 530 42 443 88 393
+            C112 373 139 359 177 343
+            L177 285
+            C159 278 146 265 144 247
+            C139 240 134 234 139 225
+            C128 220 126 211 136 204
+            C126 198 119 192 124 184
+            C130 175 142 174 148 167
+            C142 136 147 109 175 92Z"
+            fill="url(#avatarShade)"
+            stroke="url(#avatarEdge)"
+            stroke-width="2"
+          />
+
+          <!-- Wavy hair -->
+
+          <path
+            d="M148 173
+            C119 164 111 139 130 120
+            C112 99 133 75 156 81
+            C160 49 195 42 218 62
+            C235 35 276 45 285 69
+            C316 59 341 86 329 111
+            C352 128 352 157 337 174
+            C331 138 315 118 292 108
+            C270 92 246 90 226 103
+            C205 115 184 127 167 151
+            C160 158 155 166 148 173Z"
+            fill="#090A0D"
+            stroke="#34363C"
+            stroke-opacity=".65"
+            stroke-width="2"
+          />
+
+          <!-- Hair texture -->
+
+          <g class="hair-wave" fill="none" stroke="#858A96" stroke-opacity=".19" stroke-width="4">
+            <path d="M143 117 C151 93 174 89 189 104 C202 117 194 133 180 143"/>
+            <path d="M176 84 C190 64 217 67 227 86 C236 103 223 116 210 122"/>
+            <path d="M224 70 C241 53 267 62 272 81 C277 99 263 108 250 113"/>
+            <path d="M275 82 C298 70 320 89 312 109 C306 124 294 127 283 129"/>
+          </g>
+
+          <!-- Shoulder detail -->
+
+          <path
+            d="M90 411 C150 369 210 366 287 380"
+            fill="none"
+            stroke="#A7AAB4"
+            stroke-opacity=".09"
+            stroke-width="2"
+          />
+
+          <!-- Small ambient details -->
+
+          <path d="M340 220 L395 220" stroke="#B49A70" stroke-opacity=".2"/>
+          <circle cx="395" cy="220" r="2" fill="#B49A70" fill-opacity=".3"/>
+
+        </svg>
+      </div>
+
+      <div class="eyebrow">
+        Developer · Designer · Digital Creator
+      </div>
 
       <h1>
         Building<br>
@@ -486,16 +770,23 @@
           make an impact.
         </p>
 
-        <div class="hero-index">INDEPENDENT CREATOR / 2026</div>
+        <div class="hero-index">
+          INDEPENDENT CREATOR / 2026
+        </div>
       </div>
 
       <div class="scroll-line"></div>
+
     </section>
+
+    <!-- ABOUT -->
 
     <section id="about">
       <div class="container reveal">
 
-        <div class="section-label">01 / The person behind the work</div>
+        <div class="section-label">
+          01 / The person behind the work
+        </div>
 
         <h2 class="section-heading">
           Curiosity drives the work.<br>
@@ -520,21 +811,44 @@
           </div>
 
           <div class="roles">
-            <div class="role"><span>Web Development</span><span>01</span></div>
-            <div class="role"><span>AI-powered Design</span><span>02</span></div>
-            <div class="role"><span>Digital Branding</span><span>03</span></div>
-            <div class="role"><span>Community Experience</span><span>04</span></div>
-            <div class="role"><span>Game Development</span><span>05</span></div>
+            <div class="role">
+              <span>Web Development</span>
+              <span>01</span>
+            </div>
+
+            <div class="role">
+              <span>AI-powered Design</span>
+              <span>02</span>
+            </div>
+
+            <div class="role">
+              <span>Digital Branding</span>
+              <span>03</span>
+            </div>
+
+            <div class="role">
+              <span>Community Experience</span>
+              <span>04</span>
+            </div>
+
+            <div class="role">
+              <span>Game Development</span>
+              <span>05</span>
+            </div>
           </div>
 
         </div>
       </div>
     </section>
 
+    <!-- PROJECTS -->
+
     <section id="work">
       <div class="container reveal">
 
-        <div class="section-label">02 / Selected work & ventures</div>
+        <div class="section-label">
+          02 / Selected work & ventures
+        </div>
 
         <h2 class="section-heading">
           Ideas becoming<br>
@@ -544,6 +858,7 @@
         <div class="projects">
 
           <article class="project">
+
             <div class="project-top">
               <span>01 / Digital venture</span>
               <span class="project-number">01</span>
@@ -558,11 +873,15 @@
                 digital branding.
               </p>
 
-              <span class="project-status">Currently in development</span>
+              <span class="project-status">
+                Currently in development
+              </span>
             </div>
+
           </article>
 
           <article class="project">
+
             <div class="project-top">
               <span>02 / Capstone project</span>
               <span class="project-number">02</span>
@@ -577,18 +896,25 @@
                 mapping and educational risk analysis.
               </p>
 
-              <span class="project-status">Built & deployed</span>
+              <span class="project-status">
+                Built & deployed
+              </span>
             </div>
+
           </article>
 
         </div>
       </div>
     </section>
 
+    <!-- EXPERIENCE -->
+
     <section id="experience">
       <div class="container reveal">
 
-        <div class="section-label">03 / Beyond the screen</div>
+        <div class="section-label">
+          03 / Beyond the screen
+        </div>
 
         <h2 class="section-heading">
           Experience across<br>
@@ -598,7 +924,9 @@
         <div class="experience-grid">
 
           <article class="experience">
+
             <div class="stat">100K+</div>
+
             <h3>Discord Communities</h3>
 
             <p>
@@ -608,10 +936,13 @@
               and server management. This figure represents
               combined server membership, not unique individuals.
             </p>
+
           </article>
 
           <article class="experience">
+
             <div class="stat">01 /</div>
+
             <h3>Roblox Development</h3>
 
             <p>
@@ -619,16 +950,21 @@
               ecosystem, gaining exposure to collaborative
               digital projects and interactive experiences.
             </p>
+
           </article>
 
         </div>
       </div>
     </section>
 
+    <!-- CLOSING -->
+
     <section class="closing" id="contact">
       <div class="container reveal">
 
-        <div class="section-label">04 / The journey continues</div>
+        <div class="section-label">
+          04 / The journey continues
+        </div>
 
         <h2>
           Always learning.<br>
@@ -645,33 +981,53 @@
 
   </main>
 
+  <!-- FOOTER -->
+
   <footer>
-    <div class="container" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;">
-      <div>© 2026 Jagdeep KK. <span>All rights reserved.</span></div>
-      <div>Built with curiosity and intention.</div>
+    <div class="container footer-inner">
+      <div>
+        © 2026 Jagdeep KK.
+        <span>All rights reserved.</span>
+      </div>
+
+      <div>
+        Built with curiosity and intention.
+      </div>
     </div>
   </footer>
+
+  <!-- JAVASCRIPT -->
 
   <script>
     const revealElements = document.querySelectorAll(".reveal");
 
     if ("IntersectionObserver" in window) {
+
       const observer = new IntersectionObserver((entries) => {
+
         entries.forEach((entry) => {
+
           if (entry.isIntersecting) {
             entry.target.classList.add("visible");
             observer.unobserve(entry.target);
           }
+
         });
-      }, { threshold: 0.12 });
+
+      }, {
+        threshold: 0.12
+      });
 
       revealElements.forEach((element) => {
         observer.observe(element);
       });
+
     } else {
+
       revealElements.forEach((element) => {
         element.classList.add("visible");
       });
+
     }
   </script>
 
