@@ -1,0 +1,1310 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<meta name="description" content="FloodWatch Chennai — A web-based flood-risk analysis and awareness platform developed by Jagdeep KK.">
+<title>FloodWatch Chennai — Project Case Study | Jagdeep KK.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ink:#111111;
+  --paper:#f4f1eb;
+  --muted:#85817a;
+  --gold:#b69a6b;
+  --dark:#111111;
+  --light:#f4f1eb;
+  --serif:"Playfair Display",serif;
+  --sans:"DM Sans",sans-serif;
+  --display:"Space Grotesk",sans-serif;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:85px;
+}
+
+body {
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  overflow-x:hidden;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+::selection {
+  background:var(--gold);
+  color:white;
+}
+
+/* NAVIGATION */
+
+.navbar {
+  height:82px;
+  padding:0 8%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(244,241,235,.94);
+  border-bottom:1px solid rgba(17,17,17,.12);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+}
+
+.brand {
+  font-family:var(--display);
+  font-size:22px;
+  font-weight:700;
+  letter-spacing:-1px;
+}
+
+.brand span {
+  color:var(--gold);
+}
+
+.nav-right {
+  display:flex;
+  align-items:center;
+  gap:30px;
+}
+
+.nav-back {
+  font-size:11px;
+  color:#625f59;
+  transition:color .3s;
+}
+
+.nav-back:hover {
+  color:var(--gold);
+}
+
+.nav-live {
+  padding:12px 18px;
+  border:1px solid var(--ink);
+  font-size:10px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  transition:.3s;
+}
+
+.nav-live:hover {
+  background:var(--ink);
+  color:var(--paper);
+}
+
+/* HERO */
+
+.hero {
+  min-height:650px;
+  background:var(--dark);
+  color:var(--light);
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  padding:100px 10%;
+}
+
+.hero::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:65px 65px;
+  mask-image:linear-gradient(to right,black,transparent 90%);
+  pointer-events:none;
+}
+
+.hero::after {
+  content:"";
+  position:absolute;
+  width:650px;
+  height:650px;
+  right:-220px;
+  top:-120px;
+  border-radius:50%;
+  background:radial-gradient(
+    circle,
+    rgba(182,154,107,.19),
+    rgba(182,154,107,.04) 45%,
+    transparent 70%
+  );
+  pointer-events:none;
+}
+
+.hero-content {
+  position:relative;
+  z-index:2;
+  max-width:900px;
+  animation:heroEnter .9s cubic-bezier(.22,1,.36,1) both;
+}
+
+@keyframes heroEnter {
+  from {
+    opacity:0;
+    transform:translateY(25px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.eyebrow {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-bottom:30px;
+}
+
+.eyebrow::before {
+  content:"";
+  width:35px;
+  height:1px;
+  background:var(--gold);
+}
+
+.hero h1 {
+  font-family:var(--display);
+  font-size:clamp(55px,9vw,108px);
+  line-height:.98;
+  font-weight:500;
+  letter-spacing:-6px;
+}
+
+.hero h1 em {
+  font-family:var(--serif);
+  font-weight:500;
+  color:var(--gold);
+}
+
+.hero-description {
+  color:#aaa69e;
+  font-size:14px;
+  line-height:2;
+  max-width:520px;
+  margin-top:30px;
+}
+
+.hero-meta {
+  display:flex;
+  flex-wrap:wrap;
+  gap:35px;
+  margin-top:42px;
+}
+
+.meta-item {
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.meta-label {
+  font-size:9px;
+  color:#85817a;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.meta-value {
+  font-size:12px;
+  color:var(--light);
+}
+
+.hero-index {
+  position:absolute;
+  right:8%;
+  bottom:40px;
+  color:#77736b;
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+/* GENERAL */
+
+section {
+  padding:110px 10%;
+}
+
+.section-label {
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-bottom:24px;
+}
+
+.section-heading {
+  font-family:var(--display);
+  font-size:clamp(36px,5vw,58px);
+  font-weight:500;
+  letter-spacing:-2px;
+  line-height:1.12;
+}
+
+.section-heading em {
+  font-family:var(--serif);
+  font-weight:500;
+}
+
+/* OVERVIEW */
+
+.overview {
+  display:grid;
+  grid-template-columns:.9fr 1.1fr;
+  gap:100px;
+  align-items:start;
+}
+
+.overview-copy {
+  padding-top:45px;
+}
+
+.overview-copy p {
+  color:#68645e;
+  font-size:14px;
+  line-height:2;
+  margin-bottom:20px;
+}
+
+.overview-note {
+  border-left:1px solid var(--gold);
+  padding-left:20px;
+  margin-top:30px;
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:19px;
+  font-style:italic;
+}
+
+/* ABSTRACT VISUAL */
+
+.visual-section {
+  background:#eae6de;
+}
+
+.visual-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:30px;
+  margin-bottom:45px;
+}
+
+.visual-header p {
+  max-width:290px;
+  color:#77736b;
+  font-size:12px;
+  line-height:1.9;
+}
+
+.map-visual {
+  min-height:390px;
+  position:relative;
+  overflow:hidden;
+  background:#172b2b;
+  border:1px solid rgba(17,17,17,.1);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.map-grid {
+  position:absolute;
+  inset:0;
+  opacity:.5;
+  background-image:
+    linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);
+  background-size:38px 38px;
+}
+
+.map-lines {
+  position:absolute;
+  width:100%;
+  height:100%;
+  inset:0;
+}
+
+.map-lines path {
+  fill:none;
+  stroke:#b69a6b;
+  stroke-width:2;
+  stroke-linecap:round;
+  opacity:.85;
+}
+
+.map-lines .secondary {
+  stroke:#7ca99a;
+  stroke-width:1.5;
+  opacity:.7;
+}
+
+.map-center {
+  position:relative;
+  z-index:2;
+  width:175px;
+  height:175px;
+  border:1px solid rgba(182,154,107,.65);
+  border-radius:50%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  background:rgba(17,17,17,.65);
+  box-shadow:0 0 65px rgba(182,154,107,.13);
+  text-align:center;
+}
+
+.map-center strong {
+  font-family:var(--display);
+  color:var(--light);
+  font-size:23px;
+  letter-spacing:2px;
+}
+
+.map-center span {
+  margin-top:8px;
+  color:var(--gold);
+  font-size:9px;
+  letter-spacing:2px;
+}
+
+.map-caption {
+  position:absolute;
+  bottom:22px;
+  left:25px;
+  color:#aaa69e;
+  font-size:9px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+/* FEATURES */
+
+.features {
+  background:var(--paper);
+}
+
+.features-heading {
+  margin-bottom:55px;
+}
+
+.feature-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  background:rgba(17,17,17,.13);
+  border:1px solid rgba(17,17,17,.13);
+}
+
+.feature-card {
+  min-height:240px;
+  padding:30px;
+  background:var(--paper);
+  transition:background .35s ease;
+}
+
+.feature-card:hover {
+  background:#ebe5da;
+}
+
+.feature-number {
+  color:var(--gold);
+  font-family:var(--display);
+  font-size:12px;
+  margin-bottom:30px;
+}
+
+.feature-card h3 {
+  font-family:var(--display);
+  font-size:19px;
+  font-weight:500;
+  margin-bottom:13px;
+}
+
+.feature-card p {
+  color:#77736b;
+  font-size:12px;
+  line-height:1.9;
+}
+
+/* TECHNOLOGY */
+
+.technology {
+  background:var(--dark);
+  color:var(--light);
+  position:relative;
+  overflow:hidden;
+}
+
+.technology::after {
+  content:"";
+  position:absolute;
+  width:500px;
+  height:500px;
+  right:-200px;
+  top:-180px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(182,154,107,.13),transparent 70%);
+  pointer-events:none;
+}
+
+.tech-intro {
+  color:#aaa69e;
+  font-size:14px;
+  line-height:1.9;
+  max-width:520px;
+  margin-top:25px;
+}
+
+.tech-grid {
+  position:relative;
+  z-index:1;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-top:55px;
+}
+
+.tech-item {
+  padding:25px;
+  border:1px solid rgba(255,255,255,.13);
+  background:rgba(255,255,255,.025);
+  transition:border-color .3s,transform .3s;
+}
+
+.tech-item:hover {
+  border-color:rgba(182,154,107,.65);
+  transform:translateY(-4px);
+}
+
+.tech-item span {
+  display:block;
+  color:var(--gold);
+  font-size:9px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  margin-bottom:14px;
+}
+
+.tech-item h3 {
+  font-family:var(--display);
+  font-size:18px;
+  font-weight:500;
+}
+
+.tech-item p {
+  color:#aaa69e;
+  font-size:11px;
+  line-height:1.8;
+  margin-top:10px;
+}
+
+/* CONTRIBUTION */
+
+.contribution {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:90px;
+  align-items:start;
+}
+
+.contribution-copy p {
+  color:#77736b;
+  font-size:14px;
+  line-height:2;
+  margin-top:25px;
+}
+
+.contribution-list {
+  border-top:1px solid rgba(17,17,17,.15);
+}
+
+.contribution-row {
+  display:flex;
+  align-items:center;
+  gap:18px;
+  padding:20px 0;
+  border-bottom:1px solid rgba(17,17,17,.15);
+  font-size:13px;
+}
+
+.contribution-row span {
+  color:var(--gold);
+  font-family:var(--display);
+  font-size:11px;
+}
+
+/* PROJECT NOTE */
+
+.project-note {
+  background:#eae6de;
+  padding-top:65px;
+  padding-bottom:65px;
+}
+
+.note-inner {
+  max-width:800px;
+  margin:auto;
+  border-left:2px solid var(--gold);
+  padding-left:25px;
+}
+
+.note-inner h3 {
+  font-family:var(--display);
+  font-size:20px;
+  font-weight:500;
+  margin-bottom:13px;
+}
+
+.note-inner p {
+  color:#77736b;
+  font-size:12px;
+  line-height:1.9;
+}
+
+/* CTA */
+
+.project-cta {
+  background:var(--dark);
+  color:var(--light);
+  text-align:center;
+  padding:120px 10%;
+  position:relative;
+  overflow:hidden;
+}
+
+.project-cta::before {
+  content:"";
+  position:absolute;
+  width:500px;
+  height:500px;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(182,154,107,.14),transparent 70%);
+  pointer-events:none;
+}
+
+.project-cta > * {
+  position:relative;
+  z-index:1;
+}
+
+.project-cta h2 {
+  font-family:var(--display);
+  font-size:clamp(36px,5vw,58px);
+  font-weight:500;
+  letter-spacing:-2px;
+}
+
+.project-cta h2 em {
+  font-family:var(--serif);
+  color:var(--gold);
+}
+
+.project-cta p {
+  color:#aaa69e;
+  font-size:13px;
+  line-height:1.9;
+  max-width:450px;
+  margin:23px auto 35px;
+}
+
+.cta-actions {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:18px;
+}
+
+.cta-primary {
+  background:var(--light);
+  color:var(--dark);
+  padding:17px 25px;
+  font-size:10px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  transition:.3s;
+}
+
+.cta-primary:hover {
+  background:var(--gold);
+  color:white;
+  transform:translateY(-3px);
+}
+
+.cta-secondary {
+  color:#c4c0b8;
+  font-size:11px;
+  border-bottom:1px solid #77736b;
+  padding-bottom:7px;
+  transition:color .3s;
+}
+
+.cta-secondary:hover {
+  color:var(--gold);
+}
+
+/* FOOTER */
+
+footer {
+  background:var(--dark);
+  color:var(--light);
+  padding:32px 10%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  border-top:1px solid rgba(255,255,255,.12);
+}
+
+footer .brand {
+  font-size:19px;
+}
+
+footer p {
+  color:#88847c;
+  font-size:10px;
+}
+
+.footer-back {
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+/* SCROLL ANIMATIONS */
+
+.reveal {
+  opacity:0;
+  transform:translateY(25px);
+  transition:
+    opacity .8s cubic-bezier(.22,1,.36,1),
+    transform .8s cubic-bezier(.22,1,.36,1);
+}
+
+.reveal.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+  .overview,
+  .contribution {
+    grid-template-columns:1fr;
+    gap:40px;
+  }
+
+  .overview-copy {
+    padding-top:0;
+  }
+
+  .feature-grid,
+  .tech-grid {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  section {
+    padding:85px 7%;
+  }
+
+  .hero {
+    padding:90px 7%;
+  }
+
+  .navbar {
+    padding:0 6%;
+  }
+}
+
+@media(max-width:600px) {
+  .navbar {
+    height:72px;
+  }
+
+  .nav-right {
+    gap:14px;
+  }
+
+  .nav-back {
+    font-size:10px;
+  }
+
+  .nav-live {
+    padding:10px 11px;
+    font-size:9px;
+  }
+
+  .hero {
+    min-height:600px;
+  }
+
+  .hero h1 {
+    font-size:clamp(52px,14vw,78px);
+    letter-spacing:-4px;
+  }
+
+  .hero-meta {
+    gap:22px;
+  }
+
+  .hero-index {
+    right:7%;
+    bottom:25px;
+  }
+
+  .visual-header {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .map-visual {
+    min-height:300px;
+  }
+
+  .feature-grid,
+  .tech-grid {
+    grid-template-columns:1fr;
+  }
+
+  .feature-card {
+    min-height:190px;
+  }
+
+  .project-cta {
+    padding:90px 7%;
+  }
+
+  footer {
+    flex-direction:column;
+    text-align:center;
+    padding:35px 7%;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media(prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior:auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration:.01ms !important;
+    transition-duration:.01ms !important;
+    scroll-behavior:auto !important;
+  }
+
+  .reveal {
+    opacity:1;
+    transform:none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav class="navbar">
+  <a href="creator.html" class="brand">
+    Jagdeep KK<span>.</span>
+  </a>
+
+  <div class="nav-right">
+    <a href="creator.html" class="nav-back">← BACK TO PORTFOLIO</a>
+
+    <a
+      href="https://floodwatch-chennai.vercel.app/"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="nav-live">
+      LIVE WEBSITE ↗
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+
+<header class="hero">
+  <div class="hero-content">
+
+    <div class="eyebrow">
+      SELECTED PROJECT · 01
+    </div>
+
+    <h1>
+      FloodWatch<br>
+      <em>Chennai.</em>
+    </h1>
+
+    <p class="hero-description">
+      A web-based flood-risk analysis and awareness platform exploring
+      rainfall information, drainage infrastructure and urban flood
+      awareness in Chennai.
+    </p>
+
+    <div class="hero-meta">
+
+      <div class="meta-item">
+        <span class="meta-label">Project type</span>
+        <span class="meta-value">Educational Capstone</span>
+      </div>
+
+      <div class="meta-item">
+        <span class="meta-label">Focus</span>
+        <span class="meta-value">Urban Flood Awareness</span>
+      </div>
+
+      <div class="meta-item">
+        <span class="meta-label">Status</span>
+        <span class="meta-value">Built & Deployed</span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="hero-index">CASE STUDY — 01 / 02</div>
+</header>
+
+<!-- OVERVIEW -->
+
+<section class="overview">
+
+  <div class="reveal">
+    <div class="section-label">01 — Project overview</div>
+
+    <h2 class="section-heading">
+      Understanding the city.<br>
+      <em>Exploring flood awareness.</em>
+    </h2>
+  </div>
+
+  <div class="overview-copy reveal">
+
+    <p>
+      FloodWatch Chennai is an educational web platform developed to
+      bring different types of rainfall, drainage and geographical
+      information into one accessible experience.
+    </p>
+
+    <p>
+      The project explores how historical rainfall information,
+      interactive drainage mapping and elevation data can help
+      people understand factors associated with urban flooding.
+    </p>
+
+    <p>
+      It combines data visualisation, interactive maps and
+      educational analysis in a single web-based platform.
+    </p>
+
+    <div class="overview-note">
+      "Making complex urban information easier to explore and understand."
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ABSTRACT VISUAL -->
+
+<section class="visual-section">
+
+  <div class="visual-header reveal">
+    <div>
+      <div class="section-label">02 — Visual concept</div>
+
+      <h2 class="section-heading">
+        Mapping the <em>urban landscape.</em>
+      </h2>
+    </div>
+
+    <p>
+      An abstract visual representation of the relationship between
+      urban infrastructure, drainage networks and geographical information.
+    </p>
+  </div>
+
+  <div class="map-visual reveal">
+
+    <div class="map-grid"></div>
+
+    <svg
+      class="map-lines"
+      viewBox="0 0 1000 450"
+      preserveAspectRatio="xMidYMid slice"
+      aria-hidden="true">
+
+      <path d="M-30 100 C160 90 190 260 360 220 S620 80 1030 180"/>
+      <path d="M-30 260 C160 210 250 360 440 310 S760 200 1030 290"/>
+      <path d="M130 -20 C180 100 280 120 310 240 S400 390 440 470"/>
+      <path d="M500 -20 C480 100 620 150 600 250 S650 360 690 470"/>
+      <path d="M850 -20 C780 100 850 190 820 280 S890 390 920 470"/>
+
+      <path class="secondary" d="M40 180 L220 180 L330 120 L480 160 L650 100 L840 130 L1000 70"/>
+      <path class="secondary" d="M100 390 L250 330 L400 370 L550 310 L740 360 L920 320"/>
+      <path class="secondary" d="M220 0 L260 130 L190 250 L270 450"/>
+      <path class="secondary" d="M730 0 L680 130 L750 230 L700 450"/>
+
+    </svg>
+
+    <div class="map-center">
+      <strong>CHENNAI</strong>
+      <span>URBAN WATER INTELLIGENCE</span>
+    </div>
+
+    <div class="map-caption">
+      FLOODWATCH CHENNAI · PROJECT VISUAL
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="features">
+
+  <div class="features-heading reveal">
+    <div class="section-label">03 — Platform capabilities</div>
+
+    <h2 class="section-heading">
+      Built around <em>exploration.</em>
+    </h2>
+  </div>
+
+  <div class="feature-grid">
+
+    <article class="feature-card reveal">
+      <div class="feature-number">01 / RAINFALL</div>
+      <h3>Rainfall Analytics</h3>
+      <p>
+        Historical rainfall information presented through interactive
+        charts, monthly insights and annual comparisons.
+      </p>
+    </article>
+
+    <article class="feature-card reveal">
+      <div class="feature-number">02 / DRAINAGE</div>
+      <h3>Interactive Drainage Map</h3>
+      <p>
+        A Leaflet-based map for exploring drainage networks,
+        condition categories and zone or ward locations.
+      </p>
+    </article>
+
+    <article class="feature-card reveal">
+      <div class="feature-number">03 / ELEVATION</div>
+      <h3>Elevation Explorer</h3>
+      <p>
+        An elevation lookup experience that helps users explore
+        geographical elevation information for locations.
+      </p>
+    </article>
+
+    <article class="feature-card reveal">
+      <div class="feature-number">04 / RISK</div>
+      <h3>Flood Risk Analysis</h3>
+      <p>
+        A preliminary educational risk index that combines selected
+        environmental and location-related information.
+      </p>
+    </article>
+
+    <article class="feature-card reveal">
+      <div class="feature-number">05 / COMPARISON</div>
+      <h3>Location Comparison</h3>
+      <p>
+        Compare selected locations using the platform's available
+        geographical and risk-related information.
+      </p>
+    </article>
+
+    <article class="feature-card reveal">
+      <div class="feature-number">06 / COMMUNITY</div>
+      <h3>Community Reports</h3>
+      <p>
+        A reporting feature for submitting flood and waterlogging
+        observations for review.
+      </p>
+    </article>
+
+  </div>
+
+</section>
+
+<!-- TECHNOLOGY -->
+
+<section class="technology">
+
+  <div class="reveal">
+    <div class="section-label">04 — Technology stack</div>
+
+    <h2 class="section-heading">
+      The tools behind<br>
+      <em>the platform.</em>
+    </h2>
+
+    <p class="tech-intro">
+      The project uses web technologies and specialised libraries
+      to combine interactive interfaces, data visualisation,
+      geographical mapping and backend integration.
+    </p>
+  </div>
+
+  <div class="tech-grid">
+
+    <div class="tech-item reveal">
+      <span>01 / Structure</span>
+      <h3>HTML5</h3>
+      <p>Page structure and semantic content.</p>
+    </div>
+
+    <div class="tech-item reveal">
+      <span>02 / Styling</span>
+      <h3>CSS3</h3>
+      <p>Responsive layouts, visual design and animations.</p>
+    </div>
+
+    <div class="tech-item reveal">
+      <span>03 / Logic</span>
+      <h3>JavaScript</h3>
+      <p>Interactive features and application behaviour.</p>
+    </div>
+
+    <div class="tech-item reveal">
+      <span>04 / Visualisation</span>
+      <h3>Chart.js</h3>
+      <p>Rainfall graphs and data visualisation.</p>
+    </div>
+
+    <div class="tech-item reveal">
+      <span>05 / Mapping</span>
+      <h3>Leaflet</h3>
+      <p>Interactive drainage network mapping.</p>
+    </div>
+
+    <div class="tech-item reveal">
+      <span>06 / Backend</span>
+      <h3>Supabase</h3>
+      <p>Authentication and database-backed application features.</p>
+    </div>
+
+    <div class="tech-item reveal">
+      <span>07 / Deployment</span>
+      <h3>Vercel</h3>
+      <p>Website deployment and hosting.</p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CONTRIBUTION -->
+
+<section class="contribution">
+
+  <div class="contribution-copy reveal">
+
+    <div class="section-label">05 — My contribution</div>
+
+    <h2 class="section-heading">
+      From concept<br>
+      to <em>implementation.</em>
+    </h2>
+
+    <p>
+      I developed FloodWatch Chennai as a web-based educational project,
+      bringing together its interface, interactive tools and data
+      exploration features.
+    </p>
+
+    <p>
+      The development process involved designing the website,
+      implementing its features, integrating libraries and data services,
+      testing functionality and deploying the platform.
+    </p>
+
+  </div>
+
+  <div class="contribution-list reveal">
+
+    <div class="contribution-row">
+      <span>01</span>
+      Website structure and interface development
+    </div>
+
+    <div class="contribution-row">
+      <span>02</span>
+      Interactive charts and data visualisation
+    </div>
+
+    <div class="contribution-row">
+      <span>03</span>
+      Drainage mapping and location search
+    </div>
+
+    <div class="contribution-row">
+      <span>04</span>
+      Application logic and feature integration
+    </div>
+
+    <div class="contribution-row">
+      <span>05</span>
+      Testing, refinement and deployment
+    </div>
+
+  </div>
+
+</section>
+
+<!-- PROJECT DISCLAIMER -->
+
+<section class="project-note">
+
+  <div class="note-inner reveal">
+
+    <h3>Project scope and limitations</h3>
+
+    <p>
+      FloodWatch Chennai is an educational and exploratory project.
+      Its preliminary risk index is not a validated flood forecast,
+      official warning system or emergency response service.
+      Information and results may be incomplete or approximate.
+      Users should consult official authorities for current flood
+      warnings, safety instructions and emergency guidance.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- CALL TO ACTION -->
+
+<section class="project-cta">
+
+  <div class="section-label reveal">
+    EXPLORE THE PROJECT
+  </div>
+
+  <h2 class="reveal">
+    See FloodWatch<br>
+    <em>in action.</em>
+  </h2>
+
+  <p class="reveal">
+    Explore the deployed platform and discover its rainfall,
+    drainage mapping and educational analysis features.
+  </p>
+
+  <div class="cta-actions reveal">
+
+    <a
+      href="https://floodwatch-chennai.vercel.app/"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="cta-primary">
+      VISIT LIVE WEBSITE ↗
+    </a>
+
+    <a href="creator.html" class="cta-secondary">
+      BACK TO PORTFOLIO
+    </a>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <a href="creator.html" class="brand">
+    Jagdeep KK<span>.</span>
+  </a>
+
+  <p>© 2026 Jagdeep KK. — Project showcase.</p>
+
+  <a href="creator.html" class="footer-back">
+    BACK TO PORTFOLIO ↑
+  </a>
+
+</footer>
+
+<script>
+/* SCROLL REVEAL */
+
+const revealElements = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+
+  const revealObserver = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+      if (entry.isIntersecting) {
+
+        entry.target.classList.add("visible");
+
+        revealObserver.unobserve(entry.target);
+
+      }
+
+    });
+
+  }, {
+    threshold:0.12,
+    rootMargin:"0px 0px -35px 0px"
+  });
+
+  revealElements.forEach(element => {
+    revealObserver.observe(element);
+  });
+
+} else {
+
+  revealElements.forEach(element => {
+    element.classList.add("visible");
+  });
+
+}
+</script>
+
+</body>
+</html>
