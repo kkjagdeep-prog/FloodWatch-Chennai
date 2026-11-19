@@ -470,36 +470,37 @@ section { padding: 115px 10%; }
   background: linear-gradient(145deg, rgba(182,154,107,.11), rgba(255,255,255,.015));
 }
 
-/* NEW MYRLORE GEOMETRIC MONOGRAM */
+/* MYRLORE BRAND IDENTITY */
 
-.myrlore-logo {
-  width: 126px;
-  height: 126px;
-  position: relative;
+.myrlore-identity {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  margin: 25px 0 20px;
+}
+
+.myrlore-mark {
+  width: 62px;
+  height: 62px;
+  flex-shrink: 0;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(182,154,107,.42);
+  border: 1px solid rgba(198, 173, 130, 0.3);
+  border-radius: 15px;
   background:
-    radial-gradient(circle at 50% 45%, rgba(182,154,107,.14), transparent 65%);
+    radial-gradient(circle at 70% 25%,
+      rgba(139, 92, 246, 0.17), transparent 65%),
+    rgba(255, 255, 255, 0.025);
+  box-shadow: 0 0 25px rgba(139, 92, 246, 0.08);
+  transition: .3s ease;
 }
 
-.myrlore-logo::before {
-  content: "";
-  position: absolute;
-  inset: 9px;
-  border: 1px solid rgba(182,154,107,.17);
-  transform: rotate(45deg);
+.myrlore-mark svg {
+  width: 43px;
+  height: 43px;
 }
 
-.myrlore-logo svg {
-  width: 76px;
-  height: 76px;
-  position: relative;
-  z-index: 1;
-  overflow: visible;
-}
-
-.myrlore-logo path {
+.myrlore-mark path {
   fill: none;
   stroke: #c4a878;
   stroke-width: 2.2;
@@ -507,22 +508,34 @@ section { padding: 115px 10%; }
   stroke-linejoin: bevel;
 }
 
-.myrlore-logo .logo-accent {
+.myrlore-mark .logo-accent {
   stroke: #a18bd1;
   stroke-width: 1.5;
 }
 
-.myrlore-wordmark {
-  margin-top: 17px;
+.myrlore-identity h3 {
+  margin: 0;
   font-family: var(--display);
-  font-size: 15px;
+  font-size: 27px;
+  letter-spacing: 4px;
   font-weight: 600;
-  letter-spacing: 5px;
-  color: #e7dfd0;
 }
 
-.myrlore-wordmark span {
+.myrlore-period {
+  color: #A78BFA;
+}
+
+.myrlore-tagline {
+  display: block;
+  margin-top: 6px;
+  font-size: 9px;
+  letter-spacing: 2.5px;
   color: var(--gold);
+}
+
+.myrlore-identity:hover .myrlore-mark {
+  border-color: rgba(167, 139, 250, 0.65);
+  box-shadow: 0 0 28px rgba(139, 92, 246, 0.18);
 }
 
 .myrlore-visual h3 {
@@ -787,6 +800,10 @@ footer p {
 
   .myrlore-visual { min-height: 260px; }
 
+  .myrlore-identity h3 {
+    font-size: 23px;
+  }
+
   .myrlore-bottom { flex-direction: column; }
 
   footer {
@@ -981,17 +998,33 @@ footer p {
 
     <div class="myrlore-visual reveal">
 
-      <!-- CUSTOM MYRLORE LOGO -->
-      <div>
-        <div class="myrlore-logo" role="img" aria-label="Myrlore geometric M logo">
-          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- MYRLORE BRAND IDENTITY -->
+      <div class="myrlore-identity">
+
+        <div class="myrlore-mark"
+             role="img"
+             aria-label="Myrlore geometric M logo">
+
+          <svg viewBox="0 0 100 100"
+               xmlns="http://www.w3.org/2000/svg"
+               aria-hidden="true">
+
             <path d="M18 78 V22 L50 57 L82 22 V78"/>
             <path d="M31 78 V51 L50 72 L69 51 V78"/>
+
             <path class="logo-accent" d="M50 57 V89"/>
             <path class="logo-accent" d="M42 89 H58"/>
+
           </svg>
         </div>
-        <div class="myrlore-wordmark">MYRLORE<span>.</span></div>
+
+        <div>
+          <h3>MYRLORE<span class="myrlore-period">.</span></h3>
+          <span class="myrlore-tagline">
+            CREATIVE TECHNOLOGY STUDIO
+          </span>
+        </div>
+
       </div>
 
       <div>
@@ -1001,6 +1034,7 @@ footer p {
           and the digital world.
         </p>
       </div>
+
     </div>
 
   </div>
