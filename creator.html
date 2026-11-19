@@ -43,7 +43,7 @@ a { color: inherit; text-decoration: none; }
   color: white;
 }
 
-/* NAVIGATION */
+/* NAVIGATION — ANIMATED LUXURY STYLE */
 
 .navbar {
   width: 100%;
@@ -52,10 +52,13 @@ a { color: inherit; text-decoration: none; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: var(--paper);
+  background: rgba(244,241,235,.94);
   border-bottom: 1px solid var(--line);
-  position: relative;
-  z-index: 10;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 .brand {
@@ -63,8 +66,10 @@ a { color: inherit; text-decoration: none; }
   font-size: 22px;
   font-weight: 700;
   letter-spacing: -1px;
+  transition: opacity .3s ease;
 }
 
+.brand:hover { opacity: .7; }
 .brand span { color: var(--gold); }
 
 .nav-links {
@@ -73,26 +78,57 @@ a { color: inherit; text-decoration: none; }
   gap: 32px;
 }
 
-.nav-links a {
+.nav-links a:not(.nav-contact) {
+  position: relative;
+  padding: 9px 0;
   font-size: 12px;
   color: #625f59;
-  transition: color .25s;
+  transition: color .3s ease;
 }
 
-.nav-links a:hover { color: var(--gold); }
+.nav-links a:not(.nav-contact)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  width: 100%;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1);
+}
+
+.nav-links a:not(.nav-contact):hover,
+.nav-links a:not(.nav-contact).active {
+  color: var(--gold);
+}
+
+.nav-links a:not(.nav-contact):hover::after,
+.nav-links a:not(.nav-contact).active::after {
+  transform: scaleX(1);
+}
 
 .nav-contact {
+  position: relative;
   border: 1px solid var(--ink);
   padding: 12px 20px;
   font-size: 11px !important;
   letter-spacing: 1px;
   text-transform: uppercase;
-  transition: .25s;
+  transition: background .3s ease, color .3s ease, border-color .3s ease;
 }
 
 .nav-contact:hover {
   background: var(--ink);
   color: var(--paper) !important;
+  border-color: var(--ink);
+}
+
+.nav-links a:focus-visible,
+.brand:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 5px;
 }
 
 /* HERO */
@@ -521,9 +557,7 @@ section { padding: 115px 10%; }
   font-weight: 600;
 }
 
-.myrlore-period {
-  color: #A78BFA;
-}
+.myrlore-period { color: #A78BFA; }
 
 .myrlore-tagline {
   display: block;
@@ -717,7 +751,7 @@ footer p {
   letter-spacing: 1px;
 }
 
-/* ANIMATIONS */
+/* SCROLL REVEAL */
 
 .reveal {
   opacity: 0;
@@ -800,9 +834,7 @@ footer p {
 
   .myrlore-visual { min-height: 260px; }
 
-  .myrlore-identity h3 {
-    font-size: 23px;
-  }
+  .myrlore-identity h3 { font-size: 23px; }
 
   .myrlore-bottom { flex-direction: column; }
 
@@ -812,6 +844,8 @@ footer p {
     padding: 35px 7%;
   }
 }
+
+/* REDUCED MOTION ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -972,7 +1006,7 @@ footer p {
   </div>
 </section>
 
-<!-- MYRLORE: FOUNDER SPOTLIGHT -->
+<!-- MYRLORE -->
 <section class="myrlore" id="myrlore">
   <div class="myrlore-content">
 
@@ -998,7 +1032,6 @@ footer p {
 
     <div class="myrlore-visual reveal">
 
-      <!-- MYRLORE BRAND IDENTITY -->
       <div class="myrlore-identity">
 
         <div class="myrlore-mark"
@@ -1154,23 +1187,62 @@ footer p {
 </footer>
 
 <script>
+/* SCROLL REVEAL */
+
 const revealElements = document.querySelectorAll(".reveal");
 
 if ("IntersectionObserver" in window) {
-  const observer = new IntersectionObserver((entries) => {
+  const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
+        revealObserver.unobserve(entry.target);
       }
     });
   }, {
     threshold: 0.12
   });
 
-  revealElements.forEach(element => observer.observe(element));
+  revealElements.forEach(element => revealObserver.observe(element));
 } else {
   revealElements.forEach(element => element.classList.add("visible"));
+}
+
+/* ACTIVE NAVIGATION SECTION INDICATOR */
+
+const navLinks = document.querySelectorAll(
+  '.nav-links a[href^="#"]:not(.nav-contact)'
+);
+
+const trackedSections = document.querySelectorAll(
+  '#about, #work, #myrlore, #experience'
+);
+
+if ("IntersectionObserver" in window) {
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => {
+          const isActive =
+            link.getAttribute("href") === `#${entry.target.id}`;
+
+          link.classList.toggle("active", isActive);
+
+          if (isActive) {
+            link.setAttribute("aria-current", "location");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+      }
+    });
+  }, {
+    rootMargin: "-25% 0px -60% 0px"
+  });
+
+  trackedSections.forEach(section => {
+    navObserver.observe(section);
+  });
 }
 </script>
 
