@@ -141,29 +141,31 @@
       content: "";
       position: absolute;
       z-index: -2;
-      width: 650px;
-      height: 650px;
+      width: 700px;
+      height: 700px;
       border-radius: 50%;
-      right: 0;
-      top: 0;
+      right: -100px;
+      top: -40px;
       background: radial-gradient(
         circle,
-        rgba(102,112,139,.12),
+        rgba(102,112,139,.14),
         transparent 70%
       );
       pointer-events: none;
     }
 
+    /* ANONYMOUS SILHOUETTE */
+
     .hero-figure {
       position: absolute;
       z-index: -1;
-      width: min(55vw, 700px);
-      right: 2%;
-      bottom: -100px;
-      opacity: .85;
+      width: min(66vw, 850px);
+      right: -2%;
+      bottom: -125px;
+      opacity: .72;
       pointer-events: none;
       animation: figureAppear 1.8s ease both;
-      filter: drop-shadow(0 0 45px rgba(130,139,160,.08));
+      filter: drop-shadow(0 0 65px rgba(130,139,160,.10));
     }
 
     .hero-figure svg {
@@ -173,7 +175,7 @@
     }
 
     .hero-figure .hair-wave {
-      animation: hairGlow 6s ease-in-out infinite alternate;
+      animation: hairGlow 7s ease-in-out infinite alternate;
     }
 
     .eyebrow {
@@ -508,7 +510,7 @@
         transform: translateY(25px);
       }
       to {
-        opacity: .85;
+        opacity: .72;
         transform: translateY(0);
       }
     }
@@ -526,7 +528,7 @@
 
     @keyframes hairGlow {
       from {
-        opacity: .6;
+        opacity: .65;
       }
       to {
         opacity: 1;
@@ -569,10 +571,10 @@
       }
 
       .hero-figure {
-        width: 100vw;
-        right: -28%;
-        bottom: -25px;
-        opacity: .48;
+        width: 125vw;
+        right: -48%;
+        bottom: -35px;
+        opacity: .43;
       }
 
       .hero-bottom {
@@ -654,103 +656,149 @@
 
   <main>
 
-    <!-- HERO WITH ANONYMOUS AVATAR -->
+    <!-- HERO -->
 
     <section class="hero">
 
+      <!-- CSS/SVG SILHOUETTE - NO IMAGE FILE -->
+
       <div class="hero-figure" aria-hidden="true">
-        <svg viewBox="0 0 500 650" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 650 750" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="avatarShade" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#292C32"/>
-              <stop offset="45%" stop-color="#101115"/>
-              <stop offset="100%" stop-color="#08090B"/>
+            <linearGradient id="silhouette" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#292b30"/>
+              <stop offset="45%" stop-color="#17181c"/>
+              <stop offset="100%" stop-color="#090a0c"/>
             </linearGradient>
 
-            <linearGradient id="avatarEdge" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#B49A70" stop-opacity=".3"/>
-              <stop offset="100%" stop-color="#8796B3" stop-opacity=".04"/>
+            <linearGradient id="hairShade" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#303139"/>
+              <stop offset="40%" stop-color="#15161b"/>
+              <stop offset="100%" stop-color="#08090b"/>
             </linearGradient>
 
-            <radialGradient id="headGlow">
-              <stop offset="0%" stop-color="#70798B" stop-opacity=".18"/>
-              <stop offset="100%" stop-color="#11110F" stop-opacity="0"/>
+            <linearGradient id="rim" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#b49a70" stop-opacity=".28"/>
+              <stop offset="100%" stop-color="#b49a70" stop-opacity="0"/>
+            </linearGradient>
+
+            <radialGradient id="ambient">
+              <stop offset="0%" stop-color="#747e94" stop-opacity=".18"/>
+              <stop offset="100%" stop-color="#11110f" stop-opacity="0"/>
             </radialGradient>
           </defs>
 
-          <!-- Soft background glow -->
-
-          <ellipse cx="250" cy="270" rx="225" ry="270" fill="url(#headGlow)"/>
+          <!-- Ambient background -->
+          <ellipse cx="340" cy="340" rx="290" ry="330" fill="url(#ambient)"/>
 
           <!-- Neck and shoulders -->
-
           <path
-            d="M175 92
-            C194 52 254 45 294 73
-            C332 98 347 140 339 183
-            C336 220 316 250 287 269
-            L287 324
-            C320 341 375 355 410 393
-            C456 443 470 530 480 650
-            L20 650
-            C28 530 42 443 88 393
-            C112 373 139 359 177 343
-            L177 285
-            C159 278 146 265 144 247
-            C139 240 134 234 139 225
-            C128 220 126 211 136 204
-            C126 198 119 192 124 184
-            C130 175 142 174 148 167
-            C142 136 147 109 175 92Z"
-            fill="url(#avatarShade)"
-            stroke="url(#avatarEdge)"
-            stroke-width="2"
+            d="
+              M270 310
+              L275 385
+              C220 400 145 423 105 475
+              C58 535 48 640 40 750
+              L630 750
+              C620 635 600 540 548 480
+              C508 435 443 409 385 390
+              L375 300
+              Z
+            "
+            fill="url(#silhouette)"
           />
 
-          <!-- Wavy hair -->
-
+          <!-- Back hair silhouette -->
           <path
-            d="M148 173
-            C119 164 111 139 130 120
-            C112 99 133 75 156 81
-            C160 49 195 42 218 62
-            C235 35 276 45 285 69
-            C316 59 341 86 329 111
-            C352 128 352 157 337 174
-            C331 138 315 118 292 108
-            C270 92 246 90 226 103
-            C205 115 184 127 167 151
-            C160 158 155 166 148 173Z"
-            fill="#090A0D"
-            stroke="#34363C"
-            stroke-opacity=".65"
-            stroke-width="2"
+            d="
+              M270 330
+              C226 310 197 272 186 222
+              C174 169 190 113 222 77
+              C246 48 287 37 322 46
+              C351 19 398 35 409 69
+              C450 54 484 85 473 126
+              C513 145 519 194 489 218
+              C512 256 489 304 461 329
+              C442 355 414 372 389 379
+              L370 310
+              Z
+            "
+            fill="url(#hairShade)"
           />
 
-          <!-- Hair texture -->
+          <!-- Left-facing side-profile head -->
+          <path
+            d="
+              M270 103
+              C231 114 210 150 207 189
+              C204 207 195 218 178 229
+              C169 236 177 246 191 250
+              C181 260 183 270 198 276
+              C190 286 197 298 213 302
+              C215 323 234 343 260 349
+              C280 354 300 348 319 337
+              L337 300
+              C365 258 369 207 353 164
+              C337 118 305 96 270 103
+              Z
+            "
+            fill="url(#silhouette)"
+          />
 
-          <g class="hair-wave" fill="none" stroke="#858A96" stroke-opacity=".19" stroke-width="4">
-            <path d="M143 117 C151 93 174 89 189 104 C202 117 194 133 180 143"/>
-            <path d="M176 84 C190 64 217 67 227 86 C236 103 223 116 210 122"/>
-            <path d="M224 70 C241 53 267 62 272 81 C277 99 263 108 250 113"/>
-            <path d="M275 82 C298 70 320 89 312 109 C306 124 294 127 283 129"/>
+          <!-- Wavy front hair -->
+          <path
+            d="
+              M207 226
+              C183 204 180 172 197 147
+              C185 114 211 79 244 83
+              C255 43 298 32 325 57
+              C353 31 395 49 397 87
+              C431 83 455 115 442 146
+              C463 174 445 211 423 226
+              C422 190 407 158 380 141
+              C359 124 340 122 320 137
+              C299 150 283 171 263 179
+              C241 188 224 205 207 226
+              Z
+            "
+            fill="#08090b"
+          />
+
+          <!-- Natural flowing hair texture -->
+          <g
+            class="hair-wave"
+            fill="none"
+            stroke="#858b99"
+            stroke-width="4"
+            stroke-linecap="round"
+            opacity=".35"
+          >
+            <path d="M205 155 C208 115 243 102 263 126 C282 148 263 172 245 183"/>
+            <path d="M245 89 C267 57 305 64 315 91 C324 115 305 135 286 145"/>
+            <path d="M310 65 C334 42 370 58 371 87 C373 111 356 127 340 137"/>
+            <path d="M373 92 C405 69 432 95 423 124 C416 146 396 152 381 158"/>
+            <path d="M195 193 C201 168 218 151 236 148"/>
           </g>
 
-          <!-- Shoulder detail -->
-
+          <!-- Subtle edge lighting -->
           <path
-            d="M90 411 C150 369 210 366 287 380"
+            d="
+              M206 225
+              C187 238 188 264 210 278
+              C211 311 237 343 272 350
+            "
             fill="none"
-            stroke="#A7AAB4"
-            stroke-opacity=".09"
-            stroke-width="2"
+            stroke="url(#rim)"
+            stroke-width="3"
           />
 
-          <!-- Small ambient details -->
-
-          <path d="M340 220 L395 220" stroke="#B49A70" stroke-opacity=".2"/>
-          <circle cx="395" cy="220" r="2" fill="#B49A70" fill-opacity=".3"/>
-
+          <!-- Shoulder contour -->
+          <path
+            d="M112 493 C190 430 271 421 366 434"
+            fill="none"
+            stroke="#9ba0ac"
+            stroke-opacity=".10"
+            stroke-width="2"
+          />
         </svg>
       </div>
 
@@ -1002,18 +1050,13 @@
     const revealElements = document.querySelectorAll(".reveal");
 
     if ("IntersectionObserver" in window) {
-
       const observer = new IntersectionObserver((entries) => {
-
         entries.forEach((entry) => {
-
           if (entry.isIntersecting) {
             entry.target.classList.add("visible");
             observer.unobserve(entry.target);
           }
-
         });
-
       }, {
         threshold: 0.12
       });
@@ -1021,13 +1064,10 @@
       revealElements.forEach((element) => {
         observer.observe(element);
       });
-
     } else {
-
       revealElements.forEach((element) => {
         element.classList.add("visible");
       });
-
     }
   </script>
 
