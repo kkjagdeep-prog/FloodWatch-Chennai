@@ -88,43 +88,30 @@ html.js-loading body {
   text-align:center;
 }
 
-.loader-mark {
+.loader-personal-mark {
   width:88px;
   height:88px;
   display:grid;
   place-items:center;
   border:1px solid rgba(198,173,130,.35);
   border-radius:22px;
-  background:
-    radial-gradient(circle at 70% 25%,rgba(139,92,246,.17),transparent 65%),
-    rgba(255,255,255,.025);
-  box-shadow:0 0 45px rgba(139,92,246,.08);
+  background:radial-gradient(
+    circle at 70% 25%,
+    rgba(182,154,107,.17),
+    transparent 65%
+  );
+  font-family:var(--display);
+  font-size:35px;
+  font-weight:600;
+  letter-spacing:-3px;
+  color:#f4f1eb;
   opacity:0;
   transform:translateY(16px) scale(.9);
   animation:loaderMarkIn .9s cubic-bezier(.22,1,.36,1) .1s forwards;
 }
 
-.loader-mark svg {
-  width:57px;
-  height:57px;
-  overflow:visible;
-}
-
-.loader-mark path {
-  fill:none;
-  stroke:#c4a878;
-  stroke-width:2.2;
-  stroke-linecap:square;
-  stroke-linejoin:bevel;
-  stroke-dasharray:240;
-  stroke-dashoffset:240;
-  animation:loaderDraw 1.3s ease .35s forwards;
-}
-
-.loader-mark .loader-accent {
-  stroke:#a18bd1;
-  stroke-width:1.8;
-  animation-delay:.7s;
+.loader-personal-mark span {
+  color:var(--gold);
 }
 
 .loader-brand {
@@ -183,10 +170,6 @@ html.js-loading body {
     opacity:1;
     transform:translateY(0) scale(1);
   }
-}
-
-@keyframes loaderDraw {
-  to { stroke-dashoffset:0; }
 }
 
 @keyframes loaderTextIn {
@@ -796,6 +779,27 @@ section { padding:115px 10%; }
   stroke-width:1.5;
 }
 
+/* MYRLORE LOGO — ANIMATE ONLY WHEN SECTION IS REACHED */
+
+.myrlore-mark svg path {
+  stroke-dasharray:240;
+  stroke-dashoffset:240;
+}
+
+.myrlore-mark.animate-logo svg path {
+  animation:myrloreLogoDraw 1.3s ease forwards;
+}
+
+.myrlore-mark.animate-logo svg .logo-accent {
+  animation-delay:.3s;
+}
+
+@keyframes myrloreLogoDraw {
+  to {
+    stroke-dashoffset:0;
+  }
+}
+
 .myrlore-identity h3 {
   margin:0;
   font-family:var(--display);
@@ -1218,21 +1222,16 @@ footer p {
 <div class="site-loader" id="siteLoader" role="status" aria-live="polite" aria-label="Loading portfolio">
   <div class="loader-content">
 
-    <div class="loader-mark" aria-hidden="true">
-      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-        <path d="M18 78 V22 L50 57 L82 22 V78"/>
-        <path d="M31 78 V51 L50 72 L69 51 V78"/>
-        <path class="loader-accent" d="M50 57 V89"/>
-        <path class="loader-accent" d="M42 89 H58"/>
-      </svg>
+    <div class="loader-personal-mark" aria-hidden="true">
+      JK<span>.</span>
     </div>
 
     <div class="loader-brand">
-      MYRLORE<span>.</span>
+      JAGDEEP KK<span>.</span>
     </div>
 
     <div class="loader-caption">
-      CREATIVE TECHNOLOGY STUDIO
+      INDEPENDENT CREATOR · DIGITAL BUILDER
     </div>
 
     <div class="loader-progress" aria-hidden="true">
@@ -1613,9 +1612,15 @@ footer p {
 </footer>
 
 <script>
+
 /* CUSTOM LOADING INTRO */
 
 const siteLoader = document.getElementById("siteLoader");
+
+const reduceMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
+
 let loaderHidden = false;
 
 function hideSiteLoader() {
@@ -1645,18 +1650,71 @@ if (document.readyState === "complete") {
 
 setTimeout(hideSiteLoader, 3500);
 
+
+/* MYRLORE LOGO — ANIMATE ONLY ON FIRST VISIT */
+
+const myrloreSection = document.getElementById("myrlore");
+const myrloreMark = document.querySelector(".myrlore-mark");
+
+if (myrloreSection && myrloreMark) {
+
+  if (reduceMotion) {
+
+    myrloreMark.querySelectorAll("path").forEach(path => {
+      path.style.strokeDashoffset = "0";
+    });
+
+  } else if ("IntersectionObserver" in window) {
+
+    const myrloreLogoObserver = new IntersectionObserver((entries) => {
+
+      entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+          myrloreMark.classList.add("animate-logo");
+
+          /* Stop observing after the first animation. */
+
+          myrloreLogoObserver.unobserve(myrloreSection);
+
+        }
+
+      });
+
+    }, {
+      threshold:0.4
+    });
+
+    myrloreLogoObserver.observe(myrloreSection);
+
+  } else {
+
+    myrloreMark.classList.add("animate-logo");
+
+  }
+}
+
+
 /* SCROLL REVEAL */
 
 const revealElements = document.querySelectorAll(".reveal");
 
 if ("IntersectionObserver" in window) {
+
   const revealObserver = new IntersectionObserver((entries) => {
+
     entries.forEach(entry => {
+
       if (entry.isIntersecting) {
+
         entry.target.classList.add("visible");
         revealObserver.unobserve(entry.target);
+
       }
+
     });
+
   }, {
     threshold:0.12,
     rootMargin:"0px 0px -35px 0px"
@@ -1665,21 +1723,22 @@ if ("IntersectionObserver" in window) {
   revealElements.forEach(element => {
     revealObserver.observe(element);
   });
+
 } else {
+
   revealElements.forEach(element => {
     element.classList.add("visible");
   });
+
 }
+
 
 /* ANIMATED EXPERIENCE NUMBERS */
 
 const numberElements = document.querySelectorAll("[data-count]");
 
-const reduceMotion = window.matchMedia(
-  "(prefers-reduced-motion: reduce)"
-).matches;
-
 function formatNumber(value, format) {
+
   if (format === "kplus") {
     return Math.floor(value / 1000) + "K+";
   }
@@ -1692,6 +1751,7 @@ function formatNumber(value, format) {
 }
 
 function animateNumber(element) {
+
   const target = Number(element.dataset.count);
   const format = element.dataset.format;
   const duration = 1600;
@@ -1704,6 +1764,7 @@ function animateNumber(element) {
   let startTime = null;
 
   function updateNumber(timestamp) {
+
     if (!startTime) startTime = timestamp;
 
     const progress = Math.min(
@@ -1717,9 +1778,13 @@ function animateNumber(element) {
     element.textContent = formatNumber(currentValue, format);
 
     if (progress < 1) {
+
       requestAnimationFrame(updateNumber);
+
     } else {
+
       element.textContent = formatNumber(target, format);
+
     }
   }
 
@@ -1727,13 +1792,20 @@ function animateNumber(element) {
 }
 
 if ("IntersectionObserver" in window) {
+
   const numberObserver = new IntersectionObserver((entries) => {
+
     entries.forEach(entry => {
+
       if (entry.isIntersecting) {
+
         animateNumber(entry.target);
         numberObserver.unobserve(entry.target);
+
       }
+
     });
+
   }, {
     threshold:0.5
   });
@@ -1741,9 +1813,13 @@ if ("IntersectionObserver" in window) {
   numberElements.forEach(element => {
     numberObserver.observe(element);
   });
+
 } else {
+
   numberElements.forEach(animateNumber);
+
 }
+
 
 /* ACTIVE NAVIGATION SECTION INDICATOR */
 
@@ -1756,10 +1832,15 @@ const trackedSections = document.querySelectorAll(
 );
 
 if ("IntersectionObserver" in window) {
+
   const navObserver = new IntersectionObserver((entries) => {
+
     entries.forEach(entry => {
+
       if (entry.isIntersecting) {
+
         navLinks.forEach(link => {
+
           const isActive =
             link.getAttribute("href") === `#${entry.target.id}`;
 
@@ -1770,9 +1851,13 @@ if ("IntersectionObserver" in window) {
           } else {
             link.removeAttribute("aria-current");
           }
+
         });
+
       }
+
     });
+
   }, {
     rootMargin:"-25% 0px -60% 0px"
   });
@@ -1780,7 +1865,9 @@ if ("IntersectionObserver" in window) {
   trackedSections.forEach(section => {
     navObserver.observe(section);
   });
+
 }
+
 </script>
 
 </body>
