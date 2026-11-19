@@ -452,3 +452,29 @@ input[type="text"]:focus, select:focus { border-color: var(--brand); outline: 2p
 .public-report-form .consent-line input{width:auto}
 #publicReportStatus{min-height:20px;color:var(--green,#245f55);font-size:13px}
 @media(max-width:650px){.public-report-form{padding:15px}.public-report-form .form-grid{grid-template-columns:1fr}.admin-entry-link{padding:7px 9px}}
+
+/* CREATOR CREDIT */
+.footer-creator {
+  margin: 14px 0;
+  font-size: 13px;
+  letter-spacing: 0.3px;
+  color: inherit;
+  opacity: 0.8;
+}
+
+.footer-creator a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.footer-creator a:hover {
+  opacity: 0.65;
+  text-decoration: underline;
+}
+
+.footer-creator a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
