@@ -339,35 +339,174 @@ html.js-loading body {
   color:var(--paper);
 }
 
-/* MOBILE NAVIGATION */
+/* POLISHED MOBILE NAVIGATION */
 
 .menu-toggle {
   display:none;
-  width:42px;
-  height:42px;
+  width:44px;
+  height:44px;
   border:1px solid var(--line);
+  border-radius:50%;
   background:transparent;
   cursor:pointer;
   align-items:center;
   justify-content:center;
   flex-direction:column;
   gap:5px;
+  position:relative;
+  z-index:103;
+  transition:
+    background .3s ease,
+    border-color .3s ease,
+    transform .3s ease;
+}
+
+.menu-toggle:hover {
+  border-color:var(--gold);
+  background:rgba(182,154,107,.08);
+}
+
+.menu-toggle:focus-visible {
+  outline:2px solid var(--gold);
+  outline-offset:4px;
 }
 
 .menu-toggle span {
   display:block;
   width:17px;
-  height:1px;
+  height:1.5px;
+  border-radius:2px;
   background:var(--ink);
-  transition:transform .3s ease;
+  transition:
+    transform .35s cubic-bezier(.22,1,.36,1),
+    width .3s ease;
+}
+
+.menu-toggle span:last-child {
+  width:12px;
+  margin-left:5px;
 }
 
 .menu-toggle.active span:first-child {
-  transform:translateY(3px) rotate(45deg);
+  transform:translateY(3.25px) rotate(45deg);
 }
 
 .menu-toggle.active span:last-child {
-  transform:translateY(-3px) rotate(-45deg);
+  width:17px;
+  margin-left:0;
+  transform:translateY(-3.25px) rotate(-45deg);
+}
+
+.nav-links a:focus-visible {
+  outline:2px solid var(--gold);
+  outline-offset:5px;
+}
+
+@media (max-width:700px) {
+
+  .navbar {
+    height:72px;
+    padding:0 7%;
+  }
+
+  .menu-toggle {
+    display:flex;
+  }
+
+  .nav-links {
+    position:absolute;
+    top:calc(100% + 1px);
+    left:0;
+    right:0;
+    z-index:102;
+
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+
+    max-height:calc(100svh - 72px);
+    overflow-y:auto;
+    overscroll-behavior:contain;
+
+    padding:12px 7% 25px;
+
+    background:rgba(244,241,235,.98);
+    border-bottom:1px solid rgba(17,17,17,.12);
+    box-shadow:0 22px 40px rgba(17,17,17,.09);
+
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+
+    transform:translateY(-14px) scale(.99);
+    transform-origin:top center;
+
+    transition:
+      opacity .3s ease,
+      visibility .3s ease,
+      transform .4s cubic-bezier(.22,1,.36,1);
+  }
+
+  .nav-links.open {
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+    transform:translateY(0) scale(1);
+  }
+
+  .nav-links a:not(.nav-contact) {
+    display:block;
+    padding:16px 2px;
+    border-bottom:1px solid rgba(17,17,17,.09);
+    font-size:13px;
+    letter-spacing:.3px;
+
+    opacity:0;
+    transform:translateY(-8px);
+
+    transition:
+      opacity .3s ease,
+      transform .35s cubic-bezier(.22,1,.36,1),
+      color .3s ease;
+  }
+
+  .nav-links.open a:not(.nav-contact) {
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  .nav-links.open a:nth-child(1) { transition-delay:.04s; }
+  .nav-links.open a:nth-child(2) { transition-delay:.08s; }
+  .nav-links.open a:nth-child(3) { transition-delay:.12s; }
+  .nav-links.open a:nth-child(4) { transition-delay:.16s; }
+  .nav-links.open a:nth-child(5) { transition-delay:.20s; }
+
+  .nav-links a:not(.nav-contact)::after {
+    bottom:9px;
+  }
+
+  .nav-contact {
+    display:block;
+    margin-top:19px;
+    padding:15px 18px;
+    text-align:center;
+    font-size:11px;
+
+    opacity:0;
+    transform:translateY(-8px);
+
+    transition:
+      opacity .3s ease .24s,
+      transform .35s cubic-bezier(.22,1,.36,1) .24s,
+      background .3s ease,
+      color .3s ease;
+  }
+
+  .nav-links.open .nav-contact {
+    opacity:1;
+    transform:translateY(0);
+  }
 }
 
 /* HERO */
@@ -1198,45 +1337,6 @@ footer p {
 }
 
 @media (max-width:700px) {
-  .navbar { height:72px; }
-
-  .menu-toggle { display:flex; }
-
-  .nav-links {
-    position:absolute;
-    top:72px;
-    left:0;
-    right:0;
-    display:flex;
-    flex-direction:column;
-    align-items:stretch;
-    gap:0;
-    padding:10px 8% 25px;
-    background:var(--paper);
-    border-bottom:1px solid var(--line);
-    opacity:0;
-    visibility:hidden;
-    transform:translateY(-10px);
-    transition:all .3s ease;
-  }
-
-  .nav-links.open {
-    opacity:1;
-    visibility:visible;
-    transform:translateY(0);
-  }
-
-  .nav-links a:not(.nav-contact) {
-    padding:15px 0;
-    border-bottom:1px solid var(--line);
-    font-size:12px;
-  }
-
-  .nav-contact {
-    margin-top:15px;
-    text-align:center;
-  }
-
   .hero {
     min-height:calc(100vh - 72px);
     padding:85px 7%;
@@ -1322,6 +1422,10 @@ footer p {
   .skill-card h3 {
     font-size:23px;
   }
+
+  .brand {
+    font-size:20px;
+  }
 }
 
 /* REDUCED MOTION */
@@ -1391,10 +1495,10 @@ footer p {
 
 <!-- NAVIGATION -->
 
-<nav class="navbar">
+<nav class="navbar" aria-label="Main navigation">
   <a href="#" class="brand">Jagdeep KK<span>.</span></a>
 
-  <div class="nav-links">
+  <div class="nav-links" id="navLinks">
     <a href="#about">About</a>
     <a href="#work">Projects</a>
     <a href="#myrlore">Myrlore</a>
@@ -1403,7 +1507,13 @@ footer p {
     <a href="#contact" class="nav-contact">Contact ↗</a>
   </div>
 
-  <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+  <button
+    class="menu-toggle"
+    type="button"
+    aria-label="Open navigation menu"
+    aria-expanded="false"
+    aria-controls="navLinks"
+  >
     <span></span>
     <span></span>
   </button>
@@ -1618,8 +1728,6 @@ footer p {
 
   <div class="skills-grid">
 
-    <!-- SKILL 01 -->
-
     <details class="skill-card reveal">
       <summary>
         <div class="skill-card-top">
@@ -1649,8 +1757,6 @@ footer p {
         </div>
       </div>
     </details>
-
-    <!-- SKILL 02 -->
 
     <details class="skill-card reveal">
       <summary>
@@ -1682,8 +1788,6 @@ footer p {
       </div>
     </details>
 
-    <!-- SKILL 03 -->
-
     <details class="skill-card reveal">
       <summary>
         <div class="skill-card-top">
@@ -1714,8 +1818,6 @@ footer p {
       </div>
     </details>
 
-    <!-- SKILL 04 -->
-
     <details class="skill-card reveal">
       <summary>
         <div class="skill-card-top">
@@ -1744,8 +1846,6 @@ footer p {
         </div>
       </div>
     </details>
-
-    <!-- SKILL 05 -->
 
     <details class="skill-card reveal">
       <summary>
@@ -1978,31 +2078,98 @@ if ("IntersectionObserver" in window) {
 }
 
 
-/* MOBILE NAVIGATION */
+/* POLISHED MOBILE NAVIGATION */
 
 const menuToggle = document.querySelector(".menu-toggle");
 const navLinks = document.querySelector(".nav-links");
+
+function closeMobileMenu(returnFocus = false) {
+
+  if (!menuToggle || !navLinks) return;
+
+  navLinks.classList.remove("open");
+  menuToggle.classList.remove("active");
+
+  menuToggle.setAttribute("aria-expanded", "false");
+  menuToggle.setAttribute("aria-label", "Open navigation menu");
+
+  if (returnFocus) {
+    menuToggle.focus();
+  }
+
+}
+
+function openMobileMenu() {
+
+  if (!menuToggle || !navLinks) return;
+
+  navLinks.classList.add("open");
+  menuToggle.classList.add("active");
+
+  menuToggle.setAttribute("aria-expanded", "true");
+  menuToggle.setAttribute("aria-label", "Close navigation menu");
+
+}
 
 if (menuToggle && navLinks) {
 
   menuToggle.addEventListener("click", () => {
 
-    const isOpen = navLinks.classList.toggle("open");
+    const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
 
-    menuToggle.classList.toggle("active", isOpen);
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    if (isOpen) {
+      closeMobileMenu();
+    } else {
+      openMobileMenu();
+    }
 
   });
+
+  /* Close after selecting a navigation link. */
 
   navLinks.querySelectorAll("a").forEach(link => {
 
     link.addEventListener("click", () => {
-
-      navLinks.classList.remove("open");
-      menuToggle.classList.remove("active");
-      menuToggle.setAttribute("aria-expanded", "false");
-
+      closeMobileMenu();
     });
+
+  });
+
+  /* Close when Escape is pressed. */
+
+  document.addEventListener("keydown", event => {
+
+    if (
+      event.key === "Escape" &&
+      menuToggle.getAttribute("aria-expanded") === "true"
+    ) {
+      closeMobileMenu(true);
+    }
+
+  });
+
+  /* Close when clicking outside the navigation. */
+
+  document.addEventListener("click", event => {
+
+    const clickedInsideNavbar = event.target.closest(".navbar");
+
+    if (
+      !clickedInsideNavbar &&
+      menuToggle.getAttribute("aria-expanded") === "true"
+    ) {
+      closeMobileMenu();
+    }
+
+  });
+
+  /* Reset the mobile menu when returning to desktop width. */
+
+  window.addEventListener("resize", () => {
+
+    if (window.innerWidth > 700) {
+      closeMobileMenu();
+    }
 
   });
 
