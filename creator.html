@@ -4,9 +4,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- SEO -->
+<title>Jagdeep KK. | Independent Creator & Digital Builder</title>
+<meta name="description" content="Explore the portfolio of Jagdeep KK. — an independent creator exploring web development, creative technology, online communities and digital experiences.">
+<meta name="author" content="Jagdeep KK.">
+<meta name="robots" content="index, follow">
 <meta name="theme-color" content="#111111">
-<meta name="description" content="Jagdeep KK. — Independent creator, developer and founder of Myrlore.">
-<title>Jagdeep KK. — Digital Creator & Founder</title>
+
+<!-- CANONICAL URL -->
+<link rel="canonical" href="https://floodwatch-chennai.vercel.app/creator.html">
+
+<!-- OPEN GRAPH: DISCORD, WHATSAPP, FACEBOOK, LINKEDIN -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jagdeep KK. | Building beyond the ordinary">
+<meta property="og:description" content="Independent creator and digital builder exploring technology, creativity and meaningful digital experiences. Discover my projects and what's next.">
+<meta property="og:url" content="https://floodwatch-chennai.vercel.app/creator.html">
+<meta property="og:site_name" content="Jagdeep KK.">
+<meta property="og:locale" content="en_IN">
+
+<!-- TWITTER / X -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Jagdeep KK. | Building beyond the ordinary">
+<meta name="twitter:description" content="Independent creator and digital builder exploring technology, creativity and meaningful digital experiences.">
+
+<!-- CUSTOM JK FAVICON -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230d0c0b'/%3E%3Crect x='2' y='2' width='60' height='60' rx='13' fill='none' stroke='%23b69a6b' stroke-opacity='.65'/%3E%3Ctext x='32' y='41' font-family='Arial,sans-serif' font-size='25' font-weight='700' letter-spacing='-2' text-anchor='middle' fill='%23f4f1eb'%3EJK%3C/text%3E%3Ccircle cx='49' cy='17' r='3' fill='%23b69a6b'/%3E%3C/svg%3E">
 
 <script>
 document.documentElement.classList.add("js-loading");
@@ -46,9 +69,40 @@ body {
 
 a { color:inherit; text-decoration:none; }
 
+button,
+a {
+  -webkit-tap-highlight-color:transparent;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline:2px solid var(--gold);
+  outline-offset:5px;
+}
+
 ::selection {
   background:var(--gold);
   color:white;
+}
+
+/* ACCESSIBILITY: SKIP TO CONTENT */
+
+.skip-link {
+  position:fixed;
+  top:12px;
+  left:12px;
+  z-index:10001;
+  padding:13px 18px;
+  background:var(--gold);
+  color:#111;
+  font-size:12px;
+  font-weight:700;
+  transform:translateY(-160%);
+  transition:transform .25s ease;
+}
+
+.skip-link:focus {
+  transform:translateY(0);
 }
 
 /* PORTFOLIO OPENING INTRO */
@@ -1462,6 +1516,8 @@ footer p {
 
 <body>
 
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
 <!-- PORTFOLIO OPENING INTRO -->
 
 <div class="site-loader" id="siteLoader" role="status" aria-live="polite" aria-label="Loading portfolio">
@@ -1496,7 +1552,7 @@ footer p {
 <!-- NAVIGATION -->
 
 <nav class="navbar" aria-label="Main navigation">
-  <a href="#" class="brand">Jagdeep KK<span>.</span></a>
+  <a href="#" class="brand" aria-label="Jagdeep KK. — Home">Jagdeep KK<span>.</span></a>
 
   <div class="nav-links" id="navLinks">
     <a href="#about">About</a>
@@ -1518,6 +1574,8 @@ footer p {
     <span></span>
   </button>
 </nav>
+
+<main id="main-content" tabindex="-1">
 
 <!-- HERO -->
 
@@ -1618,7 +1676,7 @@ footer p {
         </div>
       </div>
 
-      <div class="project-arrow">↗</div>
+      <div class="project-arrow" aria-hidden="true">↗</div>
     </a>
 
     <a href="corroguard.html" class="project-card reveal">
@@ -1638,7 +1696,7 @@ footer p {
         </div>
       </div>
 
-      <div class="project-arrow">↗</div>
+      <div class="project-arrow" aria-hidden="true">↗</div>
     </a>
 
   </div>
@@ -1734,7 +1792,7 @@ footer p {
           <span class="skill-number">01 / DIGITAL</span>
           <h3>Web Development</h3>
         </div>
-        <span class="skill-icon">↗</span>
+        <span class="skill-icon" aria-hidden="true">↗</span>
       </summary>
 
       <p class="skill-short">
@@ -1764,7 +1822,7 @@ footer p {
           <span class="skill-number">02 / CREATIVE</span>
           <h3>Creative Technology</h3>
         </div>
-        <span class="skill-icon">↗</span>
+        <span class="skill-icon" aria-hidden="true">↗</span>
       </summary>
 
       <p class="skill-short">
@@ -1794,7 +1852,7 @@ footer p {
           <span class="skill-number">03 / COMMUNITY</span>
           <h3>Community Management</h3>
         </div>
-        <span class="skill-icon">↗</span>
+        <span class="skill-icon" aria-hidden="true">↗</span>
       </summary>
 
       <p class="skill-short">
@@ -1824,7 +1882,7 @@ footer p {
           <span class="skill-number">04 / GAME ECOSYSTEM</span>
           <h3>Roblox Development</h3>
         </div>
-        <span class="skill-icon">↗</span>
+        <span class="skill-icon" aria-hidden="true">↗</span>
       </summary>
 
       <p class="skill-short">
@@ -1853,7 +1911,7 @@ footer p {
           <span class="skill-number">05 / PLATFORMS</span>
           <h3>Tools & Platforms</h3>
         </div>
-        <span class="skill-icon">↗</span>
+        <span class="skill-icon" aria-hidden="true">↗</span>
       </summary>
 
       <p class="skill-short">
@@ -1966,10 +2024,12 @@ footer p {
   </div>
 </section>
 
+</main>
+
 <!-- FOOTER -->
 
 <footer>
-  <a href="#" class="brand">Jagdeep KK<span>.</span></a>
+  <a href="#" class="brand" aria-label="Jagdeep KK. — Home">Jagdeep KK<span>.</span></a>
 
   <p>© 2026 Jagdeep KK. — Building beyond the ordinary.</p>
 
