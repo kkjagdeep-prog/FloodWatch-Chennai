@@ -757,12 +757,12 @@ section { padding:115px 10%; }
   stroke-linejoin:bevel;
 }
 
+/* MYRLORE LOGO ANIMATION */
+
 .myrlore-mark .logo-accent {
   stroke:#a18bd1;
   stroke-width:1.5;
 }
-
-/* MYRLORE LOGO ANIMATION */
 
 .myrlore-mark svg path {
   stroke-dasharray:240;
@@ -779,6 +779,7 @@ section { padding:115px 10%; }
 }
 
 @keyframes myrloreLogoDraw {
+  from { stroke-dashoffset:240; }
   to { stroke-dashoffset:0; }
 }
 
@@ -1623,55 +1624,58 @@ if (document.readyState === "complete") {
 setTimeout(hideSiteLoader, 3500);
 
 
-/* MYRLORE LOGO — TRIGGER ONLY WHEN THE LOGO ITSELF IS VISIBLE */
+/* MYRLORE LOGO — ANIMATE ONCE WHEN THE VISITOR SCROLLS TO IT */
 
 const myrloreMark = document.querySelector(".myrlore-mark");
 
 if (myrloreMark) {
 
+  const logoPaths = myrloreMark.querySelectorAll("svg path");
+
   if (reduceMotion) {
 
-    myrloreMark.querySelectorAll("path").forEach(path => {
+    /* Show the complete logo without animation for reduced-motion users. */
+    logoPaths.forEach(path => {
+      path.style.strokeDasharray = "none";
       path.style.strokeDashoffset = "0";
     });
 
-  } else if ("IntersectionObserver" in window) {
+  } else {
 
     let logoHasAnimated = false;
 
-    const logoObserver = new IntersectionObserver((entries) => {
+    function checkMyrloreLogo() {
 
-      entries.forEach(entry => {
+      if (logoHasAnimated || window.scrollY <= 0) return;
 
-        if (entry.isIntersecting && !logoHasAnimated) {
+      const logoPosition = myrloreMark.getBoundingClientRect();
 
-          logoHasAnimated = true;
+      const logoIsInView =
+        logoPosition.top < window.innerHeight * 0.85 &&
+        logoPosition.bottom > window.innerHeight * 0.15;
 
-          myrloreMark.classList.add("animate-logo");
+      if (logoIsInView) {
 
-          /* Disconnect permanently after the first animation. */
+        logoHasAnimated = true;
+        myrloreMark.classList.add("animate-logo");
 
-          logoObserver.disconnect();
+        /* Remove both listeners after the first animation. */
+        window.removeEventListener("scroll", checkMyrloreLogo);
+        window.removeEventListener("resize", checkMyrloreLogo);
 
-        }
+      }
 
-      });
+    }
 
-    }, {
-      root:null,
-      threshold:0.8,
-      rootMargin:"0px 0px 0px 0px"
-    });
-
-    logoObserver.observe(myrloreMark);
-
-  } else {
-
-    /* Fallback for older browsers. */
-
-    myrloreMark.classList.add("animate-logo");
+    /*
+      Do not run this check on page load.
+      The animation starts only after a scroll event brings the logo
+      into the visible area.
+    */
+    window.addEventListener("scroll", checkMyrloreLogo, { passive:true });
 
   }
+
 }
 
 
