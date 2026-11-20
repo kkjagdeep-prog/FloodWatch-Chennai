@@ -4,8 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101d2d">
-<meta name="description" content="CorroGuard — An interactive engineering chemistry platform for corrosion risk analysis and prevention, developed by Jagdeep KK.">
+<meta name="theme-color" content="#f5f2eb">
+<meta name="description" content="CorroGuard — An interactive engineering chemistry platform exploring corrosion analysis, material compatibility and prevention, developed by Jagdeep KK.">
 <title>CorroGuard — Project Case Study | Jagdeep KK.</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,13 +14,13 @@
 
 <style>
 :root {
-  --ink:#101d2d;
-  --paper:#f2f5f7;
-  --muted:#8995a2;
-  --blue:#4d9bd4;
-  --cyan:#49c6ce;
-  --dark:#101d2d;
-  --light:#f2f5f7;
+  --paper:#f5f2eb;
+  --paper-dark:#ebe6dc;
+  --ink:#171713;
+  --muted:#77766f;
+  --gold:#a88a55;
+  --gold-light:#c9b58d;
+  --dark:#171713;
   --serif:"Playfair Display",serif;
   --sans:"DM Sans",sans-serif;
   --display:"Space Grotesk",sans-serif;
@@ -34,7 +34,7 @@
 
 html {
   scroll-behavior:smooth;
-  scroll-padding-top:85px;
+  scroll-padding-top:90px;
 }
 
 body {
@@ -50,8 +50,8 @@ a {
 }
 
 ::selection {
-  background:var(--cyan);
-  color:var(--dark);
+  background:var(--gold-light);
+  color:var(--ink);
 }
 
 /* NAVIGATION */
@@ -65,21 +65,21 @@ a {
   position:sticky;
   top:0;
   z-index:100;
-  background:rgba(242,245,247,.94);
-  border-bottom:1px solid rgba(16,29,45,.12);
-  backdrop-filter:blur(14px);
-  -webkit-backdrop-filter:blur(14px);
+  background:rgba(245,242,235,.94);
+  border-bottom:1px solid rgba(23,23,19,.1);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
 }
 
 .brand {
   font-family:var(--display);
-  font-size:22px;
+  font-size:21px;
   font-weight:700;
   letter-spacing:-1px;
 }
 
 .brand span {
-  color:var(--blue);
+  color:var(--gold);
 }
 
 .nav-right {
@@ -89,13 +89,14 @@ a {
 }
 
 .nav-back {
-  font-size:11px;
-  color:#687888;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:1px;
   transition:color .3s;
 }
 
 .nav-back:hover {
-  color:var(--blue);
+  color:var(--gold);
 }
 
 .nav-live {
@@ -103,37 +104,36 @@ a {
   border:1px solid var(--ink);
   font-size:10px;
   letter-spacing:1px;
-  text-transform:uppercase;
   transition:.3s;
 }
 
 .nav-live:hover {
   background:var(--ink);
-  color:var(--light);
+  color:var(--paper);
 }
 
 /* HERO */
 
 .hero {
-  min-height:650px;
-  background:var(--dark);
-  color:var(--light);
-  position:relative;
-  overflow:hidden;
+  min-height:680px;
+  padding:110px 10%;
   display:flex;
   align-items:center;
-  padding:100px 10%;
+  position:relative;
+  overflow:hidden;
+  background:var(--dark);
+  color:var(--paper);
 }
 
 .hero::before {
   content:"";
   position:absolute;
   inset:0;
-  background-image:
+  background:
     linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
     linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
-  background-size:65px 65px;
-  mask-image:linear-gradient(to right,black,transparent 90%);
+  background-size:70px 70px;
+  mask-image:linear-gradient(to right,black,transparent 85%);
   pointer-events:none;
 }
 
@@ -142,15 +142,10 @@ a {
   position:absolute;
   width:650px;
   height:650px;
-  right:-220px;
-  top:-120px;
+  right:-240px;
+  top:-160px;
   border-radius:50%;
-  background:radial-gradient(
-    circle,
-    rgba(73,198,206,.18),
-    rgba(77,155,212,.06) 45%,
-    transparent 70%
-  );
+  background:radial-gradient(circle,rgba(168,138,85,.2),transparent 70%);
   pointer-events:none;
 }
 
@@ -158,7 +153,7 @@ a {
   position:relative;
   z-index:2;
   max-width:900px;
-  animation:heroEnter .9s cubic-bezier(.22,1,.36,1) both;
+  animation:heroEnter 1s cubic-bezier(.22,1,.36,1) both;
 }
 
 @keyframes heroEnter {
@@ -172,100 +167,100 @@ a {
   }
 }
 
+.eyebrow,
+.section-label {
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+
 .eyebrow {
   display:flex;
   align-items:center;
   gap:13px;
-  color:var(--cyan);
-  font-size:10px;
-  letter-spacing:3px;
-  text-transform:uppercase;
-  margin-bottom:30px;
+  margin-bottom:32px;
 }
 
 .eyebrow::before {
   content:"";
   width:35px;
   height:1px;
-  background:var(--cyan);
+  background:var(--gold);
 }
 
 .hero h1 {
   font-family:var(--display);
-  font-size:clamp(55px,9vw,108px);
-  line-height:.98;
+  font-size:clamp(60px,10vw,115px);
   font-weight:500;
-  letter-spacing:-6px;
+  line-height:.96;
+  letter-spacing:-7px;
 }
 
 .hero h1 em {
   font-family:var(--serif);
+  color:var(--gold-light);
   font-weight:500;
-  color:var(--cyan);
 }
 
 .hero-description {
-  color:#a6b2bf;
+  max-width:570px;
+  margin-top:32px;
+  color:#b7b5ac;
   font-size:14px;
   line-height:2;
-  max-width:540px;
-  margin-top:30px;
 }
 
 .hero-meta {
   display:flex;
   flex-wrap:wrap;
-  gap:35px;
-  margin-top:42px;
+  gap:45px;
+  margin-top:48px;
 }
 
 .meta-item {
   display:flex;
   flex-direction:column;
-  gap:8px;
+  gap:9px;
 }
 
 .meta-label {
+  color:#85847d;
   font-size:9px;
-  color:#8493a2;
   letter-spacing:2px;
   text-transform:uppercase;
 }
 
 .meta-value {
+  color:var(--paper);
   font-size:12px;
-  color:var(--light);
 }
 
 .hero-index {
   position:absolute;
   right:8%;
   bottom:40px;
-  color:#7d8b99;
+  color:#85847d;
   font-size:10px;
   letter-spacing:2px;
 }
 
-/* GENERAL */
+/* GENERAL SECTIONS */
 
 section {
-  padding:110px 10%;
+  padding:115px 10%;
 }
 
 .section-label {
-  color:#368ebd;
-  font-size:10px;
-  letter-spacing:3px;
-  text-transform:uppercase;
-  margin-bottom:24px;
+  margin-bottom:25px;
 }
 
 .section-heading {
   font-family:var(--display);
-  font-size:clamp(36px,5vw,58px);
+  font-size:clamp(38px,5vw,62px);
   font-weight:500;
-  letter-spacing:-2px;
   line-height:1.12;
+  letter-spacing:-2.5px;
 }
 
 .section-heading em {
@@ -283,130 +278,73 @@ section {
 }
 
 .overview-copy {
-  padding-top:45px;
+  padding-top:48px;
 }
 
-.overview-copy p {
-  color:#687888;
+.overview-copy p,
+.contribution-copy p {
+  color:var(--muted);
   font-size:14px;
   line-height:2;
   margin-bottom:20px;
 }
 
 .overview-note {
-  border-left:1px solid var(--blue);
-  padding-left:20px;
-  margin-top:30px;
+  margin-top:32px;
+  padding-left:22px;
+  border-left:1px solid var(--gold);
   color:var(--ink);
   font-family:var(--serif);
   font-size:19px;
   font-style:italic;
+  line-height:1.7;
 }
 
-/* VISUAL */
+/* PROJECT CONTEXT */
 
-.visual-section {
-  background:#e5ebef;
+.context {
+  background:var(--paper-dark);
 }
 
-.visual-header {
+.context-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:80px;
+  align-items:start;
+}
+
+.context-copy {
+  max-width:620px;
+}
+
+.context-copy p {
+  margin-top:25px;
+  color:var(--muted);
+  font-size:14px;
+  line-height:2;
+}
+
+.context-points {
+  border-top:1px solid rgba(23,23,19,.16);
+}
+
+.context-point {
   display:flex;
-  justify-content:space-between;
-  align-items:end;
-  gap:30px;
-  margin-bottom:45px;
+  gap:22px;
+  padding:23px 0;
+  border-bottom:1px solid rgba(23,23,19,.16);
 }
 
-.visual-header p {
-  max-width:290px;
-  color:#71808d;
-  font-size:12px;
-  line-height:1.9;
-}
-
-.lab-visual {
-  min-height:390px;
-  position:relative;
-  overflow:hidden;
-  background:#122b40;
-  border:1px solid rgba(16,29,45,.1);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
-
-.lab-grid {
-  position:absolute;
-  inset:0;
-  opacity:.5;
-  background-image:
-    linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);
-  background-size:38px 38px;
-}
-
-.molecule {
-  position:absolute;
-  width:100%;
-  height:100%;
-  inset:0;
-}
-
-.molecule path,
-.molecule line {
-  fill:none;
-  stroke:#49c6ce;
-  stroke-width:2;
-  opacity:.7;
-}
-
-.molecule circle {
-  fill:#49c6ce;
-  opacity:.9;
-}
-
-.molecule .blue-node {
-  fill:#4d9bd4;
-}
-
-.lab-center {
-  position:relative;
-  z-index:2;
-  width:180px;
-  height:180px;
-  border:1px solid rgba(73,198,206,.7);
-  border-radius:50%;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  background:rgba(16,29,45,.78);
-  box-shadow:0 0 65px rgba(73,198,206,.14);
-  text-align:center;
-}
-
-.lab-center strong {
+.context-point span {
+  color:var(--gold);
   font-family:var(--display);
-  color:var(--light);
-  font-size:25px;
-  letter-spacing:2px;
+  font-size:12px;
 }
 
-.lab-center span {
-  margin-top:8px;
-  color:var(--cyan);
-  font-size:9px;
-  letter-spacing:2px;
-}
-
-.lab-caption {
-  position:absolute;
-  bottom:22px;
-  left:25px;
-  color:#a6b2bf;
-  font-size:9px;
-  letter-spacing:2px;
-  text-transform:uppercase;
+.context-point p {
+  color:#55544e;
+  font-size:13px;
+  line-height:1.8;
 }
 
 /* FEATURES */
@@ -416,53 +354,55 @@ section {
 }
 
 .features-heading {
-  margin-bottom:55px;
+  margin-bottom:58px;
 }
 
 .feature-grid {
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:1px;
-  background:rgba(16,29,45,.13);
-  border:1px solid rgba(16,29,45,.13);
+  border:1px solid rgba(23,23,19,.13);
+  background:rgba(23,23,19,.13);
 }
 
 .feature-card {
-  min-height:240px;
-  padding:30px;
+  min-height:245px;
+  padding:32px;
   background:var(--paper);
-  transition:background .35s ease;
+  transition:background .35s;
 }
 
 .feature-card:hover {
-  background:#e6edf1;
+  background:#eee9df;
 }
 
 .feature-number {
-  color:#368ebd;
+  color:var(--gold);
   font-family:var(--display);
-  font-size:12px;
-  margin-bottom:30px;
+  font-size:11px;
+  letter-spacing:1px;
+  margin-bottom:34px;
 }
 
 .feature-card h3 {
   font-family:var(--display);
   font-size:19px;
   font-weight:500;
-  margin-bottom:13px;
+  margin-bottom:14px;
+  letter-spacing:-.4px;
 }
 
 .feature-card p {
-  color:#71808d;
+  color:var(--muted);
   font-size:12px;
-  line-height:1.9;
+  line-height:1.95;
 }
 
 /* TECHNOLOGY */
 
 .technology {
   background:var(--dark);
-  color:var(--light);
+  color:var(--paper);
   position:relative;
   overflow:hidden;
 }
@@ -470,21 +410,21 @@ section {
 .technology::after {
   content:"";
   position:absolute;
-  width:500px;
-  height:500px;
-  right:-200px;
-  top:-180px;
+  width:550px;
+  height:550px;
+  right:-250px;
+  top:-200px;
   border-radius:50%;
-  background:radial-gradient(circle,rgba(73,198,206,.12),transparent 70%);
+  background:radial-gradient(circle,rgba(168,138,85,.16),transparent 70%);
   pointer-events:none;
 }
 
 .tech-intro {
-  color:#a6b2bf;
-  font-size:14px;
-  line-height:1.9;
-  max-width:520px;
+  max-width:550px;
   margin-top:25px;
+  color:#aaa89f;
+  font-size:14px;
+  line-height:2;
 }
 
 .tech-grid {
@@ -493,41 +433,41 @@ section {
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:15px;
-  margin-top:55px;
+  margin-top:60px;
 }
 
 .tech-item {
-  padding:25px;
+  padding:27px;
   border:1px solid rgba(255,255,255,.13);
   background:rgba(255,255,255,.025);
   transition:border-color .3s,transform .3s;
 }
 
 .tech-item:hover {
-  border-color:rgba(73,198,206,.65);
+  border-color:var(--gold);
   transform:translateY(-4px);
 }
 
 .tech-item span {
   display:block;
-  color:var(--cyan);
+  color:var(--gold-light);
   font-size:9px;
   letter-spacing:2px;
   text-transform:uppercase;
-  margin-bottom:14px;
+  margin-bottom:17px;
 }
 
 .tech-item h3 {
   font-family:var(--display);
-  font-size:18px;
+  font-size:19px;
   font-weight:500;
 }
 
 .tech-item p {
-  color:#a6b2bf;
+  margin-top:11px;
+  color:#aaa89f;
   font-size:11px;
-  line-height:1.8;
-  margin-top:10px;
+  line-height:1.9;
 }
 
 /* CONTRIBUTION */
@@ -540,80 +480,117 @@ section {
 }
 
 .contribution-copy p {
-  color:#71808d;
-  font-size:14px;
-  line-height:2;
   margin-top:25px;
 }
 
 .contribution-list {
-  border-top:1px solid rgba(16,29,45,.15);
+  border-top:1px solid rgba(23,23,19,.16);
 }
 
 .contribution-row {
   display:flex;
   align-items:center;
-  gap:18px;
-  padding:20px 0;
-  border-bottom:1px solid rgba(16,29,45,.15);
+  gap:20px;
+  padding:21px 0;
+  border-bottom:1px solid rgba(23,23,19,.16);
+  color:#55544e;
   font-size:13px;
+  line-height:1.7;
 }
 
 .contribution-row span {
-  color:#368ebd;
+  color:var(--gold);
   font-family:var(--display);
   font-size:11px;
 }
 
-/* PROJECT NOTE */
+/* LEARNINGS */
+
+.learnings {
+  background:var(--paper-dark);
+}
+
+.learnings-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:35px;
+  margin-top:55px;
+}
+
+.learning-item {
+  padding-top:24px;
+  border-top:1px solid rgba(23,23,19,.2);
+}
+
+.learning-item span {
+  color:var(--gold);
+  font-family:var(--display);
+  font-size:11px;
+}
+
+.learning-item h3 {
+  margin-top:20px;
+  font-family:var(--display);
+  font-size:18px;
+  font-weight:500;
+}
+
+.learning-item p {
+  margin-top:12px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.9;
+}
+
+/* PROJECT LIMITATIONS */
 
 .project-note {
-  background:#e5ebef;
-  padding-top:65px;
-  padding-bottom:65px;
+  background:var(--paper);
+  padding-top:75px;
+  padding-bottom:75px;
 }
 
 .note-inner {
-  max-width:800px;
+  max-width:850px;
   margin:auto;
-  border-left:2px solid var(--blue);
-  padding-left:25px;
+  padding-left:27px;
+  border-left:2px solid var(--gold);
 }
 
 .note-inner h3 {
   font-family:var(--display);
   font-size:20px;
   font-weight:500;
-  margin-bottom:13px;
+  margin-bottom:15px;
 }
 
 .note-inner p {
-  color:#71808d;
+  color:var(--muted);
   font-size:12px;
-  line-height:1.9;
+  line-height:2;
 }
 
 /* CTA */
 
 .project-cta {
-  background:var(--dark);
-  color:var(--light);
-  text-align:center;
-  padding:120px 10%;
   position:relative;
   overflow:hidden;
+  padding:125px 10%;
+  text-align:center;
+  color:var(--paper);
+  background:var(--dark);
 }
 
 .project-cta::before {
   content:"";
   position:absolute;
-  width:500px;
-  height:500px;
+  width:600px;
+  height:600px;
   left:50%;
   top:50%;
   transform:translate(-50%,-50%);
   border-radius:50%;
-  background:radial-gradient(circle,rgba(73,198,206,.12),transparent 70%);
+  background:radial-gradient(circle,rgba(168,138,85,.17),transparent 70%);
   pointer-events:none;
 }
 
@@ -624,22 +601,23 @@ section {
 
 .project-cta h2 {
   font-family:var(--display);
-  font-size:clamp(36px,5vw,58px);
+  font-size:clamp(38px,5vw,62px);
   font-weight:500;
-  letter-spacing:-2px;
+  letter-spacing:-2.5px;
+  line-height:1.15;
 }
 
 .project-cta h2 em {
   font-family:var(--serif);
-  color:var(--cyan);
+  color:var(--gold-light);
 }
 
 .project-cta p {
-  color:#a6b2bf;
+  max-width:470px;
+  margin:25px auto 38px;
+  color:#aaa89f;
   font-size:13px;
-  line-height:1.9;
-  max-width:450px;
-  margin:23px auto 35px;
+  line-height:2;
 }
 
 .cta-actions {
@@ -647,46 +625,45 @@ section {
   justify-content:center;
   align-items:center;
   flex-wrap:wrap;
-  gap:18px;
+  gap:25px;
 }
 
 .cta-primary {
-  background:var(--light);
-  color:var(--dark);
   padding:17px 25px;
+  background:var(--paper);
+  color:var(--ink);
   font-size:10px;
   letter-spacing:1.5px;
-  text-transform:uppercase;
   transition:.3s;
 }
 
 .cta-primary:hover {
-  background:var(--cyan);
+  background:var(--gold-light);
   transform:translateY(-3px);
 }
 
 .cta-secondary {
-  color:#c0cad3;
-  font-size:11px;
-  border-bottom:1px solid #778895;
   padding-bottom:7px;
+  border-bottom:1px solid #77766f;
+  color:#c0beb6;
+  font-size:11px;
   transition:color .3s;
 }
 
 .cta-secondary:hover {
-  color:var(--cyan);
+  color:var(--gold-light);
 }
 
 /* FOOTER */
 
 footer {
-  background:var(--dark);
-  color:var(--light);
-  padding:32px 10%;
+  padding:34px 10%;
   display:flex;
   justify-content:space-between;
   align-items:center;
   gap:20px;
+  background:var(--dark);
+  color:var(--paper);
   border-top:1px solid rgba(255,255,255,.12);
 }
 
@@ -695,17 +672,18 @@ footer .brand {
 }
 
 footer p {
-  color:#8995a2;
+  color:#929087;
   font-size:10px;
+  text-align:center;
 }
 
 .footer-back {
-  color:var(--cyan);
+  color:var(--gold-light);
   font-size:10px;
   letter-spacing:1px;
 }
 
-/* SCROLL ANIMATIONS */
+/* SCROLL REVEAL */
 
 .reveal {
   opacity:0;
@@ -722,11 +700,12 @@ footer p {
 
 /* RESPONSIVE */
 
-@media(max-width:900px) {
+@media(max-width:950px) {
   .overview,
+  .context-grid,
   .contribution {
     grid-template-columns:1fr;
-    gap:40px;
+    gap:45px;
   }
 
   .overview-copy {
@@ -739,11 +718,11 @@ footer p {
   }
 
   section {
-    padding:85px 7%;
+    padding:90px 7%;
   }
 
   .hero {
-    padding:90px 7%;
+    padding:100px 7%;
   }
 
   .navbar {
@@ -756,30 +735,40 @@ footer p {
     height:72px;
   }
 
+  .brand {
+    font-size:18px;
+  }
+
   .nav-right {
-    gap:14px;
+    gap:13px;
   }
 
   .nav-back {
-    font-size:10px;
+    font-size:9px;
+    letter-spacing:0;
   }
 
   .nav-live {
     padding:10px 11px;
-    font-size:9px;
+    font-size:8px;
   }
 
   .hero {
-    min-height:600px;
+    min-height:620px;
+    padding:85px 7%;
   }
 
   .hero h1 {
-    font-size:clamp(52px,14vw,78px);
+    font-size:clamp(55px,14vw,82px);
     letter-spacing:-4px;
   }
 
+  .hero-description {
+    font-size:13px;
+  }
+
   .hero-meta {
-    gap:22px;
+    gap:24px;
   }
 
   .hero-index {
@@ -787,26 +776,26 @@ footer p {
     bottom:25px;
   }
 
-  .visual-header {
-    align-items:flex-start;
-    flex-direction:column;
-  }
-
-  .lab-visual {
-    min-height:300px;
+  .section-heading {
+    letter-spacing:-1.5px;
   }
 
   .feature-grid,
-  .tech-grid {
+  .tech-grid,
+  .learnings-grid {
     grid-template-columns:1fr;
   }
 
   .feature-card {
-    min-height:190px;
+    min-height:195px;
+  }
+
+  .learnings-grid {
+    gap:30px;
   }
 
   .project-cta {
-    padding:90px 7%;
+    padding:95px 7%;
   }
 
   footer {
@@ -877,8 +866,8 @@ footer p {
 
     <p class="hero-description">
       An interactive engineering chemistry platform exploring
-      corrosion behaviour, environmental risk factors, metal
-      compatibility and prevention strategies.
+      corrosion behaviour, environmental factors, material
+      compatibility and strategies for metal protection.
     </p>
 
     <div class="hero-meta">
@@ -899,7 +888,6 @@ footer p {
       </div>
 
     </div>
-
   </div>
 
   <div class="hero-index">CASE STUDY — 02 / 02</div>
@@ -922,20 +910,20 @@ footer p {
 
     <p>
       CorroGuard is an interactive engineering chemistry project
-      designed to explore corrosion processes and the factors
-      that influence the deterioration of metals.
+      designed to explore corrosion processes and the environmental
+      conditions that influence the deterioration of metals.
     </p>
 
     <p>
-      The platform brings together an educational corrosion
-      risk calculator, material information, metal compatibility
-      checking and explanations of different corrosion types.
+      The platform combines an educational corrosion risk calculator,
+      material information, metal compatibility checking and
+      explanations of different corrosion mechanisms.
     </p>
 
     <p>
-      It also introduces prevention methods and case studies
-      to connect engineering chemistry concepts with practical
-      applications.
+      It also introduces prevention strategies and engineering
+      case studies to connect chemistry concepts with practical
+      material science applications.
     </p>
 
     <div class="overview-note">
@@ -946,65 +934,57 @@ footer p {
 
 </section>
 
-<!-- VISUAL -->
+<!-- PROJECT CONTEXT -->
 
-<section class="visual-section">
+<section class="context">
 
-  <div class="visual-header reveal">
-    <div>
-      <div class="section-label">02 — Visual concept</div>
+  <div class="context-grid">
+
+    <div class="context-copy reveal">
+
+      <div class="section-label">02 — The concept</div>
 
       <h2 class="section-heading">
-        Exploring <em>material science.</em>
+        Making complex<br>
+        concepts <em>accessible.</em>
       </h2>
+
+      <p>
+        Corrosion is an important engineering challenge because
+        environmental conditions and material properties influence
+        how metals behave over time.
+      </p>
+
+      <p>
+        The project focuses on presenting these concepts through
+        a structured digital experience, allowing users to explore
+        different factors and understand their relationships.
+      </p>
+
     </div>
 
-    <p>
-      An abstract scientific visual inspired by molecular structures,
-      material surfaces and the chemistry of corrosion.
-    </p>
-  </div>
+    <div class="context-points reveal">
 
-  <div class="lab-visual reveal">
+      <div class="context-point">
+        <span>01</span>
+        <p>Explore how temperature, humidity, pH and salt exposure relate to corrosion.</p>
+      </div>
 
-    <div class="lab-grid"></div>
+      <div class="context-point">
+        <span>02</span>
+        <p>Understand the characteristics of commonly used engineering metals.</p>
+      </div>
 
-    <svg
-      class="molecule"
-      viewBox="0 0 1000 450"
-      preserveAspectRatio="xMidYMid slice"
-      aria-hidden="true">
+      <div class="context-point">
+        <span>03</span>
+        <p>Learn how contact between different metals can contribute to galvanic corrosion.</p>
+      </div>
 
-      <path d="M120 100 L260 170 L390 95 L520 180 L680 110 L820 190"/>
-      <path d="M260 170 L270 330 L420 370 L520 180"/>
-      <path d="M520 180 L660 310 L820 190 L900 330"/>
-      <path d="M390 95 L420 30"/>
-      <path d="M680 110 L730 20"/>
+      <div class="context-point">
+        <span>04</span>
+        <p>Discover corrosion mechanisms and commonly discussed prevention approaches.</p>
+      </div>
 
-      <line x1="120" y1="100" x2="60" y2="220"/>
-      <line x1="820" y1="190" x2="960" y2="100"/>
-      <line x1="660" y1="310" x2="590" y2="420"/>
-
-      <circle cx="120" cy="100" r="8"/>
-      <circle cx="260" cy="170" r="10" class="blue-node"/>
-      <circle cx="390" cy="95" r="8"/>
-      <circle cx="520" cy="180" r="13"/>
-      <circle cx="680" cy="110" r="9" class="blue-node"/>
-      <circle cx="820" cy="190" r="11"/>
-      <circle cx="270" cy="330" r="8"/>
-      <circle cx="420" cy="370" r="9" class="blue-node"/>
-      <circle cx="660" cy="310" r="10"/>
-      <circle cx="900" cy="330" r="8"/>
-
-    </svg>
-
-    <div class="lab-center">
-      <strong>CG</strong>
-      <span>CORROSION INTELLIGENCE</span>
-    </div>
-
-    <div class="lab-caption">
-      CORROGUARD · MATERIAL ANALYSIS
     </div>
 
   </div>
@@ -1029,7 +1009,7 @@ footer p {
       <div class="feature-number">01 / RISK ANALYSIS</div>
       <h3>Corrosion Risk Calculator</h3>
       <p>
-        An educational calculator that explores how metal selection,
+        An educational calculator exploring how metal selection,
         temperature, humidity, pH and salt exposure relate to
         corrosion risk.
       </p>
@@ -1039,8 +1019,9 @@ footer p {
       <div class="feature-number">02 / MATERIALS</div>
       <h3>Material Explorer</h3>
       <p>
-        Educational material profiles covering iron, carbon steel,
-        aluminium and copper, including their corrosion characteristics.
+        Educational profiles covering iron, carbon steel,
+        aluminium and copper, including their corrosion
+        characteristics.
       </p>
     </article>
 
@@ -1048,7 +1029,7 @@ footer p {
       <div class="feature-number">03 / COMPATIBILITY</div>
       <h3>Metal Compatibility</h3>
       <p>
-        An interactive checker that explores galvanic compatibility
+        An interactive checker exploring galvanic compatibility
         between selected metal combinations.
       </p>
     </article>
@@ -1075,8 +1056,8 @@ footer p {
       <div class="feature-number">06 / PREVENTION</div>
       <h3>Prevention Strategies</h3>
       <p>
-        An educational overview of approaches such as coatings,
-        material selection and corrosion protection methods.
+        An educational overview of approaches such as protective
+        coatings, material selection and corrosion protection methods.
       </p>
     </article>
 
@@ -1097,8 +1078,9 @@ footer p {
     </h2>
 
     <p class="tech-intro">
-      CorroGuard uses core web technologies to turn engineering
-      chemistry concepts into an interactive educational platform.
+      CorroGuard uses core web technologies to transform
+      engineering chemistry concepts into an interactive
+      educational platform.
     </p>
   </div>
 
@@ -1119,19 +1101,19 @@ footer p {
     <div class="tech-item reveal">
       <span>03 / Logic</span>
       <h3>JavaScript</h3>
-      <p>Interactive calculators and application functionality.</p>
+      <p>Interactive calculator and application functionality.</p>
     </div>
 
     <div class="tech-item reveal">
       <span>04 / Visualisation</span>
       <h3>Chart.js</h3>
-      <p>Data visualisation for interactive analytical experiences.</p>
+      <p>Data visualisation for analytical experiences.</p>
     </div>
 
     <div class="tech-item reveal">
       <span>05 / Typography</span>
       <h3>Google Fonts</h3>
-      <p>Typography used to create a consistent visual identity.</p>
+      <p>Typography supporting a consistent visual identity.</p>
     </div>
 
     <div class="tech-item reveal">
@@ -1202,7 +1184,52 @@ footer p {
 
 </section>
 
-<!-- PROJECT NOTE -->
+<!-- LEARNINGS -->
+
+<section class="learnings">
+
+  <div class="reveal">
+    <div class="section-label">06 — Project takeaways</div>
+
+    <h2 class="section-heading">
+      Beyond the <em>interface.</em>
+    </h2>
+  </div>
+
+  <div class="learnings-grid">
+
+    <article class="learning-item reveal">
+      <span>01 / DEVELOPMENT</span>
+      <h3>Interactive Web Development</h3>
+      <p>
+        Building a website that combines structured information,
+        user inputs and interactive functionality.
+      </p>
+    </article>
+
+    <article class="learning-item reveal">
+      <span>02 / ENGINEERING</span>
+      <h3>Applying Chemistry Concepts</h3>
+      <p>
+        Organising corrosion-related engineering concepts into
+        an accessible digital learning experience.
+      </p>
+    </article>
+
+    <article class="learning-item reveal">
+      <span>03 / DEPLOYMENT</span>
+      <h3>Building and Publishing</h3>
+      <p>
+        Refining the project, testing its functionality and
+        deploying a publicly accessible website.
+      </p>
+    </article>
+
+  </div>
+
+</section>
+
+<!-- PROJECT LIMITATIONS -->
 
 <section class="project-note">
 
@@ -1217,7 +1244,7 @@ footer p {
       Actual corrosion behaviour depends on material composition,
       environmental conditions, surface properties and other factors.
       The platform should not replace professional material assessment
-      or engineering standards.
+      or applicable engineering standards.
     </p>
 
   </div>
