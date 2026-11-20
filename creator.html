@@ -12,10 +12,9 @@
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#111111">
 
-<!-- CANONICAL URL -->
 <link rel="canonical" href="https://floodwatch-chennai.vercel.app/creator.html">
 
-<!-- OPEN GRAPH: DISCORD, WHATSAPP, FACEBOOK, LINKEDIN -->
+<!-- OPEN GRAPH -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Jagdeep KK. | Building beyond the ordinary">
 <meta property="og:description" content="Independent creator and digital builder exploring technology, creativity and meaningful digital experiences. Discover my projects and what's next.">
@@ -85,7 +84,7 @@ button:focus-visible {
   color:white;
 }
 
-/* ACCESSIBILITY: SKIP TO CONTENT */
+/* SKIP TO CONTENT */
 
 .skip-link {
   position:fixed;
@@ -105,7 +104,7 @@ button:focus-visible {
   transform:translateY(0);
 }
 
-/* PORTFOLIO OPENING INTRO */
+/* OPENING INTRO */
 
 html.js-loading,
 html.js-loading body {
@@ -393,7 +392,7 @@ html.js-loading body {
   color:var(--paper);
 }
 
-/* POLISHED MOBILE NAVIGATION */
+/* MOBILE NAVIGATION */
 
 .menu-toggle {
   display:none;
@@ -409,20 +408,12 @@ html.js-loading body {
   gap:5px;
   position:relative;
   z-index:103;
-  transition:
-    background .3s ease,
-    border-color .3s ease,
-    transform .3s ease;
+  transition:background .3s ease,border-color .3s ease,transform .3s ease;
 }
 
 .menu-toggle:hover {
   border-color:var(--gold);
   background:rgba(182,154,107,.08);
-}
-
-.menu-toggle:focus-visible {
-  outline:2px solid var(--gold);
-  outline-offset:4px;
 }
 
 .menu-toggle span {
@@ -431,9 +422,7 @@ html.js-loading body {
   height:1.5px;
   border-radius:2px;
   background:var(--ink);
-  transition:
-    transform .35s cubic-bezier(.22,1,.36,1),
-    width .3s ease;
+  transition:transform .35s cubic-bezier(.22,1,.36,1),width .3s ease;
 }
 
 .menu-toggle span:last-child {
@@ -451,21 +440,13 @@ html.js-loading body {
   transform:translateY(-3.25px) rotate(-45deg);
 }
 
-.nav-links a:focus-visible {
-  outline:2px solid var(--gold);
-  outline-offset:5px;
-}
-
 @media (max-width:700px) {
-
   .navbar {
     height:72px;
     padding:0 7%;
   }
 
-  .menu-toggle {
-    display:flex;
-  }
+  .menu-toggle { display:flex; }
 
   .nav-links {
     position:absolute;
@@ -473,33 +454,23 @@ html.js-loading body {
     left:0;
     right:0;
     z-index:102;
-
     display:flex;
     flex-direction:column;
     align-items:stretch;
     gap:0;
-
     max-height:calc(100svh - 72px);
     overflow-y:auto;
     overscroll-behavior:contain;
-
     padding:12px 7% 25px;
-
     background:rgba(244,241,235,.98);
     border-bottom:1px solid rgba(17,17,17,.12);
     box-shadow:0 22px 40px rgba(17,17,17,.09);
-
     opacity:0;
     visibility:hidden;
     pointer-events:none;
-
     transform:translateY(-14px) scale(.99);
     transform-origin:top center;
-
-    transition:
-      opacity .3s ease,
-      visibility .3s ease,
-      transform .4s cubic-bezier(.22,1,.36,1);
+    transition:opacity .3s ease,visibility .3s ease,transform .4s cubic-bezier(.22,1,.36,1);
   }
 
   .nav-links.open {
@@ -515,14 +486,9 @@ html.js-loading body {
     border-bottom:1px solid rgba(17,17,17,.09);
     font-size:13px;
     letter-spacing:.3px;
-
     opacity:0;
     transform:translateY(-8px);
-
-    transition:
-      opacity .3s ease,
-      transform .35s cubic-bezier(.22,1,.36,1),
-      color .3s ease;
+    transition:opacity .3s ease,transform .35s cubic-bezier(.22,1,.36,1),color .3s ease;
   }
 
   .nav-links.open a:not(.nav-contact) {
@@ -536,9 +502,7 @@ html.js-loading body {
   .nav-links.open a:nth-child(4) { transition-delay:.16s; }
   .nav-links.open a:nth-child(5) { transition-delay:.20s; }
 
-  .nav-links a:not(.nav-contact)::after {
-    bottom:9px;
-  }
+  .nav-links a:not(.nav-contact)::after { bottom:9px; }
 
   .nav-contact {
     display:block;
@@ -546,15 +510,9 @@ html.js-loading body {
     padding:15px 18px;
     text-align:center;
     font-size:11px;
-
     opacity:0;
     transform:translateY(-8px);
-
-    transition:
-      opacity .3s ease .24s,
-      transform .35s cubic-bezier(.22,1,.36,1) .24s,
-      background .3s ease,
-      color .3s ease;
+    transition:opacity .3s ease .24s,transform .35s cubic-bezier(.22,1,.36,1) .24s,background .3s ease,color .3s ease;
   }
 
   .nav-links.open .nav-contact {
@@ -696,9 +654,7 @@ html.js-loading body {
 
 /* GENERAL SECTIONS */
 
-section {
-  padding:120px 12%;
-}
+section { padding:120px 12%; }
 
 .section-label {
   display:flex;
@@ -810,35 +766,31 @@ section {
   text-transform:uppercase;
 }
 
-/* PROJECTS */
+/* PROJECT SHOWCASE 2.0 */
 
-.projects {
-  background:var(--paper);
-}
+.projects { background:var(--paper); }
 
 .project-grid {
   display:grid;
-  grid-template-columns:repeat(2,1fr);
+  grid-template-columns:repeat(2,minmax(0,1fr));
   gap:25px;
   margin-top:55px;
+  align-items:stretch;
 }
 
 .project-card {
   position:relative;
-  min-height:390px;
-  padding:38px;
+  min-width:0;
+  padding:18px;
   border:1px solid var(--line);
+  background:rgba(255,255,255,.22);
   display:flex;
   flex-direction:column;
-  justify-content:space-between;
   overflow:hidden;
-  transition:transform .45s cubic-bezier(.22,1,.36,1),border-color .3s ease,box-shadow .3s ease;
-}
-
-.project-card:hover {
-  transform:translateY(-8px);
-  border-color:rgba(182,154,107,.55);
-  box-shadow:0 25px 60px rgba(17,17,17,.08);
+  transition:
+    transform .45s cubic-bezier(.22,1,.36,1),
+    border-color .3s ease,
+    box-shadow .3s ease;
 }
 
 .project-card::before {
@@ -846,11 +798,18 @@ section {
   position:absolute;
   width:280px;
   height:280px;
-  right:-100px;
-  top:-100px;
+  right:-140px;
+  top:-140px;
   border-radius:50%;
   background:radial-gradient(circle,rgba(182,154,107,.13),transparent 70%);
+  pointer-events:none;
   transition:transform .6s ease;
+}
+
+.project-card:hover {
+  transform:translateY(-8px);
+  border-color:rgba(182,154,107,.6);
+  box-shadow:0 25px 60px rgba(17,17,17,.09);
 }
 
 .project-card:hover::before {
@@ -860,63 +819,143 @@ section {
 .project-number {
   position:relative;
   z-index:1;
+  padding:7px 4px 17px;
   color:var(--gold);
-  font-size:10px;
+  font-size:9px;
   letter-spacing:2px;
 }
 
-.project-card h3 {
+/* PROJECT SCREENSHOT */
+
+.project-preview {
   position:relative;
   z-index:1;
-  font-family:var(--serif);
-  font-size:38px;
-  font-weight:500;
+  width:100%;
+  aspect-ratio:16 / 9;
+  overflow:hidden;
+  background:#e5e0d6;
+  border:1px solid rgba(17,17,17,.09);
 }
 
-.project-card p {
-  position:relative;
-  z-index:1;
-  max-width:400px;
-  margin-top:14px;
-  color:#777168;
-  font-size:13px;
-  line-height:1.8;
+.project-preview img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  transition:transform .8s cubic-bezier(.22,1,.36,1);
 }
 
-.project-tags {
+.project-card:hover .project-preview img {
+  transform:scale(1.045);
+}
+
+.project-content {
   position:relative;
   z-index:1;
   display:flex;
+  flex-direction:column;
+  flex:1;
+  padding:25px 5px 8px;
+}
+
+.project-category {
+  color:var(--gold);
+  font-size:9px;
+  letter-spacing:1.8px;
+  margin-bottom:12px;
+}
+
+.project-card h3 {
+  font-family:var(--serif);
+  font-size:clamp(27px,3vw,37px);
+  font-weight:500;
+  line-height:1.2;
+}
+
+.project-card p {
+  max-width:440px;
+  margin-top:13px;
+  color:#777168;
+  font-size:13px;
+  line-height:1.85;
+}
+
+.project-tags {
+  display:flex;
   flex-wrap:wrap;
   gap:8px;
-  margin-top:25px;
+  margin-top:22px;
 }
 
 .project-tags span {
-  padding:7px 11px;
+  padding:7px 10px;
   border:1px solid var(--line);
   color:#777168;
   font-size:9px;
-  letter-spacing:.8px;
+  letter-spacing:.7px;
 }
 
-.project-arrow {
-  position:absolute;
-  right:35px;
-  bottom:35px;
-  width:42px;
-  height:42px;
-  border:1px solid var(--line);
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  transition:all .3s ease;
+/* PROJECT ACTIONS */
+
+.project-actions {
+  position:relative;
+  z-index:1;
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:auto;
+  padding:20px 5px 5px;
 }
 
-.project-card:hover .project-arrow {
+.project-link {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  min-height:43px;
+  padding:12px 15px;
+  font-size:9px;
+  letter-spacing:1px;
+  transition:
+    background .3s ease,
+    color .3s ease,
+    border-color .3s ease,
+    transform .3s ease;
+}
+
+.project-link.primary {
   background:var(--ink);
   color:var(--paper);
-  transform:rotate(45deg);
+  border:1px solid var(--ink);
+}
+
+.project-link.primary:hover {
+  background:var(--gold);
+  border-color:var(--gold);
+  color:#111;
+  transform:translateY(-2px);
+}
+
+.project-link.secondary {
+  border:1px solid var(--line);
+  color:#625f59;
+}
+
+.project-link.secondary:hover {
+  border-color:var(--gold);
+  color:var(--gold);
+  transform:translateY(-2px);
+}
+
+.project-link span {
+  font-size:14px;
+  transition:transform .3s ease;
+}
+
+.project-link:hover span {
+  transform:translate(2px,-2px);
 }
 
 /* MYRLORE */
@@ -1014,9 +1053,7 @@ section {
   font-weight:500;
 }
 
-.myrlore-visual h3 em {
-  color:var(--gold);
-}
+.myrlore-visual h3 em { color:var(--gold); }
 
 .myrlore-visual p {
   margin-top:25px;
@@ -1043,9 +1080,7 @@ section {
   letter-spacing:.5px;
 }
 
-.myrlore-service span:last-child {
-  color:var(--gold);
-}
+.myrlore-service span:last-child { color:var(--gold); }
 
 /* INTERACTIVE SKILLS */
 
@@ -1077,11 +1112,7 @@ section {
   border:1px solid var(--line);
   background:rgba(255,255,255,.18);
   overflow:hidden;
-  transition:
-    transform .4s cubic-bezier(.22,1,.36,1),
-    border-color .3s ease,
-    background .3s ease,
-    box-shadow .3s ease;
+  transition:transform .4s cubic-bezier(.22,1,.36,1),border-color .3s ease,background .3s ease,box-shadow .3s ease;
 }
 
 .skill-card:hover,
@@ -1102,13 +1133,8 @@ section {
   cursor:pointer;
 }
 
-.skill-card summary::-webkit-details-marker {
-  display:none;
-}
-
-.skill-card summary::marker {
-  content:"";
-}
+.skill-card summary::-webkit-details-marker { display:none; }
+.skill-card summary::marker { content:""; }
 
 .skill-card-top {
   display:flex;
@@ -1213,9 +1239,7 @@ section {
 
 /* EXPERIENCE */
 
-.experience {
-  background:#eae6de;
-}
+.experience { background:#eae6de; }
 
 .experience-list {
   margin-top:50px;
@@ -1270,9 +1294,7 @@ section {
   pointer-events:none;
 }
 
-.contact .section-heading {
-  max-width:850px;
-}
+.contact .section-heading { max-width:850px; }
 
 .contact p {
   max-width:520px;
@@ -1312,9 +1334,7 @@ section {
   transition:transform .3s ease;
 }
 
-.contact-link:hover span {
-  transform:translate(4px,-4px);
-}
+.contact-link:hover span { transform:translate(4px,-4px); }
 
 .contact-email {
   color:#c8b18a;
@@ -1362,23 +1382,17 @@ footer p {
 }
 
 .footer-email:hover,
-.back-top:hover {
-  color:var(--gold);
-}
+.back-top:hover { color:var(--gold); }
 
 /* RESPONSIVE */
 
 @media (max-width:900px) {
   .navbar { padding:0 6%; }
-
   .nav-links { gap:15px; }
 
-  .nav-links a:not(.nav-contact) {
-    font-size:11px;
-  }
+  .nav-links a:not(.nav-contact) { font-size:11px; }
 
   section { padding:90px 8%; }
-
   .hero { padding:90px 8%; }
 
   .about-grid,
@@ -1387,7 +1401,10 @@ footer p {
     gap:45px;
   }
 
-  .project-card { min-height:360px; }
+  .project-grid { gap:18px; }
+  .project-card { padding:14px; }
+  .project-content { padding:21px 4px 8px; }
+  .project-actions { padding-left:4px; padding-right:4px; }
 }
 
 @media (max-width:700px) {
@@ -1402,10 +1419,7 @@ footer p {
   }
 
   .hero-description { font-size:14px; }
-
-  .hero-actions {
-    flex-wrap:wrap;
-  }
+  .hero-actions { flex-wrap:wrap; }
 
   .hero-index {
     right:7%;
@@ -1419,9 +1433,18 @@ footer p {
     grid-template-columns:1fr;
   }
 
-  .project-card {
-    min-height:350px;
-    padding:28px;
+  .project-card { padding:16px; }
+
+  .project-content { padding:23px 5px 8px; }
+
+  .project-card h3 { font-size:34px; }
+
+  .project-actions {
+    padding-top:22px;
+  }
+
+  .project-link {
+    flex:1 1 auto;
   }
 
   .skill-card {
@@ -1469,17 +1492,17 @@ footer p {
   }
 
   .button-primary,
-  .button-secondary {
-    width:100%;
+  .button-secondary { width:100%; }
+
+  .skill-card h3 { font-size:23px; }
+  .brand { font-size:20px; }
+
+  .project-actions {
+    flex-direction:column;
+    align-items:stretch;
   }
 
-  .skill-card h3 {
-    font-size:23px;
-  }
-
-  .brand {
-    font-size:20px;
-  }
+  .project-link { width:100%; }
 }
 
 /* REDUCED MOTION */
@@ -1518,7 +1541,7 @@ footer p {
 
 <a href="#main-content" class="skip-link">Skip to main content</a>
 
-<!-- PORTFOLIO OPENING INTRO -->
+<!-- OPENING INTRO -->
 
 <div class="site-loader" id="siteLoader" role="status" aria-live="polite" aria-label="Loading portfolio">
   <div class="loader-content">
@@ -1646,7 +1669,7 @@ footer p {
   </div>
 </section>
 
-<!-- PROJECTS -->
+<!-- PROJECT SHOWCASE 2.0 -->
 
 <section class="projects" id="work">
   <div class="section-label reveal">02 — Selected work</div>
@@ -1658,46 +1681,116 @@ footer p {
 
   <div class="project-grid">
 
-    <a href="floodwatch.html" class="project-card reveal">
+    <!-- FLOODWATCH -->
+
+    <article class="project-card reveal">
+
       <div class="project-number">PROJECT 01 / WEB PLATFORM</div>
 
-      <div>
+      <div class="project-preview">
+        <img
+          src="images/floodwatch-preview.png"
+          alt="FloodWatch Chennai website preview showing its flood monitoring and analysis interface"
+          loading="lazy"
+          decoding="async"
+        >
+      </div>
+
+      <div class="project-content">
+
+        <div class="project-category">FLOOD ANALYSIS · CHENNAI</div>
+
         <h3>FloodWatch Chennai</h3>
+
         <p>
           A web-based flood risk analysis and awareness platform exploring
-          rainfall patterns, drainage infrastructure and location-based insights
-          for Chennai.
+          rainfall patterns, drainage infrastructure, elevation data and
+          location-based insights for Chennai.
         </p>
 
         <div class="project-tags">
-          <span>WEB DEVELOPMENT</span>
+          <span>HTML / CSS / JS</span>
+          <span>LEAFLET MAPS</span>
+          <span>CHART.JS</span>
+          <span>SUPABASE</span>
           <span>DATA VISUALISATION</span>
-          <span>LEAFLET</span>
         </div>
+
       </div>
 
-      <div class="project-arrow" aria-hidden="true">↗</div>
-    </a>
+      <div class="project-actions">
 
-    <a href="corroguard.html" class="project-card reveal">
+        <a href="floodwatch.html" class="project-link primary">
+          VIEW CASE STUDY <span>↗</span>
+        </a>
+
+        <a
+          href="https://floodwatch-chennai.vercel.app/"
+          class="project-link secondary"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          OPEN LIVE PROJECT <span>↗</span>
+        </a>
+
+      </div>
+
+    </article>
+
+    <!-- CORROGUARD -->
+
+    <article class="project-card reveal">
+
       <div class="project-number">PROJECT 02 / ENGINEERING CHEMISTRY</div>
 
-      <div>
+      <div class="project-preview">
+        <img
+          src="images/corroguard-preview.png"
+          alt="CorroGuard interactive corrosion analysis website preview"
+          loading="lazy"
+          decoding="async"
+        >
+      </div>
+
+      <div class="project-content">
+
+        <div class="project-category">ENGINEERING · MATERIAL SCIENCE</div>
+
         <h3>CorroGuard</h3>
+
         <p>
-          An interactive corrosion analysis platform featuring material
-          exploration, corrosion risk estimation and metal compatibility insights.
+          An interactive corrosion analysis platform featuring a corrosion
+          risk calculator, material exploration, metal compatibility checking
+          and educational insights into corrosion prevention.
         </p>
 
         <div class="project-tags">
-          <span>ENGINEERING</span>
-          <span>JAVASCRIPT</span>
-          <span>DATA ANALYSIS</span>
+          <span>HTML / CSS / JS</span>
+          <span>CHART.JS</span>
+          <span>ENGINEERING CHEMISTRY</span>
+          <span>MATERIAL ANALYSIS</span>
         </div>
+
       </div>
 
-      <div class="project-arrow" aria-hidden="true">↗</div>
-    </a>
+      <div class="project-actions">
+
+        <a href="corroguard.html" class="project-link primary">
+          VIEW CASE STUDY <span>↗</span>
+        </a>
+
+        <a
+          href="https://corroguard-phi.vercel.app/"
+          class="project-link secondary"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          OPEN LIVE PROJECT <span>↗</span>
+        </a>
+
+      </div>
+
+    </article>
 
   </div>
 </section>
@@ -2042,7 +2135,7 @@ footer p {
 
 <script>
 
-/* PORTFOLIO OPENING INTRO — APPROXIMATELY FOUR SECONDS */
+/* OPENING INTRO */
 
 const siteLoader = document.getElementById("siteLoader");
 
@@ -2097,7 +2190,6 @@ if (!pageHasLoaded) {
   finishIntroWhenReady();
 }
 
-/* Safety limit: the intro cannot cover the page for longer than 4.8 seconds. */
 setTimeout(hideSiteLoader, maximumIntroDuration);
 
 
@@ -2112,10 +2204,8 @@ if ("IntersectionObserver" in window) {
     entries.forEach(entry => {
 
       if (entry.isIntersecting) {
-
         entry.target.classList.add("visible");
         revealObserver.unobserve(entry.target);
-
       }
 
     });
@@ -2138,7 +2228,7 @@ if ("IntersectionObserver" in window) {
 }
 
 
-/* POLISHED MOBILE NAVIGATION */
+/* MOBILE NAVIGATION */
 
 const menuToggle = document.querySelector(".menu-toggle");
 const navLinks = document.querySelector(".nav-links");
@@ -2185,8 +2275,6 @@ if (menuToggle && navLinks) {
 
   });
 
-  /* Close after selecting a navigation link. */
-
   navLinks.querySelectorAll("a").forEach(link => {
 
     link.addEventListener("click", () => {
@@ -2194,8 +2282,6 @@ if (menuToggle && navLinks) {
     });
 
   });
-
-  /* Close when Escape is pressed. */
 
   document.addEventListener("keydown", event => {
 
@@ -2207,8 +2293,6 @@ if (menuToggle && navLinks) {
     }
 
   });
-
-  /* Close when clicking outside the navigation. */
 
   document.addEventListener("click", event => {
 
@@ -2222,8 +2306,6 @@ if (menuToggle && navLinks) {
     }
 
   });
-
-  /* Reset the mobile menu when returning to desktop width. */
 
   window.addEventListener("resize", () => {
 
