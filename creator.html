@@ -52,7 +52,11 @@ document.documentElement.classList.add("js-loading");
   --display:"Space Grotesk",sans-serif;
 }
 
-* { margin:0; padding:0; box-sizing:border-box; }
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
 
 html {
   scroll-behavior:smooth;
@@ -66,7 +70,10 @@ body {
   overflow-x:hidden;
 }
 
-a { color:inherit; text-decoration:none; }
+a {
+  color:inherit;
+  text-decoration:none;
+}
 
 button,
 a {
@@ -211,7 +218,9 @@ html.js-loading body {
   animation:loaderSpark .8s ease 1s both;
 }
 
-.loader-personal-mark span { color:var(--gold); }
+.loader-personal-mark span {
+  color:var(--gold);
+}
 
 .loader-brand {
   margin-top:27px;
@@ -224,7 +233,9 @@ html.js-loading body {
   animation:loaderTextIn .8s ease .85s forwards;
 }
 
-.loader-brand span { color:#a18bd1; }
+.loader-brand span {
+  color:#a18bd1;
+}
 
 .loader-caption {
   margin-top:8px;
@@ -280,11 +291,17 @@ html.js-loading body {
 }
 
 @keyframes loaderMarkIn {
-  to { opacity:1; transform:translateY(0) scale(1); }
+  to {
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
 }
 
 @keyframes loaderTextIn {
-  to { opacity:1; transform:translateY(0); }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
 }
 
 @keyframes loaderProgress {
@@ -296,21 +313,42 @@ html.js-loading body {
 }
 
 @keyframes loaderOrbit {
-  0% { transform:rotate(-35deg) scale(.94); opacity:0; }
+  0% {
+    transform:rotate(-35deg) scale(.94);
+    opacity:0;
+  }
   18% { opacity:1; }
   82% { opacity:1; }
-  100% { transform:rotate(325deg) scale(1.04); opacity:.72; }
+  100% {
+    transform:rotate(325deg) scale(1.04);
+    opacity:.72;
+  }
 }
 
 @keyframes loaderSpark {
-  0% { opacity:0; transform:scale(.2); }
-  45% { opacity:1; transform:scale(1.35); }
-  100% { opacity:.65; transform:scale(1); }
+  0% {
+    opacity:0;
+    transform:scale(.2);
+  }
+  45% {
+    opacity:1;
+    transform:scale(1.35);
+  }
+  100% {
+    opacity:.65;
+    transform:scale(1);
+  }
 }
 
 @keyframes loaderAmbient {
-  from { transform:scale(.94) translateY(1%); opacity:.7; }
-  to { transform:scale(1.08) translateY(-1%); opacity:1; }
+  from {
+    transform:scale(.94) translateY(1%);
+    opacity:.7;
+  }
+  to {
+    transform:scale(1.08) translateY(-1%);
+    opacity:1;
+  }
 }
 
 /* NAVIGATION */
@@ -339,8 +377,13 @@ html.js-loading body {
   transition:opacity .3s ease;
 }
 
-.brand:hover { opacity:.7; }
-.brand span { color:var(--gold); }
+.brand:hover {
+  opacity:.7;
+}
+
+.brand span {
+  color:var(--gold);
+}
 
 .nav-links {
   display:flex;
@@ -446,7 +489,9 @@ html.js-loading body {
     padding:0 7%;
   }
 
-  .menu-toggle { display:flex; }
+  .menu-toggle {
+    display:flex;
+  }
 
   .nav-links {
     position:absolute;
@@ -502,7 +547,9 @@ html.js-loading body {
   .nav-links.open a:nth-child(4) { transition-delay:.16s; }
   .nav-links.open a:nth-child(5) { transition-delay:.20s; }
 
-  .nav-links a:not(.nav-contact)::after { bottom:9px; }
+  .nav-links a:not(.nav-contact)::after {
+    bottom:9px;
+  }
 
   .nav-contact {
     display:block;
@@ -573,9 +620,17 @@ html.js-loading body {
   animation:heroTextReveal 1s cubic-bezier(.22,1,.36,1) forwards;
 }
 
-.hero-line:nth-child(1) span { animation-delay:.2s; }
-.hero-line:nth-child(2) span { animation-delay:.38s; }
-.hero-line:nth-child(3) span { animation-delay:.56s; }
+.hero-line:nth-child(1) span {
+  animation-delay:.2s;
+}
+
+.hero-line:nth-child(2) span {
+  animation-delay:.38s;
+}
+
+.hero-line:nth-child(3) span {
+  animation-delay:.56s;
+}
 
 .hero h1 em {
   font-weight:500;
@@ -583,7 +638,9 @@ html.js-loading body {
 }
 
 @keyframes heroTextReveal {
-  to { transform:translateY(0); }
+  to {
+    transform:translateY(0);
+  }
 }
 
 .hero-description {
@@ -597,7 +654,10 @@ html.js-loading body {
 }
 
 @keyframes fadeUp {
-  to { opacity:1; transform:translateY(0); }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
 }
 
 .hero-actions {
@@ -654,7 +714,9 @@ html.js-loading body {
 
 /* GENERAL SECTIONS */
 
-section { padding:120px 12%; }
+section {
+  padding:120px 12%;
+}
 
 .section-label {
   display:flex;
@@ -727,7 +789,9 @@ section { padding:120px 12%; }
   align-items:start;
 }
 
-.about .section-label { color:var(--gold); }
+.about .section-label {
+  color:var(--gold);
+}
 
 .about-copy {
   color:#aaa49a;
@@ -735,7 +799,9 @@ section { padding:120px 12%; }
   line-height:2;
 }
 
-.about-copy p + p { margin-top:20px; }
+.about-copy p + p {
+  margin-top:20px;
+}
 
 .about-highlights {
   display:grid;
@@ -768,7 +834,9 @@ section { padding:120px 12%; }
 
 /* PROJECT SHOWCASE 2.0 */
 
-.projects { background:var(--paper); }
+.projects {
+  background:var(--paper);
+}
 
 .project-grid {
   display:grid;
@@ -816,6 +884,8 @@ section { padding:120px 12%; }
   transform:scale(1.4);
 }
 
+/* PROJECT NUMBER */
+
 .project-number {
   position:relative;
   z-index:1;
@@ -849,6 +919,8 @@ section { padding:120px 12%; }
 .project-card:hover .project-preview img {
   transform:scale(1.045);
 }
+
+/* PROJECT INFORMATION */
 
 .project-content {
   position:relative;
@@ -984,8 +1056,6 @@ section { padding:120px 12%; }
   grid-template-columns:1fr 1fr;
   gap:80px;
   align-items:center;
-  position:relative;
-  z-index:1;
 }
 
 .myrlore-identity {
@@ -1008,7 +1078,10 @@ section { padding:120px 12%; }
   transition:.3s ease;
 }
 
-.myrlore-mark svg { width:43px; height:43px; }
+.myrlore-mark svg {
+  width:43px;
+  height:43px;
+}
 
 .myrlore-mark path {
   fill:none;
@@ -1031,7 +1104,9 @@ section { padding:120px 12%; }
   font-weight:600;
 }
 
-.myrlore-period { color:#A78BFA; }
+.myrlore-period {
+  color:#A78BFA;
+}
 
 .myrlore-tagline {
   display:block;
@@ -1053,7 +1128,9 @@ section { padding:120px 12%; }
   font-weight:500;
 }
 
-.myrlore-visual h3 em { color:var(--gold); }
+.myrlore-visual h3 em {
+  color:var(--gold);
+}
 
 .myrlore-visual p {
   margin-top:25px;
@@ -1080,7 +1157,9 @@ section { padding:120px 12%; }
   letter-spacing:.5px;
 }
 
-.myrlore-service span:last-child { color:var(--gold); }
+.myrlore-service span:last-child {
+  color:var(--gold);
+}
 
 /* INTERACTIVE SKILLS */
 
@@ -1133,8 +1212,13 @@ section { padding:120px 12%; }
   cursor:pointer;
 }
 
-.skill-card summary::-webkit-details-marker { display:none; }
-.skill-card summary::marker { content:""; }
+.skill-card summary::-webkit-details-marker {
+  display:none;
+}
+
+.skill-card summary::marker {
+  content:"";
+}
 
 .skill-card-top {
   display:flex;
@@ -1239,7 +1323,9 @@ section { padding:120px 12%; }
 
 /* EXPERIENCE */
 
-.experience { background:#eae6de; }
+.experience {
+  background:#eae6de;
+}
 
 .experience-list {
   margin-top:50px;
@@ -1294,7 +1380,9 @@ section { padding:120px 12%; }
   pointer-events:none;
 }
 
-.contact .section-heading { max-width:850px; }
+.contact .section-heading {
+  max-width:850px;
+}
 
 .contact p {
   max-width:520px;
@@ -1334,7 +1422,9 @@ section { padding:120px 12%; }
   transition:transform .3s ease;
 }
 
-.contact-link:hover span { transform:translate(4px,-4px); }
+.contact-link:hover span {
+  transform:translate(4px,-4px);
+}
 
 .contact-email {
   color:#c8b18a;
@@ -1382,18 +1472,32 @@ footer p {
 }
 
 .footer-email:hover,
-.back-top:hover { color:var(--gold); }
+.back-top:hover {
+  color:var(--gold);
+}
 
 /* RESPONSIVE */
 
 @media (max-width:900px) {
-  .navbar { padding:0 6%; }
-  .nav-links { gap:15px; }
+  .navbar {
+    padding:0 6%;
+  }
 
-  .nav-links a:not(.nav-contact) { font-size:11px; }
+  .nav-links {
+    gap:15px;
+  }
 
-  section { padding:90px 8%; }
-  .hero { padding:90px 8%; }
+  .nav-links a:not(.nav-contact) {
+    font-size:11px;
+  }
+
+  section {
+    padding:90px 8%;
+  }
+
+  .hero {
+    padding:90px 8%;
+  }
 
   .about-grid,
   .myrlore-grid {
@@ -1401,10 +1505,22 @@ footer p {
     gap:45px;
   }
 
-  .project-grid { gap:18px; }
-  .project-card { padding:14px; }
-  .project-content { padding:21px 4px 8px; }
-  .project-actions { padding-left:4px; padding-right:4px; }
+  .project-grid {
+    gap:18px;
+  }
+
+  .project-card {
+    padding:14px;
+  }
+
+  .project-content {
+    padding:21px 4px 8px;
+  }
+
+  .project-actions {
+    padding-left:4px;
+    padding-right:4px;
+  }
 }
 
 @media (max-width:700px) {
@@ -1418,26 +1534,39 @@ footer p {
     letter-spacing:-2px;
   }
 
-  .hero-description { font-size:14px; }
-  .hero-actions { flex-wrap:wrap; }
+  .hero-description {
+    font-size:14px;
+  }
+
+  .hero-actions {
+    flex-wrap:wrap;
+  }
 
   .hero-index {
     right:7%;
     bottom:25px;
   }
 
-  section { padding:85px 7%; }
+  section {
+    padding:85px 7%;
+  }
 
   .project-grid,
   .skills-grid {
     grid-template-columns:1fr;
   }
 
-  .project-card { padding:16px; }
+  .project-card {
+    padding:16px;
+  }
 
-  .project-content { padding:23px 5px 8px; }
+  .project-content {
+    padding:23px 5px 8px;
+  }
 
-  .project-card h3 { font-size:34px; }
+  .project-card h3 {
+    font-size:34px;
+  }
 
   .project-actions {
     padding-top:22px;
@@ -1457,7 +1586,9 @@ footer p {
     gap:12px;
   }
 
-  .contact { padding:95px 7%; }
+  .contact {
+    padding:95px 7%;
+  }
 
   footer {
     flex-wrap:wrap;
@@ -1492,23 +1623,34 @@ footer p {
   }
 
   .button-primary,
-  .button-secondary { width:100%; }
+  .button-secondary {
+    width:100%;
+  }
 
-  .skill-card h3 { font-size:23px; }
-  .brand { font-size:20px; }
+  .skill-card h3 {
+    font-size:23px;
+  }
+
+  .brand {
+    font-size:20px;
+  }
 
   .project-actions {
     flex-direction:column;
     align-items:stretch;
   }
 
-  .project-link { width:100%; }
+  .project-link {
+    width:100%;
+  }
 }
 
 /* REDUCED MOTION */
 
 @media (prefers-reduced-motion:reduce) {
-  html { scroll-behavior:auto; }
+  html {
+    scroll-behavior:auto;
+  }
 
   *,*::before,*::after {
     animation-duration:.01ms !important;
@@ -1532,7 +1674,9 @@ footer p {
     transform:none !important;
   }
 
-  .site-loader { transition:none; }
+  .site-loader {
+    transition:none;
+  }
 }
 </style>
 </head>
@@ -1544,6 +1688,7 @@ footer p {
 <!-- OPENING INTRO -->
 
 <div class="site-loader" id="siteLoader" role="status" aria-live="polite" aria-label="Loading portfolio">
+
   <div class="loader-content">
 
     <div class="loader-personal-mark" aria-hidden="true">
@@ -1570,12 +1715,16 @@ footer p {
   </div>
 
   <div class="loader-corner">PORTFOLIO — 2026</div>
+
 </div>
 
 <!-- NAVIGATION -->
 
 <nav class="navbar" aria-label="Main navigation">
-  <a href="#" class="brand" aria-label="Jagdeep KK. — Home">Jagdeep KK<span>.</span></a>
+
+  <a href="#" class="brand" aria-label="Jagdeep KK. — Home">
+    Jagdeep KK<span>.</span>
+  </a>
 
   <div class="nav-links" id="navLinks">
     <a href="#about">About</a>
@@ -1596,6 +1745,7 @@ footer p {
     <span></span>
     <span></span>
   </button>
+
 </nav>
 
 <main id="main-content" tabindex="-1">
@@ -1603,7 +1753,10 @@ footer p {
 <!-- HERO -->
 
 <header class="hero">
-  <div class="eyebrow">INDEPENDENT CREATOR · DIGITAL BUILDER</div>
+
+  <div class="eyebrow">
+    INDEPENDENT CREATOR · DIGITAL BUILDER
+  </div>
 
   <h1>
     <span class="hero-line"><span>Building</span></span>
@@ -1617,27 +1770,42 @@ footer p {
   </p>
 
   <div class="hero-actions">
-    <a href="#work" class="button-primary">EXPLORE MY WORK <span>↗</span></a>
-    <a href="#about" class="button-secondary">DISCOVER MORE</a>
+    <a href="#work" class="button-primary">
+      EXPLORE MY WORK <span>↗</span>
+    </a>
+
+    <a href="#about" class="button-secondary">
+      DISCOVER MORE
+    </a>
   </div>
 
-  <div class="hero-index">01 — PORTFOLIO / 2026</div>
+  <div class="hero-index">
+    01 — PORTFOLIO / 2026
+  </div>
+
 </header>
 
 <!-- ABOUT -->
 
 <section class="about" id="about">
-  <div class="section-label reveal">01 — About</div>
+
+  <div class="section-label reveal">
+    01 — About
+  </div>
 
   <div class="about-grid">
+
     <div class="reveal">
+
       <h2 class="section-heading">
         Curious by nature.<br>
         <em>Driven by creation.</em>
       </h2>
+
     </div>
 
     <div class="about-copy reveal">
+
       <p>
         I'm Jagdeep KK., an independent creator interested in technology,
         digital experiences and building things that make an impact.
@@ -1655,6 +1823,7 @@ footer p {
       </p>
 
       <div class="about-highlights">
+
         <div class="highlight">
           <strong>100K+</strong>
           <span>Discord members across communities</span>
@@ -1664,15 +1833,22 @@ footer p {
           <strong>01</strong>
           <span>Creative venture in development</span>
         </div>
+
       </div>
+
     </div>
+
   </div>
+
 </section>
 
 <!-- PROJECT SHOWCASE 2.0 -->
 
 <section class="projects" id="work">
-  <div class="section-label reveal">02 — Selected work</div>
+
+  <div class="section-label reveal">
+    02 — Selected work
+  </div>
 
   <h2 class="section-heading reveal">
     Ideas brought<br>
@@ -1681,88 +1857,88 @@ footer p {
 
   <div class="project-grid">
 
-    <!-- FLOODWATCH -->
+    <!-- PROJECT 01: FLOODWATCH CHENNAI -->
 
     <article class="project-card reveal">
 
-      <div class="project-number">PROJECT 01 / WEB PLATFORM</div>
+      <div class="project-number">
+        PROJECT 01 / WEB PLATFORM
+      </div>
 
       <div class="project-preview">
-        <!-- FLOODWATCH CHENNAI -->
-
-<article class="project-card reveal">
-
-  <div class="project-number">PROJECT 01 / WEB PLATFORM</div>
-
-  <div class="project-preview">
-    <img
-      src="./images/floodzone.png"
-      alt="FloodWatch Chennai website preview showing its flood monitoring and analysis interface"
-      loading="lazy"
-      decoding="async"
-    >
-  </div>
-
-  <div class="project-content">
-
-    <div class="project-category">FLOOD ANALYSIS · CHENNAI</div>
-
-    <h3>FloodWatch Chennai</h3>
-
-    <p>
-      A web-based flood risk analysis and awareness platform exploring
-      rainfall patterns, drainage infrastructure, elevation data and
-      location-based insights for Chennai.
-    </p>
-
-    <div class="project-tags">
-      <span>HTML / CSS / JS</span>
-      <span>LEAFLET MAPS</span>
-      <span>CHART.JS</span>
-      <span>SUPABASE</span>
-      <span>DATA VISUALISATION</span>
-    </div>
-
-  </div>
-
-  <div class="project-actions">
-
-    <a href="floodwatch.html" class="project-link primary">
-      VIEW CASE STUDY <span>↗</span>
-    </a>
-
-    <a
-      href="https://floodwatch-chennai.vercel.app/"
-      class="project-link secondary"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      OPEN LIVE PROJECT <span>↗</span>
-    </a>
-
-  </div>
-
-</article>
-
-
-<!-- CORROGUARD -->
-
-<article class="project-card reveal">
-
-  <div class="project-number">PROJECT 02 / ENGINEERING CHEMISTRY</div>
-
-  <div class="project-preview">
-    <img
-      src="./images/corroguard.png"
-      alt="CorroGuard interactive corrosion analysis website preview"
-      loading="lazy"
-      decoding="async"
-    >
-  </div>
+        <img
+          src="./images/floodzone.png"
+          alt="FloodWatch Chennai website preview showing its flood monitoring and analysis interface"
+          loading="lazy"
+          decoding="async"
+        >
+      </div>
 
       <div class="project-content">
 
-        <div class="project-category">ENGINEERING · MATERIAL SCIENCE</div>
+        <div class="project-category">
+          FLOOD ANALYSIS · CHENNAI
+        </div>
+
+        <h3>FloodWatch Chennai</h3>
+
+        <p>
+          A web-based flood risk analysis and awareness platform exploring
+          rainfall patterns, drainage infrastructure, elevation data and
+          location-based insights for Chennai.
+        </p>
+
+        <div class="project-tags">
+          <span>HTML / CSS / JS</span>
+          <span>LEAFLET MAPS</span>
+          <span>CHART.JS</span>
+          <span>SUPABASE</span>
+          <span>DATA VISUALISATION</span>
+        </div>
+
+      </div>
+
+      <div class="project-actions">
+
+        <a href="floodwatch.html" class="project-link primary">
+          VIEW CASE STUDY <span>↗</span>
+        </a>
+
+        <a
+          href="https://floodwatch-chennai.vercel.app/"
+          class="project-link secondary"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          OPEN LIVE PROJECT <span>↗</span>
+        </a>
+
+      </div>
+
+    </article>
+
+    <!-- PROJECT 02: CORROGUARD -->
+
+    <article class="project-card reveal">
+
+      <div class="project-number">
+        PROJECT 02 / ENGINEERING CHEMISTRY
+      </div>
+
+      <div class="project-preview">
+        <img
+          src="./images/corroguard.png"
+          alt="CorroGuard interactive corrosion analysis website preview"
+          loading="lazy"
+          decoding="async"
+        >
+      </div>
+
+      <div class="project-content">
+
+        <div class="project-category">
+          ENGINEERING · MATERIAL SCIENCE
+        </div>
 
         <h3>CorroGuard</h3>
 
@@ -1801,29 +1977,37 @@ footer p {
     </article>
 
   </div>
+
 </section>
 
 <!-- MYRLORE -->
 
 <section class="myrlore" id="myrlore">
-  <div class="section-label reveal">03 — What's next</div>
+
+  <div class="section-label reveal">
+    03 — What's next
+  </div>
 
   <div class="myrlore-grid">
 
     <div class="reveal">
 
       <div class="myrlore-identity">
+
         <div class="myrlore-mark" aria-label="Myrlore logo">
+
           <svg viewBox="0 0 60 60" fill="none" aria-hidden="true">
             <path d="M9 47V13L30 35L51 13V47" />
             <path class="logo-accent" d="M19 47V27L30 39L41 27V47" />
           </svg>
+
         </div>
 
         <div>
           <h3>MYRLORE<span class="myrlore-period">.</span></h3>
           <span class="myrlore-tagline">CREATIVE TECHNOLOGY STUDIO</span>
         </div>
+
       </div>
 
       <h2 class="section-heading">
@@ -1840,7 +2024,10 @@ footer p {
     </div>
 
     <div class="myrlore-visual reveal">
-      <h3>Where creativity meets <em>technology.</em></h3>
+
+      <h3>
+        Where creativity meets <em>technology.</em>
+      </h3>
 
       <p>
         The vision is to combine thoughtful design with emerging technology
@@ -1848,6 +2035,7 @@ footer p {
       </p>
 
       <div class="myrlore-services">
+
         <div class="myrlore-service">
           <span>Website Development</span>
           <span>↗</span>
@@ -1862,17 +2050,22 @@ footer p {
           <span>Digital Branding</span>
           <span>↗</span>
         </div>
+
       </div>
+
     </div>
 
   </div>
+
 </section>
 
 <!-- INTERACTIVE SKILLS -->
 
 <section class="skills" id="skills">
 
-  <div class="section-label reveal">04 — Skills & capabilities</div>
+  <div class="section-label reveal">
+    04 — Skills & capabilities
+  </div>
 
   <h2 class="section-heading reveal">
     What I bring<br>
@@ -1888,11 +2081,13 @@ footer p {
   <div class="skills-grid">
 
     <details class="skill-card reveal">
+
       <summary>
         <div class="skill-card-top">
           <span class="skill-number">01 / DIGITAL</span>
           <h3>Web Development</h3>
         </div>
+
         <span class="skill-icon" aria-hidden="true">↗</span>
       </summary>
 
@@ -1902,6 +2097,7 @@ footer p {
 
       <div class="skill-details">
         <div class="skill-details-inner">
+
           <p class="skill-description">
             Working with front-end technologies to create website interfaces,
             interactive features and practical web-based projects.
@@ -1913,16 +2109,20 @@ footer p {
             <span>JavaScript</span>
             <span>Responsive Design</span>
           </div>
+
         </div>
       </div>
+
     </details>
 
     <details class="skill-card reveal">
+
       <summary>
         <div class="skill-card-top">
           <span class="skill-number">02 / CREATIVE</span>
           <h3>Creative Technology</h3>
         </div>
+
         <span class="skill-icon" aria-hidden="true">↗</span>
       </summary>
 
@@ -1932,6 +2132,7 @@ footer p {
 
       <div class="skill-details">
         <div class="skill-details-inner">
+
           <p class="skill-description">
             Exploring how emerging technology and thoughtful visual design
             can work together to shape distinctive digital experiences
@@ -1943,16 +2144,20 @@ footer p {
             <span>UI CONCEPTS</span>
             <span>DIGITAL EXPERIENCES</span>
           </div>
+
         </div>
       </div>
+
     </details>
 
     <details class="skill-card reveal">
+
       <summary>
         <div class="skill-card-top">
           <span class="skill-number">03 / COMMUNITY</span>
           <h3>Community Management</h3>
         </div>
+
         <span class="skill-icon" aria-hidden="true">↗</span>
       </summary>
 
@@ -1962,6 +2167,7 @@ footer p {
 
       <div class="skill-details">
         <div class="skill-details-inner">
+
           <p class="skill-description">
             Experience across Discord communities, including moderation,
             team coordination and supporting online community operations.
@@ -1973,16 +2179,20 @@ footer p {
             <span>TEAM COORDINATION</span>
             <span>COMMUNITY OPERATIONS</span>
           </div>
+
         </div>
       </div>
+
     </details>
 
     <details class="skill-card reveal">
+
       <summary>
         <div class="skill-card-top">
           <span class="skill-number">04 / GAME ECOSYSTEM</span>
           <h3>Roblox Development</h3>
         </div>
+
         <span class="skill-icon" aria-hidden="true">↗</span>
       </summary>
 
@@ -1992,6 +2202,7 @@ footer p {
 
       <div class="skill-details">
         <div class="skill-details-inner">
+
           <p class="skill-description">
             Exploring the Roblox game development ecosystem through
             collaborative projects, digital experiences and community involvement.
@@ -2002,16 +2213,20 @@ footer p {
             <span>GAME EXPERIENCES</span>
             <span>COLLABORATION</span>
           </div>
+
         </div>
       </div>
+
     </details>
 
     <details class="skill-card reveal">
+
       <summary>
         <div class="skill-card-top">
           <span class="skill-number">05 / PLATFORMS</span>
           <h3>Tools & Platforms</h3>
         </div>
+
         <span class="skill-icon" aria-hidden="true">↗</span>
       </summary>
 
@@ -2021,6 +2236,7 @@ footer p {
 
       <div class="skill-details">
         <div class="skill-details-inner">
+
           <p class="skill-description">
             Working with development and deployment platforms to manage
             source code, publish websites and support project functionality.
@@ -2031,8 +2247,10 @@ footer p {
             <span>VERCEL</span>
             <span>SUPABASE</span>
           </div>
+
         </div>
       </div>
+
     </details>
 
   </div>
@@ -2047,7 +2265,10 @@ footer p {
 <!-- EXPERIENCE -->
 
 <section class="experience" id="experience">
-  <div class="section-label reveal">05 — Experience</div>
+
+  <div class="section-label reveal">
+    05 — Experience
+  </div>
 
   <h2 class="section-heading reveal">
     Learning through<br>
@@ -2057,48 +2278,71 @@ footer p {
   <div class="experience-list">
 
     <div class="experience-item reveal">
-      <div class="experience-date">COMMUNITY MANAGEMENT</div>
+
+      <div class="experience-date">
+        COMMUNITY MANAGEMENT
+      </div>
+
       <div>
         <h3>Discord Communities</h3>
+
         <p>
           Experience supporting and managing online communities, coordinating
           moderation teams and contributing to communities with a combined
           reach of more than 100,000 members.
         </p>
       </div>
+
     </div>
 
     <div class="experience-item reveal">
-      <div class="experience-date">GAME DEVELOPMENT</div>
+
+      <div class="experience-date">
+        GAME DEVELOPMENT
+      </div>
+
       <div>
         <h3>Roblox Ecosystem</h3>
+
         <p>
           Involved in the Roblox game development ecosystem, exploring
           collaborative projects, digital experiences and online communities.
         </p>
       </div>
+
     </div>
 
     <div class="experience-item reveal">
-      <div class="experience-date">INDEPENDENT PROJECTS</div>
+
+      <div class="experience-date">
+        INDEPENDENT PROJECTS
+      </div>
+
       <div>
         <h3>Web Development</h3>
+
         <p>
           Building independent web projects focused on interactive interfaces,
           data visualisation, user experience and practical applications.
         </p>
       </div>
+
     </div>
 
   </div>
+
 </section>
 
 <!-- CONTACT -->
 
 <section class="contact" id="contact">
-  <div class="section-label reveal">06 — Get in touch</div>
+
+  <div class="section-label reveal">
+    06 — Get in touch
+  </div>
 
   <div class="reveal">
+
     <h2 class="section-heading">
       Have an idea?<br>
       <em>Let's make it happen.</em>
@@ -2110,6 +2354,7 @@ footer p {
     </p>
 
     <div class="contact-action">
+
       <a href="mailto:kk.jagdeep@gmail.com?subject=Let's%20Connect" class="contact-link">
         SEND AN EMAIL <span>↗</span>
       </a>
@@ -2117,12 +2362,15 @@ footer p {
       <a href="mailto:kk.jagdeep@gmail.com" class="contact-email">
         kk.jagdeep@gmail.com
       </a>
+
     </div>
+
   </div>
 
   <div class="contact-note reveal">
     OPEN TO IDEAS · CREATIVE PROJECTS · COLLABORATION
   </div>
+
 </section>
 
 </main>
@@ -2130,15 +2378,23 @@ footer p {
 <!-- FOOTER -->
 
 <footer>
-  <a href="#" class="brand" aria-label="Jagdeep KK. — Home">Jagdeep KK<span>.</span></a>
 
-  <p>© 2026 Jagdeep KK. — Building beyond the ordinary.</p>
+  <a href="#" class="brand" aria-label="Jagdeep KK. — Home">
+    Jagdeep KK<span>.</span>
+  </a>
+
+  <p>
+    © 2026 Jagdeep KK. — Building beyond the ordinary.
+  </p>
 
   <a href="mailto:kk.jagdeep@gmail.com" class="footer-email">
     CONTACT ↗
   </a>
 
-  <a href="#" class="back-top">BACK TO TOP ↑</a>
+  <a href="#" class="back-top">
+    BACK TO TOP ↑
+  </a>
+
 </footer>
 
 <script>
@@ -2160,23 +2416,28 @@ const minimumIntroDuration = reduceMotion ? 250 : 3800;
 const maximumIntroDuration = reduceMotion ? 900 : 4800;
 
 function hideSiteLoader() {
+
   if (loaderHidden || !siteLoader) return;
 
   loaderHidden = true;
 
   siteLoader.classList.add("is-hidden");
+
   document.documentElement.classList.remove("js-loading");
   document.body.style.overflow = "";
 
   setTimeout(() => {
     siteLoader.remove();
   }, 750);
+
 }
 
 function finishIntroWhenReady() {
+
   if (minimumIntroFinished && pageHasLoaded) {
     hideSiteLoader();
   }
+
 }
 
 const timeUntilMinimum = Math.max(
@@ -2185,17 +2446,25 @@ const timeUntilMinimum = Math.max(
 );
 
 setTimeout(() => {
+
   minimumIntroFinished = true;
   finishIntroWhenReady();
+
 }, timeUntilMinimum);
 
 if (!pageHasLoaded) {
+
   window.addEventListener("load", () => {
+
     pageHasLoaded = true;
     finishIntroWhenReady();
+
   }, { once:true });
+
 } else {
+
   finishIntroWhenReady();
+
 }
 
 setTimeout(hideSiteLoader, maximumIntroDuration);
@@ -2212,15 +2481,19 @@ if ("IntersectionObserver" in window) {
     entries.forEach(entry => {
 
       if (entry.isIntersecting) {
+
         entry.target.classList.add("visible");
         revealObserver.unobserve(entry.target);
+
       }
 
     });
 
   }, {
+
     threshold:0.12,
     rootMargin:"0px 0px -35px 0px"
+
   });
 
   revealElements.forEach(element => {
@@ -2273,7 +2546,8 @@ if (menuToggle && navLinks) {
 
   menuToggle.addEventListener("click", () => {
 
-    const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+    const isOpen =
+      menuToggle.getAttribute("aria-expanded") === "true";
 
     if (isOpen) {
       closeMobileMenu();
@@ -2297,7 +2571,9 @@ if (menuToggle && navLinks) {
       event.key === "Escape" &&
       menuToggle.getAttribute("aria-expanded") === "true"
     ) {
+
       closeMobileMenu(true);
+
     }
 
   });
@@ -2310,7 +2586,9 @@ if (menuToggle && navLinks) {
       !clickedInsideNavbar &&
       menuToggle.getAttribute("aria-expanded") === "true"
     ) {
+
       closeMobileMenu();
+
     }
 
   });
@@ -2336,7 +2614,10 @@ const trackedLinks = document.querySelectorAll(
   ".nav-links a[href^='#']"
 );
 
-if ("IntersectionObserver" in window && trackedSections.length) {
+if (
+  "IntersectionObserver" in window &&
+  trackedSections.length
+) {
 
   const navObserver = new IntersectionObserver((entries) => {
 
@@ -2349,11 +2630,15 @@ if ("IntersectionObserver" in window && trackedSections.length) {
         trackedLinks.forEach(link => {
 
           if (link.getAttribute("href") === "#" + activeId) {
+
             link.classList.add("active");
             link.setAttribute("aria-current", "location");
+
           } else {
+
             link.classList.remove("active");
             link.removeAttribute("aria-current");
+
           }
 
         });
@@ -2363,7 +2648,9 @@ if ("IntersectionObserver" in window && trackedSections.length) {
     });
 
   }, {
+
     rootMargin:"-25% 0px -60% 0px"
+
   });
 
   trackedSections.forEach(section => {
