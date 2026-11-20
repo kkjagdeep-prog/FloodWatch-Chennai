@@ -51,7 +51,7 @@ a { color:inherit; text-decoration:none; }
   color:white;
 }
 
-/* PREMIUM PORTFOLIO OPENING INTRO */
+/* PORTFOLIO OPENING INTRO */
 
 html.js-loading,
 html.js-loading body {
@@ -292,7 +292,7 @@ html.js-loading body {
 .nav-links {
   display:flex;
   align-items:center;
-  gap:32px;
+  gap:25px;
 }
 
 .nav-links a:not(.nav-contact) {
@@ -854,6 +854,170 @@ section {
   color:var(--gold);
 }
 
+/* INTERACTIVE SKILLS */
+
+.skills {
+  background:var(--paper);
+  position:relative;
+  overflow:hidden;
+}
+
+.skills-intro {
+  max-width:570px;
+  margin-top:22px;
+  color:#777168;
+  font-size:14px;
+  line-height:1.9;
+}
+
+.skills-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:16px;
+  margin-top:55px;
+}
+
+.skill-card {
+  position:relative;
+  min-height:190px;
+  padding:28px;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.18);
+  overflow:hidden;
+  transition:
+    transform .4s cubic-bezier(.22,1,.36,1),
+    border-color .3s ease,
+    background .3s ease,
+    box-shadow .3s ease;
+}
+
+.skill-card:hover,
+.skill-card[open] {
+  transform:translateY(-5px);
+  border-color:rgba(182,154,107,.65);
+  background:rgba(255,255,255,.55);
+  box-shadow:0 18px 45px rgba(17,17,17,.055);
+}
+
+.skill-card summary {
+  position:relative;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:15px;
+  list-style:none;
+  cursor:pointer;
+}
+
+.skill-card summary::-webkit-details-marker {
+  display:none;
+}
+
+.skill-card summary::marker {
+  content:"";
+}
+
+.skill-card-top {
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+.skill-number {
+  color:var(--gold);
+  font-family:var(--display);
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+.skill-card h3 {
+  font-family:var(--serif);
+  font-size:26px;
+  font-weight:500;
+}
+
+.skill-icon {
+  width:42px;
+  height:42px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  border:1px solid var(--line);
+  border-radius:50%;
+  color:var(--gold);
+  font-family:var(--display);
+  font-size:16px;
+  transition:transform .4s ease,background .3s ease,color .3s ease;
+}
+
+.skill-card:hover .skill-icon,
+.skill-card[open] .skill-icon {
+  transform:rotate(45deg);
+  background:var(--ink);
+  color:var(--paper);
+}
+
+.skill-card summary:focus-visible {
+  outline:2px solid var(--gold);
+  outline-offset:6px;
+}
+
+.skill-short {
+  margin-top:18px;
+  color:#777168;
+  font-size:12px;
+  line-height:1.8;
+}
+
+.skill-details {
+  display:grid;
+  grid-template-rows:0fr;
+  opacity:0;
+  transition:grid-template-rows .4s ease,opacity .3s ease;
+}
+
+.skill-card[open] .skill-details {
+  grid-template-rows:1fr;
+  opacity:1;
+}
+
+.skill-details-inner {
+  min-height:0;
+  overflow:hidden;
+}
+
+.skill-description {
+  margin-top:20px;
+  padding-top:18px;
+  border-top:1px solid var(--line);
+  color:#716d66;
+  font-size:12px;
+  line-height:1.9;
+}
+
+.skill-tags {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-top:15px;
+}
+
+.skill-tags span {
+  padding:7px 10px;
+  border:1px solid var(--line);
+  color:#777168;
+  font-size:9px;
+  letter-spacing:.6px;
+}
+
+.skills-footnote {
+  margin-top:25px;
+  color:#99938a;
+  font-size:10px;
+  letter-spacing:.5px;
+  line-height:1.8;
+}
+
 /* EXPERIENCE */
 
 .experience {
@@ -1014,7 +1178,11 @@ footer p {
 @media (max-width:900px) {
   .navbar { padding:0 6%; }
 
-  .nav-links { gap:18px; }
+  .nav-links { gap:15px; }
+
+  .nav-links a:not(.nav-contact) {
+    font-size:11px;
+  }
 
   section { padding:90px 8%; }
 
@@ -1061,6 +1229,7 @@ footer p {
   .nav-links a:not(.nav-contact) {
     padding:15px 0;
     border-bottom:1px solid var(--line);
+    font-size:12px;
   }
 
   .nav-contact {
@@ -1091,11 +1260,19 @@ footer p {
 
   section { padding:85px 7%; }
 
-  .project-grid { grid-template-columns:1fr; }
+  .project-grid,
+  .skills-grid {
+    grid-template-columns:1fr;
+  }
 
   .project-card {
     min-height:350px;
     padding:28px;
+  }
+
+  .skill-card {
+    min-height:160px;
+    padding:25px;
   }
 
   .experience-item {
@@ -1117,7 +1294,6 @@ footer p {
 }
 
 @media (max-width:420px) {
-  .intro-brand { font-size:20px; }
   .loader-brand {
     font-size:20px;
     letter-spacing:3px;
@@ -1141,6 +1317,10 @@ footer p {
   .button-primary,
   .button-secondary {
     width:100%;
+  }
+
+  .skill-card h3 {
+    font-size:23px;
   }
 }
 
@@ -1218,6 +1398,7 @@ footer p {
     <a href="#about">About</a>
     <a href="#work">Projects</a>
     <a href="#myrlore">Myrlore</a>
+    <a href="#skills">Skills</a>
     <a href="#experience">Experience</a>
     <a href="#contact" class="nav-contact">Contact ↗</a>
   </div>
@@ -1418,10 +1599,196 @@ footer p {
   </div>
 </section>
 
+<!-- INTERACTIVE SKILLS -->
+
+<section class="skills" id="skills">
+
+  <div class="section-label reveal">04 — Skills & capabilities</div>
+
+  <h2 class="section-heading reveal">
+    What I bring<br>
+    <em>to the table.</em>
+  </h2>
+
+  <p class="skills-intro reveal">
+    A collection of the areas I explore, work with and continue to develop
+    through independent projects and practical experience.
+    Select a category to discover more.
+  </p>
+
+  <div class="skills-grid">
+
+    <!-- SKILL 01 -->
+
+    <details class="skill-card reveal">
+      <summary>
+        <div class="skill-card-top">
+          <span class="skill-number">01 / DIGITAL</span>
+          <h3>Web Development</h3>
+        </div>
+        <span class="skill-icon">↗</span>
+      </summary>
+
+      <p class="skill-short">
+        Building responsive websites and interactive digital experiences.
+      </p>
+
+      <div class="skill-details">
+        <div class="skill-details-inner">
+          <p class="skill-description">
+            Working with front-end technologies to create website interfaces,
+            interactive features and practical web-based projects.
+          </p>
+
+          <div class="skill-tags">
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+            <span>Responsive Design</span>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- SKILL 02 -->
+
+    <details class="skill-card reveal">
+      <summary>
+        <div class="skill-card-top">
+          <span class="skill-number">02 / CREATIVE</span>
+          <h3>Creative Technology</h3>
+        </div>
+        <span class="skill-icon">↗</span>
+      </summary>
+
+      <p class="skill-short">
+        Exploring AI-assisted design and modern digital experiences.
+      </p>
+
+      <div class="skill-details">
+        <div class="skill-details-inner">
+          <p class="skill-description">
+            Exploring how emerging technology and thoughtful visual design
+            can work together to shape distinctive digital experiences
+            and creative concepts.
+          </p>
+
+          <div class="skill-tags">
+            <span>AI-ASSISTED DESIGN</span>
+            <span>UI CONCEPTS</span>
+            <span>DIGITAL EXPERIENCES</span>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- SKILL 03 -->
+
+    <details class="skill-card reveal">
+      <summary>
+        <div class="skill-card-top">
+          <span class="skill-number">03 / COMMUNITY</span>
+          <h3>Community Management</h3>
+        </div>
+        <span class="skill-icon">↗</span>
+      </summary>
+
+      <p class="skill-short">
+        Supporting online communities and coordinating moderation teams.
+      </p>
+
+      <div class="skill-details">
+        <div class="skill-details-inner">
+          <p class="skill-description">
+            Experience across Discord communities, including moderation,
+            team coordination and supporting online community operations.
+          </p>
+
+          <div class="skill-tags">
+            <span>DISCORD</span>
+            <span>MODERATION</span>
+            <span>TEAM COORDINATION</span>
+            <span>COMMUNITY OPERATIONS</span>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- SKILL 04 -->
+
+    <details class="skill-card reveal">
+      <summary>
+        <div class="skill-card-top">
+          <span class="skill-number">04 / GAME ECOSYSTEM</span>
+          <h3>Roblox Development</h3>
+        </div>
+        <span class="skill-icon">↗</span>
+      </summary>
+
+      <p class="skill-short">
+        Involvement in collaborative projects within the Roblox ecosystem.
+      </p>
+
+      <div class="skill-details">
+        <div class="skill-details-inner">
+          <p class="skill-description">
+            Exploring the Roblox game development ecosystem through
+            collaborative projects, digital experiences and community involvement.
+          </p>
+
+          <div class="skill-tags">
+            <span>ROBLOX ECOSYSTEM</span>
+            <span>GAME EXPERIENCES</span>
+            <span>COLLABORATION</span>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- SKILL 05 -->
+
+    <details class="skill-card reveal">
+      <summary>
+        <div class="skill-card-top">
+          <span class="skill-number">05 / PLATFORMS</span>
+          <h3>Tools & Platforms</h3>
+        </div>
+        <span class="skill-icon">↗</span>
+      </summary>
+
+      <p class="skill-short">
+        Using modern platforms to build, deploy and manage web projects.
+      </p>
+
+      <div class="skill-details">
+        <div class="skill-details-inner">
+          <p class="skill-description">
+            Working with development and deployment platforms to manage
+            source code, publish websites and support project functionality.
+          </p>
+
+          <div class="skill-tags">
+            <span>GITHUB</span>
+            <span>VERCEL</span>
+            <span>SUPABASE</span>
+          </div>
+        </div>
+      </div>
+    </details>
+
+  </div>
+
+  <p class="skills-footnote reveal">
+    These categories reflect areas of experience and ongoing learning,
+    not formal certifications or proficiency ratings.
+  </p>
+
+</section>
+
 <!-- EXPERIENCE -->
 
 <section class="experience" id="experience">
-  <div class="section-label reveal">04 — Experience</div>
+  <div class="section-label reveal">05 — Experience</div>
 
   <h2 class="section-heading reveal">
     Learning through<br>
@@ -1470,7 +1837,7 @@ footer p {
 <!-- CONTACT -->
 
 <section class="contact" id="contact">
-  <div class="section-label reveal">05 — Get in touch</div>
+  <div class="section-label reveal">06 — Get in touch</div>
 
   <div class="reveal">
     <h2 class="section-heading">
@@ -1645,7 +2012,7 @@ if (menuToggle && navLinks) {
 /* ACTIVE NAVIGATION */
 
 const trackedSections = document.querySelectorAll(
-  "#about, #work, #myrlore, #experience, #contact"
+  "#about, #work, #myrlore, #skills, #experience, #contact"
 );
 
 const trackedLinks = document.querySelectorAll(
