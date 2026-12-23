@@ -1,31 +1,42 @@
 # FloodWatch Chennai
 
-**Urban water intelligence and flood-awareness project focused on Chennai, India.**
+**An educational web project for exploring Chennai rainfall records and mapped drainage infrastructure.**
 
-FloodWatch Chennai brings together historical rainfall information, mapped drainage records and educational flood-awareness resources in a single web interface. The project is intended to help users explore available information about urban water infrastructure and rainfall patterns.
+FloodWatch Chennai brings historical rainfall charts, drainage-network records and basic location indicators into one browser-based interface. It is a learning and exploration tool—not an operational flood-monitoring system.
 
-## What it includes
+## What the project currently does
 
-- **Rainfall dashboard** — monthly rainfall charts, annual comparisons and summary statistics for the bundled 2017–2021 reference dataset.
-- **Interactive drainage map** — Leaflet map with searchable drainage records, map popups and condition-based styling.
-- **Location context** — Chennai locality markers and map layers for exploring the supplied geographic data.
-- **Flood-awareness content** — educational information about rainfall-related risks and preparedness.
-- **Public reporting workflow** — optional Supabase integration for submitting flood observations for administrator review.
-- **Admin portal** — optional single-admin tools for managing published rainfall records, reviewing reports and maintaining inspection records.
-- **Responsive interface** — light/dark theme support and mobile-friendly layouts.
+- **Rainfall dashboard:** displays monthly and annual rainfall summaries from the bundled reference values (2017–2021).
+- **Drainage map:** renders the bundled GeoJSON network with Leaflet, searchable by zone or ward where those attributes exist.
+- **Map inspection:** opens a popup with the available attributes for an individual drainage feature.
+- **Location indicators:** compares selected localities using rainfall, elevation and nearby drainage-record attributes.
+- **Public reports:** can submit observations for administrator review when the optional Supabase project is configured.
+- **Admin pages:** provide a browser interface for configured administrative workflows.
+
+Some interface sections are educational placeholders. For example, the dashboard does not provide a live flood map or official flood alerts.
+
+## How the main page works
+
+1. `index.html` loads Leaflet, Chart.js and the project scripts.
+2. `script.js` manages the rainfall charts, historical lookup and location-comparison interactions.
+3. `drainage-map.js` loads `data/chennai_drains_complete.geojson`, keeps line geometries, and displays the records on a Leaflet map.
+4. `public-data.js` connects to Supabase when the browser configuration is present. It loads published rainfall records and handles public report submissions.
+5. `supabase-config.js` contains the browser-side Supabase configuration hook.
+
+The project is built with plain HTML, CSS and JavaScript rather than a frontend framework.
 
 ## Technology
 
 - HTML, CSS and vanilla JavaScript
 - [Leaflet](https://leafletjs.com/) for interactive maps
-- [Chart.js](https://www.chartjs.org/) for rainfall charts
-- [Supabase](https://supabase.com/) for optional authentication and database-backed reporting
-- GeoJSON and CSV datasets stored in the repository
-- OpenStreetMap tiles for map display
+- [Chart.js](https://www.chartjs.org/) for charts
+- [Supabase](https://supabase.com/) for optional database and authentication features
+- GeoJSON and CSV files for bundled data
+- [OpenStreetMap](https://www.openstreetmap.org/copyright) map tiles
 
 ## Run locally
 
-This is a static web project. From the repository root, start a local web server:
+From the repository root, start a local web server:
 
 ```bash
 python -m http.server 8000
@@ -33,25 +44,47 @@ python -m http.server 8000
 
 Then open [http://localhost:8000](http://localhost:8000).
 
-Opening the HTML file directly may prevent some browser features or data requests from working correctly.
+Use a local server rather than opening `index.html` directly so browser data requests can work.
 
-## Supabase configuration (optional)
+## Optional Supabase setup
 
 The public reporting and administrator features require a Supabase project.
 
-1. Follow the detailed instructions in [README-ADMIN-SETUP.txt](README-ADMIN-SETUP.txt).
+1. Follow `README-ADMIN-SETUP.txt`.
 2. Run the SQL in `supabase-setup.sql` in the Supabase SQL editor.
 3. Configure the project URL and anon/public key in `supabase-config.js`.
-4. Create the administrator account and configure its authorised user ID as described in the setup guide.
+4. Follow the setup guide to configure the administrator account.
 
-**Security:** never put a Supabase `service_role` key in browser-side code or commit it to this repository. The browser configuration should use only the anon/public key, with access controlled by the database's Row Level Security policies.
+**Security:** never place a Supabase `service_role` key in browser-side code or commit it to this repository. Use only the anon/public key in the browser, with access controlled by Row Level Security policies.
 
-## Data and limitations
+## Data and methodology notes
 
-The repository contains rainfall CSV files and Chennai drainage GeoJSON datasets under `data/`. The interface displays the supplied project datasets; their completeness, collection methods, coordinate accuracy and update frequency should be checked before using them for analysis.
+The `data/` directory contains multiple rainfall CSVs and drainage GeoJSON files. The interactive drainage map currently loads `chennai_drains_complete.geojson`. The repository also contains other drainage extracts and rainfall files; their presence does not mean every file is currently used by the interface.
+
+Before using a dataset analytically, check its source, collection date, coordinate reference system, spatial coverage, field definitions and licence. Those details are not consistently documented alongside every bundled file yet.
+
+The location indicators are **prototype calculations**, not validated flood-risk estimates:
+
+- Rainfall is normalised against the largest value in the bundled 2017–2021 annual series.
+- Elevation is converted into a score using fixed demonstration bands.
+- Nearby drainage records are considered within 500 metres and mapped condition labels are converted to simple indicator values.
+- The locality comparison and the separate elevation/risk tool currently use different weighting formulas. Their scores should not be compared as if they were one calibrated model.
+
+These calculations do not account for all relevant factors such as rainfall intensity and duration, stormwater capacity, tide and backwater effects, soil infiltration, current drain obstruction, observed flood extent or validated historical flood outcomes. A score is not a probability of flooding.
+
+## Known limitations
+
+- The main drainage GeoJSON is approximately 14.6 MB, which can make the initial map load slow on weaker connections or devices.
+- Locality coordinates and the 350 m visual circles are manually configured reference points, not surveyed administrative boundaries.
+- Drainage condition values reflect the bundled records and may be missing, old or inconsistently labelled.
+- Elevation values are requested from the external Open-Meteo elevation endpoint, so that feature requires an internet connection.
+- Supabase-backed reporting and admin features work only after the project is configured; they are not enabled by the static files alone.
+- This repository has not yet completed a documented end-to-end test pass across desktop and mobile browsers.
+
+## Safety and scope
 
 FloodWatch Chennai is an educational and informational project. It is **not** a live flood-warning, emergency-response or official government monitoring service. Map records and historical rainfall do not establish current on-ground conditions. For emergencies, follow official weather and disaster-management advisories.
 
-## Project
+## Repository
 
-Repository: [kkjagdeep-prog/FloodWatch-Chennai](https://github.com/kkjagdeep-prog/FloodWatch-Chennai)
+[kkjagdeep-prog/FloodWatch-Chennai](https://github.com/kkjagdeep-prog/FloodWatch-Chennai)
